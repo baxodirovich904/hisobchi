@@ -1,0 +1,2808 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hisobçi — moliya daftari</title>
+<meta name="description" content="Hisobçi — şaxsiy moliya daftari: balans, jamğarma, xarajat tahlili, byudjet rejasi va tölovlar nazorati." />
+<link rel="icon" id="favicon" href="hisobchi.svg" type="image/svg+xml">
+<style>
+  @font-face{
+    font-family:'Batica Sans';
+    src:url('BaticaSans-Regular.otf') format('opentype');
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  .svg-defs{position:absolute; width:0; height:0; overflow:hidden}
+  .gi-logo{
+    width:22px; height:22px; display:block;
+    opacity:.68;
+    transition:filter .3s ease, opacity .3s ease;
+  }
+  .l .gi-logo{opacity:.66; filter:invert(1)}
+  .d .rail-nav a.active .gi-logo,
+  .d .tabbar a.active .gi-logo{filter:invert(1); opacity:1}
+  .l .rail-nav a.active .gi-logo,
+  .l .tabbar a.active .gi-logo{filter:none; opacity:1}
+  .rail-nav a:hover .gi-logo,
+  .tabbar a:hover .gi-logo{opacity:1}
+  [hidden]{display:none !important}
+  body{
+    font-family:'Batica Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size:14px; line-height:1.45;
+    background:var(--bg); color:var(--ink);
+    font-variant-numeric:tabular-nums;
+    -webkit-font-smoothing:antialiased;
+    transition:background .35s ease, color .35s ease;
+    overflow-x:hidden;
+  }
+
+  /* ---------- tema ---------- */
+  .d{
+    --bg:#000; --ink:#fff;
+    --muted:rgba(255,255,255,.68); --muted-2:rgba(255,255,255,.52);
+    --accent:#fff; --accent-soft:rgba(255,255,255,.12);
+    --card:rgba(255,255,255,.008); --card-2:rgba(255,255,255,.006);
+    --line:rgba(255,255,255,.1); --track:rgba(255,255,255,.1);
+    --on-bg:#fff; --on-fg:#000;
+    --glow:rgba(255,255,255,.055); --pill-2:#1C1C1E; --focus:rgba(255,255,255,.18);
+    --pos:#fff; --neg:rgba(255,255,255,.72);
+    --shadow:none;
+    --seg1:#fff; --seg2:#cfcfcf; --seg3:#a3a3a3; --seg4:#767676; --seg5:#4a4a4a;
+    --gl1:rgba(255,255,255,.95); --gl2:rgba(255,255,255,.42); --gl3:rgba(255,255,255,.14);
+  }
+  .l{
+    --bg:#fff; --ink:#000;
+    --muted:rgba(0,0,0,.66); --muted-2:rgba(0,0,0,.52);
+    --accent:#000; --accent-soft:rgba(0,0,0,.08);
+    --card:rgba(255,255,255,.14); --card-2:rgba(0,0,0,.012);
+    --line:rgba(0,0,0,.1); --track:rgba(0,0,0,.1);
+    --on-bg:#000; --on-fg:#fff;
+    --glow:rgba(0,0,0,.05); --pill-2:#ECECEC; --focus:rgba(0,0,0,.15);
+    --pos:#000; --neg:rgba(0,0,0,.68);
+    --shadow:0 14px 34px rgba(0,0,0,.06);
+    --seg1:#000; --seg2:#3d3d3d; --seg3:#6b6b6b; --seg4:#9a9a9a; --seg5:#c4c4c4;
+    --gl1:rgba(255,255,255,.98); --gl2:rgba(255,255,255,.7); --gl3:rgba(255,255,255,.3);
+  }
+
+  a{color:inherit}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px}
+  ::selection{background:var(--accent); color:var(--on-fg)}
+
+  /* ---------- fon: nuqtali tölqin ---------- */
+  .bg-art{
+    position:fixed; inset:0; width:100%; height:100%;
+    z-index:0; pointer-events:none; display:block;
+    opacity:0; animation:bgIn 1.8s ease .1s forwards;
+  }
+  @keyframes bgIn{to{opacity:.55}}
+
+  /* ---------- umumiy ---------- */
+  .glass{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:28px; padding:22px;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    box-shadow:var(--shadow);
+    transition:background .35s ease, border-color .35s ease;
+    position:relative; z-index:1;
+  }
+  .card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px}
+  .card-head h2{margin:0; font-size:13.5px; font-weight:500; letter-spacing:-.01em}
+  .card-head h2 span{color:var(--muted); font-weight:400}
+  .card-head .link{font-size:11px; color:var(--muted); text-decoration:none; white-space:nowrap}
+  .card-head .link:hover{color:var(--ink)}
+  .seg-pill{
+    display:inline-flex; gap:2px; padding:4px;
+    background:var(--card); border:1px solid var(--line); border-radius:99px;
+    backdrop-filter:blur(30px); -webkit-backdrop-filter:blur(30px);
+  }
+  .seg-pill button{
+    border:0; background:transparent; color:var(--muted); cursor:pointer;
+    padding:7px 14px; min-height:34px; border-radius:99px;
+    font:500 12.5px 'Batica Sans', sans-serif;
+    transition:background .18s ease, color .18s ease;
+  }
+  .seg-pill button.on{background:var(--on-bg); color:var(--on-fg)}
+  .seg-pill.full{width:100%}
+  .seg-pill.full button{flex:1}
+  .icon-btn{
+    width:44px; height:44px; flex:0 0 44px; border-radius:50%;
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    display:grid; place-items:center; cursor:pointer;
+    backdrop-filter:blur(30px); -webkit-backdrop-filter:blur(30px);
+    transition:background .18s ease;
+  }
+  .icon-btn:hover{background:var(--card-2)}
+  .icon-btn svg{width:20px; height:20px}
+  .i-moon{display:none}
+  .l .i-moon{display:block}
+  .l .i-sun{display:none}
+  .add-btn{
+    height:44px; padding:0 18px; border:0; border-radius:99px;
+    background:var(--on-bg); color:var(--on-fg);
+    font:500 13px 'Batica Sans', sans-serif; display:inline-flex; align-items:center; gap:8px;
+    cursor:pointer; transition:transform .15s ease, opacity .15s ease;
+  }
+  .add-btn:hover{opacity:.9}
+  .add-btn:active{transform:scale(.98)}
+  .add-btn svg{width:16px; height:16px}
+  .delta{
+    display:inline-flex; align-items:center; gap:4px;
+    font-size:11px; font-weight:500; color:var(--pos);
+    background:var(--accent-soft); padding:4px 9px; border-radius:99px; white-space:nowrap;
+  }
+
+  /* ---------- login / xuş kelibsiz ---------- */
+  .login{
+    position:fixed; inset:0; z-index:50;
+    background:radial-gradient(70% 45% at 50% 40%, var(--glow), rgba(0,0,0,0) 70%);
+    color:var(--ink); overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    padding:64px 20px 28px;
+    transition:opacity .5s ease, visibility .5s ease;
+  }
+  .login.closed{opacity:0; visibility:hidden; pointer-events:none}
+  .welcome{
+    width:100%; max-width:360px;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .login.enter .stage{animation:softIn 1.8s ease .1s backwards}
+  .login.enter .pill{animation:pillIn 1.8s ease .1s backwards}
+  .login.enter .pill-label span{animation:softIn 1.8s ease .1s backwards}
+  @keyframes softIn{from{opacity:0}to{opacity:1}}
+  @keyframes pillIn{from{background-color:transparent}}
+  .art{
+    width:100%; aspect-ratio:1; display:block; margin-bottom:26px;
+    cursor:pointer;
+  }
+  .stage{
+    width:100%; display:flex; flex-direction:column; align-items:center;
+    padding:10px 0 0;
+  }
+  .caption{
+    width:100%; display:flex; flex-direction:column; align-items:center;
+    padding:8px 0 10px; gap:2px;
+  }
+  .line{position:relative; display:inline-block; isolation:isolate}
+  .line::before{
+    content:""; position:absolute; inset:-6px -16px; z-index:-1;
+    background:var(--bg); border-radius:999px;
+    filter:blur(14px);
+  }
+  .welcome h1{
+    margin:0; text-align:center; white-space:nowrap;
+    font-weight:600; font-size:clamp(14px, 5vw, 20px);
+    letter-spacing:-.02em; line-height:1.2;
+  }
+  .welcome .sub{
+    margin:0; text-align:center;
+    font-size:14.5px; color:var(--muted); font-weight:400;
+  }
+  .auth{width:100%; display:flex; flex-direction:column; gap:12px; margin-top:18px}
+  .auth.shake{animation:shake .4s ease}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-7px)}
+    40%{transform:translateX(6px)}
+    60%{transform:translateX(-4px)}
+    80%{transform:translateX(3px)}
+  }
+  .pill{
+    position:relative; height:56px; width:100%;
+    border-radius:99px; display:flex; align-items:center;
+    padding:0 8px 0 22px;
+    transition:box-shadow .2s ease, background .3s ease;
+  }
+  .pill-light,.pill-dark{
+    --pill-bg:#fff; --pill-fg:#000;
+    background:var(--pill-bg); color:var(--pill-fg);
+  }
+  .l .pill-light,.l .pill-dark{--pill-bg:#000; --pill-fg:#fff}
+  .pill:has(input:focus-visible){box-shadow:0 0 0 3px var(--focus)}
+  .pill input{
+    flex:1; min-width:0; width:100%; height:100%;
+    background:transparent; border:0; outline:none;
+    color:inherit; font:500 15px 'Batica Sans', sans-serif;
+    padding:0; caret-color:currentColor;
+  }
+  .pill input::placeholder{color:transparent}
+  .pill input::-ms-reveal,
+  .pill input::-ms-clear{display:none}
+  .pill-label{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:15px; font-weight:600; letter-spacing:-.01em;
+    pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  .pill:focus-within .pill-label,
+  .pill input:not(:placeholder-shown) ~ .pill-label{opacity:0; transform:scale(.97)}
+  .act{
+    width:40px; height:40px; flex:0 0 40px; border-radius:50%;
+    display:grid; place-items:center; cursor:pointer;
+    opacity:0; transform:translateX(-6px); pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease, background .2s ease;
+  }
+  .act svg{width:18px; height:18px}
+  .pill:focus-within .act,
+  .pill input:not(:placeholder-shown) ~ .act{opacity:1; transform:none; pointer-events:auto}
+  .act-enter{background:transparent; color:inherit; border:0}
+  .act-enter:hover{opacity:.75}
+  .act-eye{background:transparent; border:0; color:inherit}
+  .act-eye:hover{background:rgba(128,128,128,.22)}
+  .err{
+    margin:0; text-align:center; font-size:11.5px; color:var(--ink);
+    text-decoration:underline dotted; text-underline-offset:3px;
+    min-height:0; opacity:0;
+    transition:opacity .2s ease, margin .2s ease;
+  }
+  .err.show{opacity:.8; margin-top:4px}
+  .switch-row{display:flex; justify-content:center; align-items:center; gap:5px; font-size:11.5px; color:var(--muted); margin-top:2px}
+  .switch-line{display:inline-flex; align-items:center; gap:5px; padding:0 2px}
+  .switch-line::before{inset:-4px -10px; filter:blur(10px)}
+  .login.enter .switch-line{animation:softIn 1.8s ease .1s backwards}
+  .switch-btn{
+    border:0; background:none; color:var(--ink);
+    font:600 11.5px 'Batica Sans', sans-serif; cursor:pointer; padding:2px;
+    text-decoration:underline; text-underline-offset:3px;
+  }
+  .switch-btn:hover{opacity:.75}
+
+  @media (min-width:900px){
+    .welcome{max-width:420px}
+    .welcome h1{font-size:20px}
+    .welcome .sub{font-size:16px}
+    .auth{margin-top:22px}
+    .pill{height:60px}
+  }
+  @media (max-height:700px){
+    .login{padding-top:38px; padding-bottom:14px}
+    .art{width:min(100%, 245px); margin-bottom:16px}
+    .welcome h1{font-size:17px}
+    .welcome .sub{font-size:13px}
+    .auth{margin-top:18px}
+    .pill{height:50px}
+  }
+
+  /* ---------- ilova ---------- */
+  .app{position:relative; z-index:1; display:flex; min-height:100vh}
+  body.locked .rail, body.locked .main, body.locked .tabbar{visibility:hidden}
+  body.locked{overflow:hidden}
+
+  /* çap menyu */
+  .rail{
+    position:fixed; left:12px; top:50%; transform:translateY(-50%);
+    height:auto; width:64px; flex:0 0 64px;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    padding:14px 0 16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:99px;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    box-shadow:0 10px 30px -12px rgba(0,0,0,.35);
+    z-index:2;
+  }
+  .rail-logo{
+    width:30px; height:30px; border-radius:9px;
+    display:block; margin-bottom:14px;
+    object-fit:cover;
+  }
+  .rail-nav{position:relative; display:flex; flex-direction:column; gap:5px; align-items:center; justify-content:center}
+  .rail-ind{
+    position:absolute; top:0; left:0; width:40px; height:40px;
+    border-radius:50%; background:var(--on-bg);
+    z-index:0; pointer-events:none;
+    transition:transform .4s cubic-bezier(.22,.8,.28,1), background .3s ease, opacity .25s ease;
+  }
+  .rail-nav a{
+    position:relative; z-index:1;
+    width:40px; height:40px; border-radius:50%;
+    display:grid; place-items:center;
+    color:var(--muted); text-decoration:none;
+    transition:color .3s ease, background .2s ease;
+  }
+  .rail-nav a svg{width:20px; height:20px; transition:transform .3s ease-out}
+  .rail-nav a:hover svg{transform:scale(1.3)}
+  .rail-nav a .gi-logo{transition:transform .3s ease-out}
+  .rail-nav a:hover .gi-logo{transform:scale(1.3)}
+  .rail-nav a:hover:not(.active){color:var(--ink); background:var(--card-2)}
+  .rail-nav a.active{color:var(--on-fg)}
+
+  .main{flex:1; min-width:0; padding:26px 30px 40px; margin-left:76px; position:relative; z-index:1}
+  .top{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px}
+  .date{margin:0 0 6px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:500}
+  .hello{
+    margin:0; font-weight:300; font-size:34px; letter-spacing:-.035em; line-height:1.1;
+    transition:opacity .18s ease;
+  }
+  .top-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+
+  /* körinişlar */
+  .view{display:none}
+  .view.active{display:block}
+  @keyframes viewIn{from{transform:translateY(12px)}to{transform:none}}
+  @keyframes cardIn{from{transform:translateY(14px) scale(.985)}to{transform:none}}
+  @keyframes appIn{from{transform:translateY(16px)}to{transform:none}}
+  body:not(.locked) .main{animation:appIn .6s cubic-bezier(.22,.8,.28,1) both}
+  .view.active{animation:viewIn .45s cubic-bezier(.22,.8,.28,1) both}
+  .view.active .col > .glass,
+  .view.active .mini-row > .glass{animation:cardIn .5s cubic-bezier(.22,.8,.28,1) both}
+  .view.active .col > .glass:nth-child(2),
+  .view.active .mini-row > .glass:nth-child(2){animation-delay:.05s}
+  .view.active .col > .glass:nth-child(3),
+  .view.active .mini-row > .glass:nth-child(3){animation-delay:.1s}
+  .view.active .col > .glass:nth-child(4){animation-delay:.15s}
+
+  .dash{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:16px; align-items:start}
+  .plans-dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .plans-dash.single{grid-template-columns:minmax(0,1fr)}
+  .col{display:flex; flex-direction:column; gap:16px; min-width:0}
+
+  /* balans */
+  .balance-card{padding:24px 26px 18px}
+  .balance-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:4px}
+  .label{font-size:13px; color:var(--muted)}
+  .big{font-weight:300; font-size:clamp(40px,4.6vw,58px); letter-spacing:-.045em; line-height:1.05; margin-top:2px; white-space:nowrap}
+  .sub{color:var(--muted); font-size:12.5px; margin:8px 0 0}
+  .sub b{color:var(--ink); font-weight:500}
+  .chart{margin:14px -6px 0}
+  .chart svg{display:block; width:100%; height:132px}
+  .months{display:grid; grid-template-columns:repeat(6,1fr); margin-top:10px; font-size:11px; color:var(--muted-2)}
+  .months span{text-align:center}
+  .months span:first-child{text-align:left}
+  .months span:last-child{text-align:right; color:var(--ink); font-weight:600}
+
+
+  /* jamğarma */
+  .savings{display:flex; flex-direction:column; gap:14px}
+  .savings-top{display:flex; align-items:center; gap:20px}
+  .ring{position:relative; width:126px; height:126px; flex:0 0 126px}
+  .ring svg{width:100%; height:100%; transform:rotate(-90deg)}
+  .ring circle{fill:none; stroke-width:9}
+  .ring .track{stroke:var(--track)}
+  .ring .prog{stroke:var(--accent); stroke-linecap:round; transition:stroke-dasharray .5s ease}
+  .ring-center{position:absolute; inset:0; display:grid; place-content:center; text-align:center}
+  .ring-center strong{font-size:24px; font-weight:300; letter-spacing:-.04em; line-height:1}
+  .ring-center .cur{font-size:10px; color:var(--muted); margin-top:2px}
+  .ring-center span{font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:3px}
+  .savings-info{min-width:0}
+  .savings-info .k{font-size:11.5px; color:var(--muted)}
+  .savings-info .v{font-size:30px; font-weight:300; letter-spacing:-.04em; line-height:1.15; margin-top:2px}
+  .savings-info .g{font-size:11px; color:var(--muted); margin-top:4px}
+  .btn-soft{
+    min-height:44px; width:100%; border-radius:99px;
+    border:1px solid var(--line); background:var(--card-2); color:var(--ink);
+    font:500 13px 'Batica Sans', sans-serif; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    transition:background .18s ease;
+  }
+  .btn-soft:hover{background:var(--card)}
+  .btn-soft svg{width:15px; height:15px}
+  .rate{margin:0; text-align:center; font-size:10px; color:var(--muted-2)}
+
+  /* tölovlar / kommunalka */
+  .pay-list{display:flex; flex-direction:column}
+  .pay{display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--line)}
+  .pay:last-child{border-bottom:0; padding-bottom:0}
+  .pay-ic{
+    width:36px; height:36px; flex:0 0 36px; border-radius:12px;
+    background:var(--accent-soft); color:var(--accent);
+    display:grid; place-items:center;
+  }
+  .pay-ic svg{width:17px; height:17px}
+  .pay-name{font-size:12.5px; font-weight:500}
+  .pay-meta{font-size:10.5px; color:var(--muted); margin-top:1px}
+  .pay-amt{margin-left:auto; font-size:12.5px; font-weight:500; white-space:nowrap}
+  .total{display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); margin-top:10px; padding-top:12px; font-size:11px; color:var(--muted)}
+  .total b{color:var(--ink); font-weight:500; font-size:12.5px}
+  .util{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:12px}
+  .util:last-child{border-bottom:0}
+  .util .u-ic{color:var(--accent); display:flex; flex:0 0 18px}
+  .util .u-ic svg{width:16px; height:16px}
+  .util .name{color:var(--muted)}
+  .util .val{margin-left:auto; font-weight:500; font-size:11.5px}
+
+  /* donut */
+  .donut{display:flex; align-items:center; gap:22px; min-width:0}
+  .donut-wrap{position:relative; flex:0 0 148px}
+  .donut svg{width:148px; height:148px; display:block; transform:rotate(-90deg)}
+  .donut circle{fill:none; stroke-width:4.4}
+  .donut-center-text{position:absolute; inset:0; display:grid; place-content:center; text-align:center}
+  .donut-center-text strong{font-size:20px; font-weight:300; letter-spacing:-.03em; line-height:1.1; display:block}
+  .donut-center-text span{font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .donut-legend{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; min-width:0; flex:1}
+  .donut-legend li{display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--muted); min-width:0}
+  .donut-legend i{width:7px; height:7px; border-radius:50%; flex:0 0 7px}
+  .donut-legend b{margin-left:auto; color:var(--ink); font-weight:500; white-space:nowrap}
+
+  /* jamğarma sahifasi */
+  .ring-lg{width:200px; height:200px; flex-basis:auto; margin:6px auto 4px}
+  .ring-lg circle{stroke-width:10}
+  .ring-lg .ring-center strong{font-size:30px}
+  .ring-lg .ring-center .cur{font-size:11px}
+  .ring-lg .ring-center span{font-size:9.5px}
+  .goal-line{text-align:center; font-size:11.5px; color:var(--muted); margin:2px 0 0}
+  .goal-line b{color:var(--ink); font-weight:500}
+  .contrib{margin-top:6px; display:flex; flex-direction:column}
+  .contrib .pay:first-child{padding-top:6px}
+  .contrib-amt{font-size:12px; font-weight:500; color:var(--pos); white-space:nowrap; margin-left:auto}
+  .goal-row{padding:11px 0; border-bottom:1px solid var(--line)}
+  .goal-row:last-child{border-bottom:0; padding-bottom:0}
+  .goal-top{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px}
+  .goal-top b{font-weight:500; color:var(--muted); font-size:11px}
+  .goal-meta{font-size:10px; color:var(--muted-2); margin-top:5px}
+  .progress{height:5px; border-radius:99px; background:var(--track); overflow:hidden; margin-top:8px}
+  .progress i{display:block; height:100%; border-radius:99px; background:var(--accent)}
+
+  /* hisobotlar */
+  .plot{
+    height:196px; display:grid; grid-template-columns:repeat(6,1fr); gap:10px; align-items:end;
+    padding-top:8px;
+    background-image:repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 25%);
+  }
+  .month{display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:8px; height:100%; min-width:0}
+  .pair{display:flex; align-items:flex-end; justify-content:center; gap:5px; width:100%; height:100%}
+  .bar{width:13px; border-radius:5px 5px 2px 2px; background:var(--accent); transition:filter .15s ease}
+  .bar.exp{background:var(--seg2)}
+  .bar:hover{filter:brightness(1.12)}
+  .month span{font-size:10.5px; color:var(--muted-2)}
+  .month.now span{color:var(--ink); font-weight:600}
+  .legend{display:flex; gap:16px; font-size:11px; color:var(--muted); margin-top:14px; flex-wrap:wrap}
+  .legend i{display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px}
+  .legend .g i{background:var(--accent)}
+  .legend .c i{background:var(--seg2)}
+  .cat-line{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:12px}
+  .cat-line:last-child{border-bottom:0}
+  .cat-line .name{min-width:92px}
+  .cat-line .progress{flex:1; margin:0}
+  .cat-line .pct{width:36px; text-align:right; font-size:11px; color:var(--muted)}
+  .cat-line .sum{width:84px; text-align:right; font-weight:500; font-size:11.5px}
+
+  /* harakatlar */
+  .mini-row{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:16px}
+  .mini{display:flex; align-items:center; gap:12px; padding:18px}
+  .mini .v{font-size:18px; font-weight:400; letter-spacing:-.02em; white-space:nowrap}
+  .mini .k{font-size:10.5px; color:var(--muted)}
+  .mini .v.in{color:var(--pos)}
+  .mini .v.out{color:var(--neg)}
+  .filter{display:inline-flex; gap:6px; flex-wrap:wrap}
+  .filter button{
+    border:1px solid var(--line); background:var(--card); color:var(--muted);
+    border-radius:99px; padding:7px 13px; font:500 11.5px 'Batica Sans', sans-serif; cursor:pointer;
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .filter button.on{background:var(--on-bg); color:var(--on-fg); border-color:transparent}
+  .tx{display:grid; grid-template-columns:34px 1fr auto auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); transition:opacity .2s ease}
+  .tx:last-child{border-bottom:0; padding-bottom:0}
+  .tx.is-hidden{display:none}
+  .tx .pay-ic{width:34px; height:34px; flex-basis:34px}
+  .tx-name{font-size:12.5px; font-weight:500}
+  .tx-meta{font-size:10.5px; color:var(--muted); margin-top:1px}
+  .tx-date{font-size:10.5px; color:var(--muted-2); white-space:nowrap}
+  .tx-amt{font-size:12.5px; font-weight:500; white-space:nowrap; min-width:96px; text-align:right}
+  .tx-amt.in{color:var(--pos)}
+  .tx-amt.out{color:var(--neg)}
+
+  /* sozlamalar */
+  .profile-card{display:flex; align-items:center; gap:16px}
+  .profile-avatar{
+    width:58px; height:58px; flex:0 0 58px; border-radius:50%;
+    display:grid; place-items:center; font-size:18px; font-weight:600;
+    background:var(--ink); color:var(--bg);
+  }
+  .profile-card .nm{font-size:18px; font-weight:400; letter-spacing:-.02em}
+  .profile-card .em{font-size:11.5px; color:var(--muted); margin-top:2px}
+  .set-row{display:flex; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid var(--line)}
+  .set-row:last-child{border-bottom:0; padding-bottom:0}
+  .set-row .t{font-size:12.5px; font-weight:500}
+  .set-row .d{font-size:10.5px; color:var(--muted); margin-top:1px}
+  .set-row .right{margin-left:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+  .input-sm{
+    height:38px; width:120px; border-radius:12px; border:1px solid var(--track);
+    background:var(--card); color:var(--ink); padding:0 12px; font:400 13px 'Batica Sans', sans-serif;
+  }
+  .input-sm:focus{outline:none; border-color:var(--accent)}
+  .btn-danger{
+    min-height:42px; border-radius:99px; padding:0 18px;
+    border:1px solid var(--line); background:var(--card-2); color:var(--neg);
+    font:500 12.5px 'Batica Sans', sans-serif; cursor:pointer;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:background .18s ease;
+  }
+  .btn-danger:hover{background:var(--card)}
+  .btn-danger svg{width:15px; height:15px}
+  .muted-note{font-size:10.5px; color:var(--muted-2); margin:10px 0 0; line-height:1.6}
+
+  /* kalendar */
+  .cal{display:grid; grid-template-columns:repeat(7,1fr); text-align:center; row-gap:2px}
+  .cal-dow{font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-2); padding:0 0 8px}
+  .cal-day{position:relative; height:31px; display:grid; place-items:center; font-size:11.5px; color:var(--muted); border-radius:50%}
+  .cal-day.due::after{content:""; position:absolute; bottom:3px; width:3px; height:3px; border-radius:50%; background:var(--accent)}
+  .cal-day.today{width:27px; height:27px; margin:2px auto; background:var(--on-bg); color:var(--on-fg); font-weight:600}
+  .cal-day.today.due::after{background:var(--on-fg)}
+  .cal-legend{display:flex; gap:16px; margin-top:12px; font-size:10px; color:var(--muted-2)}
+  .cal-legend span{display:inline-flex; align-items:center; gap:5px}
+  .cal-legend i{width:3px; height:3px; border-radius:50%; background:var(--accent)}
+  .cal-legend i.t-dot{width:8px; height:8px; background:var(--on-bg)}
+
+  /* kategoriya röyxati */
+  .cat-list{display:flex; flex-direction:column}
+  .cat-item{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line)}
+  .cat-item:first-child{padding-top:0}
+  .cat-item:last-child{border-bottom:0; padding-bottom:0}
+  .cat-ic{width:36px; height:36px; border-radius:12px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center}
+  .cat-ic svg{width:17px; height:17px}
+  .cat-top{display:flex; justify-content:space-between; gap:10px; font-size:12.5px; font-weight:500}
+  .cat-top b{font-weight:500; white-space:nowrap}
+  .cat-item .progress{margin-top:7px}
+  .cat-pct{font-size:11px; color:var(--muted); width:34px; text-align:right}
+
+  /* kommunalka töri */
+  .util-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px 22px}
+  .util-item{display:flex; align-items:center; gap:8px; font-size:12px; min-width:0}
+  .util-item .u-ic{color:var(--accent); display:flex; flex:0 0 16px}
+  .util-item .u-ic svg{width:16px; height:16px}
+  .util-item .name{color:var(--muted)}
+  .util-item .val{margin-left:auto; font-weight:500; font-size:11.5px; white-space:nowrap}
+
+  /* reja jamlanmasi */
+  .plan-sum{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; padding:2px 0 16px; border-bottom:1px solid var(--line); margin-bottom:6px}
+  .plan-sum .k{font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  .plan-sum .v{font-size:30px; font-weight:300; letter-spacing:-.03em; line-height:1.1; margin-top:4px}
+  .plan-sum .m{font-size:10.5px; color:var(--muted-2); text-align:right; line-height:1.5}
+
+  /* takliflar */
+  .tip{display:flex; gap:14px; align-items:flex-start}
+  .tip .pay-ic{flex:0 0 38px; width:38px; height:38px}
+  .tip-t{font-size:13.5px; font-weight:500; letter-spacing:-.01em}
+  .tip-d{margin:5px 0 10px; font-size:11.5px; color:var(--muted); line-height:1.55}
+
+
+  /* ---------- böş holat ---------- */
+  .empty-state{min-height:calc(100vh - 210px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; text-align:center; padding:16px 0}
+  .empty-state .sec-art{width:min(300px, 68vw); aspect-ratio:1; display:block; transition:opacity .5s ease}
+  .empty-state .add-btn{height:46px; padding:0 22px}
+  body.is-empty .main{display:flex; flex-direction:column; justify-content:center; min-height:100vh}
+  body.is-empty .top{justify-content:center; text-align:center; margin-bottom:10px}
+  body.is-empty .top .date{position:absolute; left:30px; top:26px; text-align:left; margin:0}
+  body.is-empty .top-actions{display:none}
+  body.is-empty .empty-state{min-height:0; padding:0}
+  body.is-empty .empty-state .sec-art{cursor:pointer}
+  body:has(dialog[open]) .empty-state .sec-art{opacity:0}
+  @keyframes themeIn{from{opacity:0; transform:scale(.8)}to{opacity:1; transform:none}}
+  body:not(.is-empty) .top-actions [data-theme]{animation:themeIn .45s ease both}
+
+  /* ---------- moliyaviy röyxatlar ---------- */
+  .fin-list{display:flex; flex-direction:column; gap:10px}
+  .fin-item{display:flex; align-items:center; gap:14px; border:1px solid var(--line); border-radius:18px; background:var(--card-2); padding:14px 16px}
+  .fin-item .pay-ic{width:38px; height:38px; flex:0 0 38px}
+  .fin-item .break{min-width:0}
+  .fin-item .nm{font-size:13px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .fin-item .no{font-size:10.5px; color:var(--muted); margin-top:2px; letter-spacing:.05em}
+  .fin-item .sum{margin-left:auto; text-align:right; font-size:12.5px; font-weight:500; white-space:nowrap}
+  .fin-item .sum small{display:block; font-size:9.5px; color:var(--muted); font-weight:400; margin-top:2px}
+  .fin-item .act-del{border:0; background:none; color:var(--muted-2); cursor:pointer; padding:4px; display:grid; place-items:center}
+  .fin-item .act-del:hover{color:var(--ink)}
+  .fin-item .act-del svg{width:14px; height:14px}
+
+  /* ---------- reja maydonlari ---------- */
+  .plan-items-head{display:flex; align-items:center; justify-content:space-between; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:4px}
+  .kind-wrap{position:relative}
+  .kind-menu{position:absolute; top:calc(100% + 6px); left:0; z-index:8; min-width:150px; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:5px; box-shadow:0 16px 40px rgba(0,0,0,.35)}
+  .kind-menu button{display:block; width:100%; text-align:left; border:0; background:none; color:var(--muted); font:500 12px 'Batica Sans', sans-serif; letter-spacing:0; text-transform:none; padding:8px 10px; border-radius:9px; cursor:pointer}
+  .kind-menu button:hover{background:var(--card); color:var(--ink)}
+  .kind-menu button.on{color:var(--ink)}
+  .plan-empty{min-height:140px}
+  #planModal{width:min(720px, calc(100vw - 32px))}
+  .plan-row{display:grid; grid-template-columns:16px minmax(0,1fr) minmax(0,.6fr) 92px 34px 34px; gap:8px; align-items:end; margin-top:10px; position:relative}
+  .plan-row .idx{font-size:11.5px; color:var(--muted); padding-bottom:14px; min-width:16px}
+  .plan-row .field{gap:4px}
+  .plan-row .field input{height:42px; border-radius:12px; font-size:12.5px; padding:0 10px}
+  .row-plus,.row-minus{width:34px; height:42px; border:0; background:none; color:var(--ink); display:grid; place-items:center; cursor:pointer; border-radius:12px}
+  .row-minus{color:var(--muted)}
+  .row-plus:hover,.row-minus:hover{background:var(--card)}
+  .row-minus:hover{color:var(--ink)}
+  .row-plus svg,.row-minus svg{width:16px; height:16px}
+  .row-tags{grid-column:2 / 5; display:flex; flex-wrap:wrap; gap:6px}
+  @media (max-width:640px){
+    .plan-row{grid-template-columns:14px minmax(0,1fr) minmax(0,1fr) 32px 32px; row-gap:6px}
+    .plan-row .row-date-wrap{grid-column:2 / 4; grid-row:2}
+    .plan-row .row-minus{grid-column:4; grid-row:1}
+    .plan-row .row-plus{grid-column:5; grid-row:1}
+    .plan-row .row-tags{grid-column:2 / 6}
+  }
+  .row-tag{display:inline-flex; align-items:center; gap:5px; font-size:9.5px; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:3px 8px}
+  .row-tag button{border:0; background:none; color:inherit; cursor:pointer; padding:0; display:grid; place-items:center}
+  .row-tag svg{width:10px; height:10px}
+
+  /* maydon oynaçasi */
+  .field-pop{position:absolute; z-index:6; top:calc(100% + 4px); left:24px; width:min(280px, calc(100% - 24px)); background:var(--bg); border:1px solid var(--line); border-radius:16px; box-shadow:0 18px 50px rgba(0,0,0,.35); padding:6px; font-size:12px}
+  .pop-sec{display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:10px; cursor:pointer}
+  .pop-sec:hover{background:var(--card)}
+  .pop-sec .pay-ic{width:28px; height:28px; flex:0 0 28px}
+  .pop-sec .pay-ic svg{width:14px; height:14px}
+  .pop-sec .arrow{margin-left:auto; color:var(--muted-2); font-size:11px}
+  .pop-list{padding:2px 6px 8px}
+  .pop-item{display:flex; align-items:center; gap:8px; padding:7px 8px; border-radius:8px; cursor:pointer; font-size:11.5px; color:var(--muted)}
+  .pop-item:hover{background:var(--card); color:var(--ink)}
+  .pop-item b{margin-left:auto; font-weight:500; color:var(--ink); letter-spacing:.04em}
+  .pop-empty{font-size:10.5px; color:var(--muted-2); padding:4px 10px 10px}
+
+  /* reja röyxati */
+  .plan-item{display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line)}
+  .plan-item:first-child{padding-top:0}
+  .plan-item:last-child{border-bottom:0; padding-bottom:0}
+  .plan-item .dt{font-size:10px; color:var(--muted-2); width:52px; flex:0 0 52px}
+  .plan-item .nm{font-size:12.5px; font-weight:500}
+  .plan-item .meta{font-size:10px; color:var(--muted); margin-top:2px}
+  .plan-item .amt{margin-left:auto; font-size:12.5px; font-weight:500; white-space:nowrap}
+  .plan-item .ok{border:1px solid var(--line); background:var(--card-2); color:var(--muted); border-radius:99px; padding:6px 10px; font:500 10px 'Batica Sans', sans-serif; cursor:pointer; white-space:nowrap}
+  .plan-item .ok:hover{color:var(--ink)}
+  .plan-item .ok-amt{width:84px; height:28px; border-radius:8px; border:1px solid var(--track); background:var(--card); color:var(--ink); padding:0 8px; font:500 10.5px 'Batica Sans', sans-serif}
+  .plan-item .ok-yes{width:28px; height:28px; border-radius:8px; border:1px solid var(--line); background:var(--on-bg); color:var(--on-fg); cursor:pointer; display:grid; place-items:center; font-size:12px}
+  .plan-item.done{opacity:.55}
+  .plan-item.done .ok{color:var(--ink)}
+
+  /* rejalar röyxati */
+  .plan-block{border-bottom:1px solid var(--line); padding:12px 0}
+  .plan-block:first-child{padding-top:0}
+  .plan-block:last-child{border-bottom:0; padding-bottom:0}
+  .plan-block-head{display:flex; align-items:center; gap:4px; margin-bottom:6px}
+  .plan-title{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-right:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .plan-act{width:26px; height:26px; border-radius:8px; border:0; background:none; color:var(--muted); cursor:pointer; display:grid; place-items:center}
+  .plan-act:hover{background:var(--card); color:var(--ink)}
+  .plan-act svg{width:13px; height:13px}
+  .plan-total-row{display:flex; align-items:center; justify-content:space-between; padding-top:12px; font-size:11px; color:var(--muted)}
+  .plan-total-row b{color:var(--ink); font-weight:500; font-size:12.5px}
+  .plan-none{font-size:11px; color:var(--muted-2); padding:6px 0}
+  #planContent .card-head h2{font-size:19px; font-weight:500; letter-spacing:-.02em}
+
+  .ob-art-sm{height:130px}
+
+  /* modal */
+  .modal{
+    border:0; padding:0; margin:auto; width:min(430px, calc(100vw - 32px));
+    background:transparent; color:var(--ink); overflow:visible;
+  }
+  .modal::backdrop{background:rgba(0,0,0,.55); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px)}
+  @keyframes modalIn{from{transform:translateY(12px) scale(.98)}to{transform:none}}
+  .modal[open] .modal-box{animation:modalIn .4s cubic-bezier(.22,.8,.28,1) both}
+  .modal-head{justify-content:center; text-align:center; margin-bottom:2px}
+  .modal-box{
+    background:var(--card); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:26px;
+    padding:20px; display:flex; flex-direction:column; gap:14px;
+    box-shadow:0 30px 80px rgba(0,0,0,.4);
+    font-family:'Batica Sans', ui-sans-serif, system-ui, sans-serif;
+  }
+  .modal-box > *:not(.plan-scroll){flex-shrink:0}
+  .modal-box .card-head{margin-bottom:2px}
+  #planForm{max-height:min(86vh, 760px); overflow:hidden}
+  .plan-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:14px; padding-right:2px}
+  .plan-scroll::-webkit-scrollbar{width:0}
+  .plan-scroll > *{flex-shrink:0}
+  .modal-box .icon-btn{width:36px; height:36px; flex-basis:36px}
+  .field{display:flex; flex-direction:column; gap:6px; font-size:11.5px; color:var(--muted)}
+  .field input{
+    height:46px; border-radius:14px; border:1px solid var(--track);
+    background:var(--card); color:var(--ink); padding:0 14px;
+    font:500 14px 'Batica Sans', sans-serif;
+  }
+  .field input:focus{outline:none; border-color:var(--accent)}
+  .ob-art{width:100%; height:200px; display:block}
+  .ob-head{text-align:center; display:flex; flex-direction:column; gap:6px; margin:-4px 0 2px}
+  .ob-head h2{margin:0; font-size:21px; font-weight:500; letter-spacing:-.02em}
+  .ob-head .muted-note{margin:0; font-size:12.5px}
+  @keyframes obFieldIn{from{opacity:0; transform:translateY(16px) scale(.97)}to{opacity:1; transform:none}}
+  @keyframes obFadeIn{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+  #onboard[open] .ob-head{animation:obFadeIn .7s cubic-bezier(.16,1,.3,1) .05s both}
+  #onboard[open] .field,
+  #onboard[open] .add-btn,
+  #onboard[open] .btn-soft{animation:obFieldIn .75s cubic-bezier(.16,1,.3,1) both}
+  #onboard[open] .field:nth-of-type(1){animation-delay:.1s}
+  #onboard[open] .field:nth-of-type(2){animation-delay:.22s}
+  #onboard[open] .add-btn{animation-delay:.34s}
+  #onboard[open] .btn-soft{animation-delay:.42s}
+  .modal-msg{min-height:16px; margin:0; font-size:11.5px; color:var(--neg)}
+  .link-btn{border:0; background:none; padding:0; cursor:pointer; font:inherit; color:inherit}
+
+  /* mobil tab bar */
+  .tabbar{display:none}
+
+  @media (max-width:1080px){
+    .main{padding:24px 22px 36px}
+  }
+  @media (max-width:900px){
+    .rail{display:none}
+    .main{padding:18px 16px 108px; margin-left:0}
+    .dash{grid-template-columns:1fr}
+    .tabbar{
+      display:flex; align-items:center; justify-content:space-between; gap:2px;
+      position:fixed; left:12px; right:12px; bottom:12px; z-index:40;
+      padding:6px 18px calc(6px + env(safe-area-inset-bottom));
+      background:var(--card); border:1px solid var(--line); border-radius:99px;
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+      box-shadow:0 10px 30px -12px rgba(0,0,0,.35);
+      overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none;
+    }
+    .tabbar::-webkit-scrollbar{display:none}
+    .tab-ind{
+      position:absolute; top:6px; left:0; width:44px; height:44px;
+      border-radius:50%; background:var(--on-bg);
+      transition:transform .4s cubic-bezier(.22,.8,.28,1), background .3s ease, opacity .25s ease;
+      pointer-events:none;
+    }
+    .tabbar a{
+      position:relative; z-index:1;
+      width:44px; height:44px; flex:0 0 44px; border-radius:50%;
+      display:grid; place-items:center;
+      color:var(--muted); text-decoration:none;
+      transition:color .3s ease;
+    }
+    .tabbar a svg{width:21px; height:21px; transition:transform .3s ease-out}
+    .tabbar a:hover svg{transform:scale(1.3)}
+    .tabbar a.active{color:var(--on-fg)}
+  }
+  @media (max-width:560px){
+    .hello{font-size:28px}
+    .big{font-size:44px}
+    .glass{padding:18px; border-radius:24px}
+    .balance-card{padding:20px 18px 16px}
+    .savings-top{flex-direction:column; text-align:center; gap:12px}
+    .savings-info .g{margin-top:2px}
+    .donut{flex-direction:column; align-items:stretch; gap:16px}
+    .donut-wrap{margin:0 auto}
+    .tx{grid-template-columns:34px 1fr auto}
+    .tx-date{display:none}
+    .tx-amt{min-width:0}
+    .top-actions{width:100%; justify-content:space-between; gap:6px}
+    .top-actions .seg-pill{order:2}
+    .top-actions .seg-pill button{padding:6px 9px}
+    .top-actions .add-btn{padding:0 12px}
+    .top-actions .add-btn .add-label{display:none}
+    .top-actions .add-btn{width:44px; padding:0; justify-content:center}
+    .mini-row{grid-template-columns:1fr}
+    .mini{padding:14px 16px}
+    .cat-line .name{min-width:72px}
+    .cat-line .sum{width:70px}
+    .profile-card{flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+    #onboard *{animation:none !important}
+    .main, .view.active, .view.active .glass{animation:none !important}
+    .login.enter .stage, .login.enter .pill, .login.enter .pill-label span, .login.enter .switch-line{animation:none !important}
+    .bg-art{animation:none !important; opacity:.55}
+  }
+</style>
+</head>
+<body class="d locked">
+<script>
+  try { if (localStorage.getItem('hisobchi.theme') === 'l') document.body.classList.replace('d', 'l'); } catch (e) {}
+</script>
+
+  <!-- umumiy glass ikonkalar -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      </symbol>
+      <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" />
+      </symbol>
+      <symbol id="ic-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" />
+      </symbol>
+      <symbol id="ic-vault" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+      </symbol>
+      <symbol id="ic-pie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" /> <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+      </symbol>
+      <symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="ic-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+      </symbol>
+      <symbol id="ic-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14" /> <path d="M12 5v14" />
+      </symbol>
+      <symbol id="ic-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14" />
+      </symbol>
+      <symbol id="ic-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" />
+      </symbol>
+      <symbol id="ic-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      </symbol>
+      <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 6 18" /> <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="ic-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 17V3" /> <path d="m6 11 6 6 6-6" /> <path d="M19 21H5" />
+      </symbol>
+      <symbol id="ic-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m18 9-6-6-6 6" /> <path d="M12 3v14" /> <path d="M5 21h14" />
+      </symbol>
+      <symbol id="ic-diff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m21 16-4 4-4-4" /> <path d="M17 20V4" /> <path d="m3 8 4-4 4 4" /> <path d="M7 4v16" />
+      </symbol>
+      <symbol id="ic-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      </symbol>
+      <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" />
+      </symbol>
+      <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+      </symbol>
+      <symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" />
+      </symbol>
+      <symbol id="ic-credit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /> <path d="M6 14h2" />
+      </symbol>
+      <symbol id="ic-food" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" />
+      </symbol>
+      <symbol id="ic-transport" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" />
+      </symbol>
+      <symbol id="ic-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" />
+      </symbol>
+      <symbol id="ic-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />
+      </symbol>
+      <symbol id="ic-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />
+      </symbol>
+      <symbol id="ic-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" />
+      </symbol>
+      <symbol id="ic-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h.01" /> <path d="M2 8.82a15 15 0 0 1 20 0" /> <path d="M5 12.859a10 10 0 0 1 14 0" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= KIRIŞ ================= -->
+  <section class="login enter" id="login" aria-label="Kiriş">
+    <div class="welcome">
+      <div class="stage">
+        <canvas class="art" id="art" role="button" tabindex="0" aria-label="Mavzuni almaştiriş"></canvas>
+
+        <div class="caption">
+          <h1><span class="line">Moliyaviy barqarorlik Hisobçidan böşlanadi</span></h1>
+        </div>
+      </div>
+
+      <form class="auth" id="loginForm" novalidate>
+        <div class="pill pill-light">
+          <input id="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder=" " required>
+          <label class="pill-label" for="u"><span>Login</span></label>
+          <button class="act act-enter" type="submit" tabindex="-1" aria-label="Kiriş">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="pill pill-dark">
+          <input id="p" type="password" autocomplete="current-password" placeholder=" " required>
+          <label class="pill-label" for="p"><span>Parol</span></label>
+          <button class="act act-eye" type="button" id="eye" aria-label="Parolni körsatiş">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+
+        <p class="err" id="err" role="status" aria-live="polite"></p>
+
+        <div class="switch-row">
+          <span class="line switch-line">
+            <span id="switchText">Hisobingiz yöqmi?</span>
+            <button class="switch-btn" type="button" id="switchMode">Röyxatdan ötiş</button>
+          </span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= ILOVA ================= -->
+  <div class="app">
+    <canvas class="bg-art" id="bgArt" aria-hidden="true"></canvas>
+
+    <!-- çap menyu -->
+    <aside class="rail" aria-label="Yon menyu">
+      <nav class="rail-nav" id="railNav">
+        <span class="rail-ind" id="railInd" aria-hidden="true"></span>
+        <a href="#" class="active" aria-current="page" data-view="umumiy" aria-label="Daşboard"><img class="gi-logo" src="Tungi.png" alt=""></a>
+        <a href="#" data-view="rejalastiriş" aria-label="Rejalaştiriş"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plan"/></svg></a>
+        <a href="#" data-view="kredit" aria-label="Kredit kartalar"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-credit"/></svg></a>
+        <a href="#" data-view="jamgarma" aria-label="Jamğarma"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vault"/></svg></a>
+        <a href="#" data-view="statistika" aria-label="Statistika"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pie"/></svg></a>
+        <a href="#" data-view="monitoring" aria-label="Monitoring"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-activity"/></svg></a>
+        <a href="#" data-view="sozlamalar" aria-label="Sozlamalar"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sliders"/></svg></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="date">Seşanba · 22-Dekabr · 2026-yil</p>
+          <h1 class="hello" tabindex="-1" id="pageTitle">Salom</h1>
+        </div>
+        <div class="top-actions">
+          <div class="seg-pill" id="periodPill" role="group" aria-label="Davr">
+            <button type="button" data-period="kun">Kun</button>
+            <button type="button" data-period="hafta">Hafta</button>
+            <button type="button" data-period="oy" class="on">Oy</button>
+          </div>
+          <button class="icon-btn" type="button" data-theme aria-label="Kun yoki tun rejimi">
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sun"/></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-moon"/></svg>
+          </button>
+          <button class="add-btn" type="button" id="topAdd" aria-label="Qöşiş">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
+            <span class="add-label">Qöşiş</span>
+          </button>
+        </div>
+      </header>
+
+            <!-- ============ UMUMIY ============ -->
+      <section class="view active" id="view-umumiy">
+        <div class="empty-state" id="dashEmpty">
+          <canvas class="sec-art" id="dashArt" aria-hidden="true"></canvas>
+          <button class="add-btn" type="button" data-open-tx>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
+            Qöşiş
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ REJALAŞTIRIŞ ============ -->
+            <section class="view" id="view-rejalastiriş">
+        <div class="empty-state" id="planEmpty">
+          <canvas class="sec-art" id="planArt" aria-hidden="true"></canvas>
+          <button class="add-btn" type="button" data-open-plan>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
+            Reja qöşiş
+          </button>
+        </div>
+        <div id="planContent" hidden>
+          <div class="dash plans-dash">
+            <div class="col" id="xCol">
+              <article class="glass">
+                <div class="card-head"><h2>Xarajatlar</h2></div>
+                <div id="planList"></div>
+              </article>
+            </div>
+            <div class="col" id="jCol">
+              <article class="glass">
+                <div class="card-head"><h2>Jamğarma</h2></div>
+                <div id="savPlanList"></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ KREDIT KARTALAR ============ -->
+            <section class="view" id="view-kredit">
+        <div class="empty-state" id="cardEmpty">
+          <canvas class="sec-art" id="cardArt" aria-hidden="true"></canvas>
+          <button class="add-btn" type="button" data-open-card>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
+            Karta qöşiş
+          </button>
+        </div>
+        <div id="cardContent" hidden>
+          <div class="dash">
+            <div class="col">
+              <article class="glass">
+                <div class="card-head"><h2>Kredit kartalar</h2><button class="link link-btn" type="button" data-open-card>+ Karta qöşiş</button></div>
+                <div id="cardList" class="fin-list"></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ JAMĞARMA ============ -->
+            <section class="view" id="view-jamgarma">
+        <div class="empty-state" id="savEmpty">
+          <canvas class="sec-art" id="savArt" aria-hidden="true"></canvas>
+          <button class="add-btn" type="button" data-open-savnew>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
+            Qöşiş
+          </button>
+        </div>
+        <div id="savContent" hidden>
+          <div class="dash">
+            <div class="col">
+              <article class="glass">
+                <div class="card-head"><h2>Jamğarmalar</h2><button class="link link-btn" type="button" data-open-savnew>+ Qöşiş</button></div>
+                <div id="savingsList" class="fin-list"></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <!-- ============ HISOBOTLAR ============ -->
+      <section class="view" id="view-hisobotlar">
+        <div class="empty-state" id="repEmpty">
+          <canvas class="sec-art" id="repArt" aria-hidden="true"></canvas>
+          <button class="add-btn" type="button" data-open-tx>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
+            Qöşiş
+          </button>
+        </div>
+      </section>
+
+            <!-- ============ SOZLAMALAR ============ -->
+      <section class="view" id="view-sozlamalar">
+        <div class="empty-state" id="setEmpty">
+          <canvas class="sec-art" id="setArt" aria-hidden="true"></canvas>
+          <button class="add-btn" type="button" id="logout">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-logout"/></svg>
+            Çiqiş
+          </button>
+        </div>
+      </section>
+
+            <!-- ============ MONITORING ============ -->
+      <section class="view" id="view-monitoring">
+        <div class="empty-state" id="monEmpty">
+          <canvas class="sec-art" id="monArt" aria-hidden="true"></canvas>
+          <button class="add-btn" type="button" data-open-tx>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
+            Qöşiş
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- modal -->
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle">
+    <form class="modal-box" id="modalForm" novalidate>
+      <div class="card-head">
+        <h2 id="modalTitle">Yangi harakat</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Yopiş">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"/></svg>
+        </button>
+      </div>
+
+      <div id="txFields">
+        <label class="field"><span>Nomi</span><input id="txName" maxlength="40" placeholder="Masalan: Oziq-ovqat" autocomplete="off"></label>
+        <label class="field" style="margin-top:12px"><span>Summa (söm)</span><input id="txAmount" inputmode="numeric" placeholder="150 000" autocomplete="off" data-amount></label>
+        <div class="seg-pill full" id="txKind" role="group" aria-label="Turi" style="margin-top:12px">
+          <button type="button" data-kind="in">Kirim</button>
+          <button type="button" data-kind="out" class="on">Çiqim</button>
+        </div>
+      </div>
+
+      <div id="savFields" hidden>
+        <label class="field"><span>Qöşiladigan summa (söm)</span><input id="savAmount" inputmode="numeric" placeholder="500 000" autocomplete="off" data-amount></label>
+      </div>
+
+      <div id="goalFields" hidden>
+        <label class="field"><span>Maqsad nomi</span><input id="goalName" maxlength="40" placeholder="Masalan: Telefon" autocomplete="off"></label>
+        <label class="field" style="margin-top:12px"><span>Maqsad summasi (söm)</span><input id="goalTarget" inputmode="numeric" placeholder="5 000 000" autocomplete="off" data-amount></label>
+      </div>
+
+      <div id="passFields" hidden>
+        <label class="field"><span>Yangi parol</span><input id="passNew" type="password" placeholder="Kamida 6 belgi" autocomplete="new-password"></label>
+      </div>
+
+      <p class="modal-msg" id="modalMsg" role="status" aria-live="polite"></p>
+      <button class="add-btn" type="submit" style="justify-content:center" id="modalSubmit">Saqlaş</button>
+    </form>
+  </dialog>
+
+  <!-- bir martalik profil -->
+  <dialog class="modal" id="onboard" aria-labelledby="onboardTitle">
+    <form class="modal-box" id="onboardForm" novalidate>
+      <canvas class="ob-art" id="obArt" aria-hidden="true"></canvas>
+      <div class="ob-head">
+        <h2 id="onboardTitle">Hisobçiga xuş kelibsiz</h2>
+        <p class="muted-note">Iltimos ism şarifingizni va tuğilgan sanangizni kiriting</p>
+      </div>
+      <label class="field"><span>Ism va familiya</span><input id="obName" maxlength="60" autocomplete="name" placeholder="Masalan: Javohir Narziyev"></label>
+      <label class="field"><span>Tuğilgan sana</span><input id="obDate" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder="KK.OO.YYYY"></label>
+      <p class="modal-msg" id="obMsg" role="status" aria-live="polite"></p>
+      <button class="add-btn" type="submit" style="justify-content:center">Saqlaş</button>
+      <button class="btn-soft" type="button" data-onboard-exit>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-logout"/></svg>
+        Çiqiş
+      </button>
+    </form>
+  </dialog>
+
+  <!-- reja qöşiş -->
+  <dialog class="modal" id="planModal" aria-labelledby="planModalTitle">
+    <form class="modal-box" id="planForm" novalidate>
+      <div class="card-head modal-head">
+        <h2 id="planModalTitle">Yangi reja</h2>
+      </div>
+      <canvas class="ob-art ob-art-sm" id="planModalArt" aria-hidden="true"></canvas>
+      <label class="field"><span>Rejangiz nomi</span><input id="planName" maxlength="40" placeholder="Masalan: Dekabr rejasi" autocomplete="off"></label>
+      <div class="plan-items-head">
+        <div class="kind-wrap">
+          <button class="link link-btn" type="button" id="planKindBtn" aria-expanded="false">Xarajatlar</button>
+          <div class="kind-menu" id="kindMenu" hidden>
+            <button type="button" data-kind="xarajat" class="on">Xarajatlar</button>
+            <button type="button" data-kind="jamgarma">Jamğarma</button>
+          </div>
+        </div>
+        <span id="planTotal">0 söm</span>
+      </div>
+      <div class="plan-scroll">
+        <div id="planXarajat">
+          <div id="planRows"></div>
+          <p class="modal-msg" id="planMsg" role="status" aria-live="polite"></p>
+        </div>
+        <div class="plan-empty" id="planJamgarma" hidden></div>
+        <button class="add-btn" type="submit" style="justify-content:center" id="planSubmit">Saqlaş</button>
+        <button class="btn-soft" type="button" data-plan-close>Yopiş</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- karta qöşiş -->
+  <dialog class="modal" id="cardModal" aria-labelledby="cardModalTitle">
+    <form class="modal-box" id="cardForm" novalidate>
+      <div class="card-head modal-head">
+        <h2 id="cardModalTitle">Yangi karta</h2>
+      </div>
+      <canvas class="ob-art ob-art-sm" id="cardModalArt" aria-hidden="true"></canvas>
+      <label class="field"><span>Bank nomi</span><input id="cardBank" maxlength="30" placeholder="Masalan: Kapitalbank" autocomplete="off"></label>
+      <label class="field"><span>Kartaning oxirgi 4 raqami</span><input id="cardLast4" inputmode="numeric" maxlength="4" placeholder="****1234" autocomplete="off"></label>
+      <label class="field"><span>Kredit summasi (söm)</span><input id="cardLimit" inputmode="numeric" placeholder="5 000 000" autocomplete="off" data-amount></label>
+      <p class="modal-msg" id="cardMsg" role="status" aria-live="polite"></p>
+      <button class="add-btn" type="submit" style="justify-content:center">Saqlaş</button>
+      <button class="btn-soft" type="button" data-card-close>Yopiş</button>
+    </form>
+  </dialog>
+
+  <!-- jamğarma qöşiş -->
+  <dialog class="modal" id="savModal" aria-labelledby="savModalTitle">
+    <form class="modal-box" id="savForm" novalidate>
+      <div class="card-head modal-head">
+        <h2 id="savModalTitle">Yangi jamğarma</h2>
+      </div>
+      <canvas class="ob-art ob-art-sm" id="savModalArt" aria-hidden="true"></canvas>
+      <label class="field"><span>Jamğarma uçun yangi nom</span><input id="savName" maxlength="30" placeholder="Masalan: Zaxira fondi" autocomplete="off"></label>
+      <label class="field"><span>Hisob raqam qöshing</span><input id="savLast4" inputmode="numeric" maxlength="4" placeholder="****1234" autocomplete="off"></label>
+      <p class="modal-msg" id="savMsg" role="status" aria-live="polite"></p>
+      <button class="add-btn" type="submit" style="justify-content:center">Saqlaş</button>
+      <button class="btn-soft" type="button" data-sav-close>Yopiş</button>
+    </form>
+  </dialog>
+
+  <!-- mobil menyu -->
+  <nav class="tabbar" aria-label="Mobil menyu">
+    <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+    <a href="#" class="active" aria-current="page" data-view="umumiy" aria-label="Daşboard"><img class="gi-logo" src="Tungi.png" alt=""></a>
+    <a href="#" data-view="rejalastiriş" aria-label="Rejalaştiriş"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plan"/></svg></a>
+    <a href="#" data-view="kredit" aria-label="Kredit kartalar"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-credit"/></svg></a>
+    <a href="#" data-view="jamgarma" aria-label="Jamğarma"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vault"/></svg></a>
+    <a href="#" data-view="statistika" aria-label="Statistika"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pie"/></svg></a>
+    <a href="#" data-view="monitoring" aria-label="Monitoring"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-activity"/></svg></a>
+    <a href="#" data-view="sozlamalar" aria-label="Sozlamalar"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sliders"/></svg></a>
+  </nav>
+
+  <script src="supabase.js"></script>
+  <script>
+    (function () {
+      var body = document.body;
+      var sb = window.supabase.createClient(
+        'https://xrtrnswvsgqogchiomcq.supabase.co',
+        'sb_publishable_StKShZF_0ZTrER1AvX8UhQ_S9TLOka3'
+      );
+
+      /* ---------- parolni körsatiş ---------- */
+      var eye = document.getElementById('eye');
+      var pass = document.getElementById('p');
+      var mail = document.getElementById('u');
+      document.querySelectorAll('.pill').forEach(function (pill) {
+        pill.addEventListener('click', function (e) {
+          if (e.target === pill) pill.querySelector('input').focus();
+        });
+      });
+      eye.addEventListener('click', function () {
+        var show = pass.type === 'password';
+        pass.type = show ? 'text' : 'password';
+        eye.setAttribute('aria-label', show ? 'Parolni yaşiriş' : "Parolni körsatiş");
+      });
+
+      /* ---------- kiriş / röyxatdan ötiş ---------- */
+      var login = document.getElementById('login');
+      var form = document.getElementById('loginForm');
+      var err = document.getElementById('err');
+      var switchBtn = document.getElementById('switchMode');
+      var switchText = document.getElementById('switchText');
+      var mode = 'in';
+
+      function fail(text) {
+        err.textContent = text;
+        err.classList.add('show');
+        form.classList.remove('shake');
+        void form.offsetWidth;
+        form.classList.add('shake');
+        setTimeout(function () { form.classList.remove('shake'); }, 450);
+      }
+
+      function uzError(m) {
+        m = m || '';
+        if (/invalid login credentials/i.test(m)) return 'Login yoki parol xato.';
+        if (/email not confirmed/i.test(m)) return 'Emailingizni tasdiqlang.';
+        if (/already registered/i.test(m)) return "Bu login allaqaçon band. Kirişni sinab köring.";
+        if (/password should be at least/i.test(m)) return "Parol kamida 6 belgidan bölişi kerak.";
+        if (/rate limit|too many/i.test(m)) return "Köp uriniş. Birozdan keyin qayta urinib köring.";
+        if (/session missing|not logged in|auth session/i.test(m)) return 'Avval tizimga kiring.';
+        if (/unable to validate email/i.test(m)) return "Login uçun faqat lotin harflari, raqamlar, . _ - işlatiladi.";
+        return m;
+      }
+
+      function openApp() {
+        body.classList.remove('locked');
+        login.classList.add('closed');
+        document.dispatchEvent(new CustomEvent('art:pause'));
+        setTimeout(function () { login.style.display = 'none'; }, 520);
+        setTimeout(function () { document.getElementById('pageTitle').focus(); }, 500);
+      }
+
+      function setMode(m) {
+        mode = m;
+        err.classList.remove('show');
+        switchText.textContent = m === 'in' ? "Hisobingiz yöqmi?" : 'Hisobingiz bormi?';
+        switchBtn.textContent = m === 'in' ? "Röyxatdan ötiş" : 'Kiriş';
+        pass.setAttribute('autocomplete', m === 'in' ? 'current-password' : 'new-password');
+      }
+
+      switchBtn.addEventListener('click', function () {
+        setMode(mode === 'in' ? 'up' : 'in');
+      });
+
+      function syncProfile(user) {
+        if (!user) return;
+        var em = document.querySelector('.profile-card .em');
+        var nm = document.querySelector('.profile-card .nm');
+        var md = user.user_metadata || {};
+        var name = md.full_name || (user.email ? user.email.split('@')[0] : 'Foydalanuvçi');
+        if (em) em.textContent = '@' + (user.email ? user.email.split('@')[0] : name);
+        if (nm) nm.textContent = name;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var username = mail.value.trim().toLowerCase();
+        var p = pass.value;
+        err.classList.remove('show');
+
+        if (!/^[a-z0-9._-]{3,20}$/.test(username)) {
+          fail('Login 3–20 belgi: harflar, raqamlar, . _ -');
+          mail.focus();
+          return;
+        }
+        if (!p) {
+          fail('Parolni kiriting.');
+          pass.focus();
+          return;
+        }
+
+        var arrow = form.querySelector('.act-enter');
+        if (arrow) arrow.disabled = true;
+
+        var req;
+        if (mode === 'in') {
+          req = sb.auth.signInWithPassword({ email: username + '@hisobchi.local', password: p });
+        } else {
+          req = sb.auth.signUp({ email: username + '@hisobchi.local', password: p });
+        }
+
+        req.then(function (res) {
+          if (arrow) arrow.disabled = false;
+          if (res.error) {
+            fail(uzError(res.error.message));
+            return;
+          }
+          if (mode === 'up' && !res.data.session) {
+            err.textContent = 'Supabase\'da "Confirm email" öçirilgan bölişi kerak.';
+            err.classList.add('show');
+            setMode('in');
+            return;
+          }
+          if (res.data.user) syncProfile(res.data.user);
+          if (!askProfile(res.data.user)) openApp();
+        }).catch(function () {
+          if (arrow) arrow.disabled = false;
+          fail('Ulanişda xatolik. Internetni tekşiring.');
+        });
+      });
+
+      function showLoginScreen() {
+        body.classList.add('locked');
+        login.style.display = '';
+        void login.offsetWidth;
+        login.classList.remove('closed');
+        login.classList.remove('enter');
+        void login.offsetWidth;
+        login.classList.add('enter');
+        pass.value = '';
+        mail.value = '';
+        pass.type = 'password';
+        err.classList.remove('show');
+        setMode('in');
+        document.dispatchEvent(new CustomEvent('art:play'));
+        setTimeout(function () { mail.focus(); }, 350);
+      }
+      var logoutBtn = document.getElementById('logout');
+      if (logoutBtn) logoutBtn.addEventListener('click', function () {
+        sb.auth.signOut();
+        showLoginScreen();
+      });
+
+      /* ---------- sessiya ---------- */
+      sb.auth.getSession().then(function (res) {
+        if (res.data && res.data.session) {
+          syncProfile(res.data.session.user);
+          if (!askProfile(res.data.session.user)) openApp();
+        }
+      });
+      sb.auth.onAuthStateChange(function (ev, session) {
+        if (session && session.user) syncProfile(session.user);
+      });
+
+      /* ---------- kun / tun ---------- */
+      function syncThemeButtons() {
+        document.querySelectorAll('[data-set-theme]').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-set-theme') === (body.classList.contains('d') ? 'd' : 'l'));
+        });
+      }
+      function setTheme(mode) {
+        var dark = mode === 'd';
+        try { localStorage.setItem('hisobchi.theme', dark ? 'd' : 'l'); } catch (e) {}
+        body.classList.toggle('d', dark);
+        body.classList.toggle('l', !dark);
+        var fav = document.getElementById('favicon');
+        if (fav) fav.href = dark ? 'hisobchi.svg' : 'hisobchi-kunduz.svg';
+        syncThemeButtons();
+      }
+      document.querySelectorAll('[data-theme]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setTheme(body.classList.contains('d') ? 'l' : 'd');
+        });
+      });
+      document.querySelectorAll('[data-set-theme]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setTheme(btn.getAttribute('data-set-theme'));
+        });
+      });
+      setTheme(document.body.classList.contains('l') ? 'l' : 'd');
+      /* faqat animatsiya ustiga bosilganda mavzu almaşadi */
+      var artCanvas = document.getElementById('art');
+      function flipTheme() { setTheme(body.classList.contains('d') ? 'l' : 'd'); }
+      artCanvas.addEventListener('click', flipTheme);
+      artCanvas.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipTheme(); }
+      });
+
+      /* ---------- körinişlar ---------- */
+      var titles = {
+        umumiy: 'Salom',
+        rejalastiriş: 'Rejalaştiriş',
+        kredit: 'Kredit kartalar',
+        jamgarma: "Jamğarma",
+        statistika: 'Statistika',
+        monitoring: 'Monitoring',
+        sozlamalar: 'Sozlamalar'
+      };
+      var viewMap = {
+        umumiy: 'umumiy',
+        rejalastiriş: 'rejalastiriş',
+        kredit: 'kredit',
+        jamgarma: 'jamgarma',
+        statistika: 'hisobotlar',
+        monitoring: 'monitoring',
+        sozlamalar: 'sozlamalar'
+      };
+      var pageTitle = document.getElementById('pageTitle');
+      var periodPill = document.getElementById('periodPill');
+      var railNav = document.getElementById('railNav');
+      var railInd = document.getElementById('railInd');
+      var tabInd = document.getElementById('tabInd');
+
+      function placeIndicators() {
+        var railActive = railNav.querySelector('a.active');
+        if (railActive) {
+          railInd.style.transform = 'translateY(' + railActive.offsetTop + 'px)';
+        }
+        var tabActive = document.querySelector('.tabbar a.active');
+        if (tabActive && tabInd) {
+          tabInd.style.transform = 'translateX(' + tabActive.offsetLeft + 'px)';
+        }
+      }
+
+      function setView(name) {
+        var target = viewMap[name] || name;
+        document.querySelectorAll('.view').forEach(function (v) {
+          v.classList.toggle('active', v.id === 'view-' + target);
+        });
+
+        document.querySelectorAll('[data-view]').forEach(function (a) {
+          var on = a.getAttribute('data-view') === name;
+          a.classList.toggle('active', on);
+          if (on) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
+        });
+
+        pageTitle.style.opacity = 0;
+        setTimeout(function () {
+          pageTitle.textContent = titles[name] || 'Hisobçi';
+          pageTitle.style.opacity = 1;
+        }, 120);
+
+        periodPill.hidden = !(target === 'umumiy' || target === 'hisobotlar');
+        placeIndicators();
+
+        var bar = document.querySelector('.tabbar');
+        var tabActive = document.querySelector('.tabbar a.active');
+        if (bar && tabActive && bar.scrollWidth > bar.clientWidth) {
+          bar.scrollTo({ left: tabActive.offsetLeft - bar.clientWidth / 2 + tabActive.offsetWidth / 2, behavior: 'smooth' });
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          setView(a.getAttribute('data-view'));
+        });
+      });
+
+      window.addEventListener('load', placeIndicators);
+      window.addEventListener('resize', placeIndicators);
+      placeIndicators();
+
+      /* ---------- haqiqiy sana ---------- */
+      (function () {
+        var el = document.querySelector('.date');
+        if (!el) return;
+        var kunlar = ['Yakşanba', 'Duşanba', 'Seşanba', 'Çorşanba', 'Payşanba', 'Juma', 'Şanba'];
+        var oylar = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
+        var d = new Date();
+        el.textContent = kunlar[d.getDay()] + ' · ' + d.getDate() + '-' + oylar[d.getMonth()] + ' · ' + d.getFullYear() + '-yil';
+      })();
+
+      /* ---------- söm / dollar ---------- */
+      var rate = 12000;
+      var cur = 'uzs';
+      function group(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+      function compact(n) {
+        if (n >= 1000000) return String(Math.round(n / 100000) / 10).replace('.', ',') + ' mln';
+        return group(n);
+      }
+      function moneyText(n, el) {
+        if (cur === 'usd') return '$' + group(Math.round(n / rate));
+        return el && el.hasAttribute('data-compact') ? compact(n) : group(n);
+      }
+      function renderCur() {
+        document.querySelectorAll('.money[data-uzs]').forEach(function (el) {
+          el.textContent = moneyText(Number(el.getAttribute('data-uzs')), el);
+        });
+        document.querySelectorAll('[data-currency]').forEach(function (el) {
+          el.textContent = cur === 'usd' ? '' : "söm";
+        });
+        document.querySelectorAll('#curSeg button, #dashCurSeg button').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-cur') === cur);
+        });
+        document.querySelectorAll('[data-rate-label]').forEach(function (el) {
+          el.textContent = group(rate);
+        });
+      }
+      document.querySelectorAll('#curSeg button, #dashCurSeg button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          cur = b.getAttribute('data-cur');
+          renderCur();
+        });
+      });
+
+      /* ---------- dollar kursi ---------- */
+      function parseAmount(v) {
+        var n = Number(String(v).replace(/[^\d]/g, ''));
+        return n > 0 ? n : 0;
+      }
+      var rateInputs = document.querySelectorAll('[data-rate-input]');
+      var rateTimer;
+      rateInputs.forEach(function (inp) {
+        inp.addEventListener('input', function () {
+          clearTimeout(rateTimer);
+          rateTimer = setTimeout(function () {
+            var r = parseAmount(inp.value);
+            if (!r) return;
+            rate = r;
+            rateInputs.forEach(function (o) { if (o !== inp) o.value = group(rate); });
+            renderCur();
+          }, 350);
+        });
+      });
+
+      /* ---------- jamğarma holati ---------- */
+      var savingsTotal = 0;
+      var savingsGoal = 0;
+      function renderSavings() {
+        document.querySelectorAll('[data-savings-total]').forEach(function (el) { el.setAttribute('data-uzs', savingsTotal); });
+        document.querySelectorAll('[data-savings-goal]').forEach(function (el) { el.setAttribute('data-uzs', savingsGoal); });
+        var pct = savingsGoal > 0 ? Math.min(100, Math.round(savingsTotal / savingsGoal * 100)) : 0;
+        document.querySelectorAll('[data-savings-pct]').forEach(function (el) { el.textContent = pct + '%'; });
+        document.querySelectorAll('[data-savings-pct-label]').forEach(function (el) { el.textContent = pct + '% yiğildi'; });
+        var mini = document.querySelector('#ringMini .prog');
+        if (mini) mini.setAttribute('stroke-dasharray', (pct / 100 * 326.7).toFixed(1) + ' 326.7');
+        var lg = document.querySelector('#ringLg .prog');
+        if (lg) lg.setAttribute('stroke-dasharray', (pct / 100 * 552.9).toFixed(1) + ' 552.9');
+        renderCur();
+      }
+
+      /* ---------- davr tanlaş ---------- */
+      var PERIODS = {
+        kun: { label: 'Bugun qoldiği, söm', big: 0, income: 0, expense: 0, delta: '↗ 0%' },
+        hafta: { label: 'Hafta qoldiği, söm', big: 0, income: 0, expense: 0, delta: '↗ 0%' },
+        oy: { label: 'Dekabr qoldiği, söm', big: 0, income: 0, expense: 0, delta: '↗ 0%' }
+      };
+      function applyPeriod(p) {
+        var d = PERIODS[p];
+        if (!d) return;
+        document.querySelectorAll('#periodPill button').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-period') === p);
+        });
+        var q = function (s) { return document.querySelector(s); };
+        if (q('[data-balance-label]')) q('[data-balance-label]').textContent = d.label;
+        if (q('[data-balance-big]')) q('[data-balance-big]').textContent = group(d.big);
+        if (q('[data-balance-delta]')) q('[data-balance-delta]').textContent = d.delta;
+        if (q('[data-balance-income]')) q('[data-balance-income]').textContent = group(d.income);
+        if (q('[data-balance-expense]')) q('[data-balance-expense]').textContent = group(d.expense);
+        if (q('[data-rep-income]')) q('[data-rep-income]').textContent = '+' + group(d.income);
+        if (q('[data-rep-expense]')) q('[data-rep-expense]').textContent = '−' + group(d.expense);
+        if (q('[data-rep-diff]')) q('[data-rep-diff]').textContent = '+' + group(d.income - d.expense);
+        if (q('[data-rep-diff-label]')) {
+          var nm = p === 'kun' ? 'Bugun' : p === 'hafta' ? 'Hafta' : 'Dekabr';
+          q('[data-rep-diff-label]').textContent = nm + ' farqi: +' + group(d.income - d.expense) + ' söm';
+        }
+      }
+      document.querySelectorAll('#periodPill button').forEach(function (b) {
+        b.addEventListener('click', function () { applyPeriod(b.getAttribute('data-period')); });
+      });
+
+      /* ---------- harakatlar filtri ---------- */
+      var txFilter = 'all';
+      function applyTxFilter() {
+        document.querySelectorAll('#txList .tx').forEach(function (row) {
+          row.classList.toggle('is-hidden', txFilter !== 'all' && row.getAttribute('data-kind') !== txFilter);
+        });
+      }
+      document.querySelectorAll('#filter button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('#filter button').forEach(function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          txFilter = b.getAttribute('data-filter');
+          applyTxFilter();
+        });
+      });
+
+      /* ---------- modal ---------- */
+      var modal = document.getElementById('modal');
+      var modalForm = document.getElementById('modalForm');
+      var modalTitle = document.getElementById('modalTitle');
+      var modalMsg = document.getElementById('modalMsg');
+      var modalSubmit = document.getElementById('modalSubmit');
+      var modalMode = 'tx';
+      var txKindValue = 'out';
+      var modalFields = {
+        tx: document.getElementById('txFields'),
+        sav: document.getElementById('savFields'),
+        goal: document.getElementById('goalFields'),
+        pass: document.getElementById('passFields')
+      };
+      var MODAL_TITLES = {
+        tx: ['Yangi harakat', 'Saqlaş'],
+        sav: ['Jamğarmaga pul qöşiş', 'Qöşiş'],
+        goal: ['Yangi maqsad', 'Yaratiş'],
+        pass: ['Parolni özgartiriş', 'Özgartiriş']
+      };
+      function todayShort() {
+        var months = ['yan', 'fev', 'mar', 'apr', 'may', 'iyun', 'iyul', 'avg', 'sen', 'okt', 'noy', 'dek'];
+        var d = new Date();
+        return d.getDate() + '-' + months[d.getMonth()];
+      }
+      function openModal(mode) {
+        modalMode = mode;
+        modalMsg.textContent = '';
+        modalMsg.style.color = '';
+        modalTitle.textContent = MODAL_TITLES[mode][0];
+        modalSubmit.textContent = MODAL_TITLES[mode][1];
+        Object.keys(modalFields).forEach(function (k) { modalFields[k].hidden = k !== mode; });
+        modalForm.querySelectorAll('input').forEach(function (i) { i.value = ''; });
+        modal.showModal();
+        setTimeout(function () {
+          var id = mode === 'tx' ? 'txName' : mode === 'sav' ? 'savAmount' : mode === 'goal' ? 'goalName' : 'passNew';
+          var first = document.getElementById(id);
+          if (first) first.focus();
+        }, 30);
+      }
+      document.querySelectorAll('[data-open-tx]').forEach(function (b) { b.addEventListener('click', function () { openModal('tx'); }); });
+      document.querySelectorAll('[data-open-savings]').forEach(function (b) { b.addEventListener('click', function () { openModal('sav'); }); });
+      document.querySelectorAll('[data-open-goal]').forEach(function (b) { b.addEventListener('click', function () { openModal('goal'); }); });
+      document.querySelectorAll('[data-open-password]').forEach(function (b) { b.addEventListener('click', function () { openModal('pass'); }); });
+      document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { modal.close(); }); });
+      modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
+      document.querySelectorAll('#txKind button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          txKindValue = b.getAttribute('data-kind');
+          document.querySelectorAll('#txKind button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        });
+      });
+
+      function addTxRow(name, amount, kind) {
+        var list = document.getElementById('txList');
+        if (!list) return;
+        var row = document.createElement('div');
+        row.className = 'tx';
+        row.setAttribute('data-kind', kind);
+        row.innerHTML = '<span class="pay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#' + (kind === 'in' ? 'ic-in' : 'ic-out') + '"/></svg></span>' +
+          '<div><div class="tx-name"></div><div class="tx-meta">Qöda kiritildi</div></div><div class="tx-date"></div><div class="tx-amt ' + kind + '"></div>';
+        row.querySelector('.tx-name').textContent = name;
+        row.querySelector('.tx-date').textContent = todayShort();
+        row.querySelector('.tx-amt').textContent = (kind === 'in' ? '+' : '−') + group(amount);
+        list.insertBefore(row, list.firstChild);
+        var c = document.getElementById('txCount');
+        if (c) c.textContent = list.querySelectorAll('.tx').length;
+        applyTxFilter();
+      }
+
+      function addContribution(amount) {
+        var list = document.getElementById('contribList');
+        if (!list) return;
+        var row = document.createElement('div');
+        row.className = 'pay';
+        row.innerHTML = '<span class="pay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-in"/></svg></span><div><div class="pay-name">Yangi kirim</div><div class="pay-meta"></div></div><div class="contrib-amt"></div>';
+        row.querySelector('.pay-meta').textContent = todayShort();
+        row.querySelector('.contrib-amt').textContent = '+' + group(amount);
+        list.insertBefore(row, list.firstChild);
+      }
+
+      function addGoal(name, target) {
+        var list = document.getElementById('goalList');
+        if (!list) return;
+        var row = document.createElement('div');
+        row.className = 'goal-row';
+        row.innerHTML = '<div class="goal-top"><span></span><b>0%</b></div><div class="progress"><i style="width:0%"></i></div><div class="goal-meta"></div>';
+        row.querySelector('.goal-top span').textContent = name;
+        row.querySelector('.goal-meta').textContent = '0 / ' + group(target) + ' söm';
+        list.appendChild(row);
+      }
+
+      modalForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        modalMsg.textContent = '';
+        if (modalMode === 'tx') {
+          var name = document.getElementById('txName').value.trim();
+          var amt = parseAmount(document.getElementById('txAmount').value);
+          if (!name) { modalMsg.textContent = 'Nomini kiriting.'; return; }
+          if (!amt) { modalMsg.textContent = 'Summani kiriting.'; return; }
+          addTxRow(name, amt, txKindValue);
+          modal.close();
+        } else if (modalMode === 'sav') {
+          var s = parseAmount(document.getElementById('savAmount').value);
+          if (!s) { modalMsg.textContent = 'Summani kiriting.'; return; }
+          savingsTotal += s;
+          renderSavings();
+          addContribution(s);
+          modal.close();
+        } else if (modalMode === 'goal') {
+          var gname = document.getElementById('goalName').value.trim();
+          var gtarget = parseAmount(document.getElementById('goalTarget').value);
+          if (!gname) { modalMsg.textContent = 'Maqsad nomini kiriting.'; return; }
+          if (!gtarget) { modalMsg.textContent = 'Maqsad summasini kiriting.'; return; }
+          addGoal(gname, gtarget);
+          modal.close();
+        } else if (modalMode === 'pass') {
+          var np = document.getElementById('passNew').value;
+          if (np.length < 6) { modalMsg.textContent = 'Parol kamida 6 belgidan bölişi kerak.'; return; }
+          sb.auth.updateUser({ password: np }).then(function (res) {
+            if (res.error) { modalMsg.textContent = uzError(res.error.message); return; }
+            modalMsg.style.color = 'var(--muted)';
+            modalMsg.textContent = 'Parol özgardi.';
+            document.getElementById('passNew').value = '';
+          });
+        }
+      });
+
+      /* ---------- bir martalik profil ---------- */
+      var ob = document.getElementById('onboard');
+      var obForm = document.getElementById('onboardForm');
+      var obName = document.getElementById('obName');
+      var obDate = document.getElementById('obDate');
+      var obMsg = document.getElementById('obMsg');
+      var obUser = null;
+
+      ob.addEventListener('cancel', function (e) { e.preventDefault(); });
+      ob.addEventListener('close', function () { if (obArt) obArt.stop(); });
+      document.querySelector('[data-onboard-exit]').addEventListener('click', function () {
+        ob.close();
+        sb.auth.signOut();
+        showLoginScreen();
+      });
+      obDate.addEventListener('input', function () {
+        var v = obDate.value.replace(/\D/g, '').slice(0, 8);
+        var out = v;
+        if (v.length > 2) out = v.slice(0, 2) + '.' + v.slice(2);
+        if (v.length > 4) out = v.slice(0, 2) + '.' + v.slice(2, 4) + '.' + v.slice(4);
+        obDate.value = out;
+      });
+
+      function profileData(user) {
+        var md = (user && user.user_metadata) || {};
+        return { full_name: md.full_name || '', birth_date: md.birth_date || '' };
+      }
+      function localProfile(user) {
+        try {
+          var p = JSON.parse(localStorage.getItem('hisobchi.profile') || 'null');
+          return p && user && p.user_id === user.id ? p : null;
+        } catch (e) { return null; }
+      }
+      function formatBirth(iso) {
+        var p = String(iso).split('-');
+        return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso;
+      }
+      function applyProfile(data) {
+        if (!data || !data.full_name) return;
+        var first = data.full_name.split(/\s+/)[0];
+        titles.umumiy = 'Salom, ' + first;
+        var active = document.querySelector('.view.active');
+        if (active && active.id === 'view-umumiy') pageTitle.textContent = titles.umumiy;
+        var nm = document.querySelector('.profile-card .nm');
+        var em = document.querySelector('.profile-card .em');
+        if (nm) nm.textContent = data.full_name;
+        if (em && obUser && obUser.email) {
+          em.textContent = '@' + obUser.email.split('@')[0] + (data.birth_date ? ' · ' + formatBirth(data.birth_date) : '');
+        }
+      }
+      function askProfile(user) {
+        if (!user) return false;
+        obUser = user;
+        var data = profileData(user);
+        if (data.full_name && data.birth_date) { applyProfile(data); return false; }
+        var local = localProfile(user);
+        if (local && local.full_name && local.birth_date) {
+          applyProfile(local);
+          if (sb && sb.auth) sb.auth.updateUser({ data: local }).then(function () {}, function () {});
+          return false;
+        }
+        obName.value = data.full_name || '';
+        obDate.value = data.birth_date ? formatBirth(data.birth_date) : '';
+        obMsg.textContent = '';
+        if (!ob.open) ob.showModal();
+        if (obArt) setTimeout(function () { obArt.start(); }, 80);
+        setTimeout(function () { obName.focus(); }, 40);
+        return true;
+      }
+      obForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = obName.value.trim();
+        var date = obDate.value.trim();
+        if (name.length < 3) { obMsg.textContent = 'Ism va familiyani kiriting.'; obName.focus(); return; }
+        var dm = date.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+        if (!dm) { obMsg.textContent = "Tuğilgan sanani KK.OO.YYYY körinişida kiriting."; obDate.focus(); return; }
+        var dd = +dm[1], mm = +dm[2], yy = +dm[3];
+        var dt = new Date(yy, mm - 1, dd);
+        if (mm < 1 || mm > 12 || dd < 1 || dt.getDate() !== dd || dt.getMonth() !== mm - 1 || yy < 1900 || dt > new Date()) {
+          obMsg.textContent = "Tuğilgan sana notoğri."; obDate.focus(); return;
+        }
+        var iso = yy + '-' + String(mm).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
+        var data = { full_name: name, birth_date: iso };
+        try {
+          localStorage.setItem('hisobchi.profile', JSON.stringify({
+            full_name: name, birth_date: date, user_id: obUser ? obUser.id : ''
+          }));
+        } catch (e2) {}
+        if (obUser && sb && sb.auth) {
+          sb.auth.updateUser({ data: data }).then(function (res) {
+            if (res.error) { obMsg.textContent = 'Saqlaşda xatolik: ' + uzError(res.error.message); return; }
+            applyProfile(data);
+            ob.close();
+            openApp();
+          }, function () {
+            obMsg.textContent = 'Ulanişda xatolik. Qayta urinib köring.';
+          });
+        } else {
+          applyProfile(data);
+          ob.close();
+          openApp();
+        }
+      });
+
+      renderSavings();
+    })();
+
+    /* ---------- animatsiya: zarraçalar ---------- */
+    function initArt(canvasId, withEvents, autoStart, noBackdrop, opts) {
+      opts = opts || {};
+      var hBox = opts.hBox || 0;
+      var wordSize = opts.wordFill ? 96 : 46;
+      var wordLimit = opts.wordFill ? 196 : 192;
+      var wordFit = !!opts.wordFit;
+      var fontFamily = opts.font || 'Batica Sans';
+      var density = opts.density || 115;
+      var maxParts = opts.maxParts || 680;
+      var hMaxParts = opts.hMaxParts || 0;
+      var canvas = document.getElementById(canvasId);
+      if (!canvas) return null;
+      var ctx = canvas.getContext('2d');
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var W = 0, H = 0, parts = [], raf = 0, shapeIdx = 0, lastMorph = 0, running = false;
+      var soft = document.createElement('canvas');
+      var sctx = soft.getContext('2d');
+      var blobCache = {};
+      var MORPH_MS = [1800, 3600];
+      var textCache = {};
+
+      function textPoints(word) {
+        if (textCache[word]) return textCache[word];
+        var c = document.createElement('canvas');
+        c.width = c.height = 200;
+        var x = c.getContext('2d');
+        x.fillStyle = '#fff';
+        x.textAlign = 'center';
+        x.textBaseline = 'middle';
+        var isWord = word.length > 2;
+        var edgeRep = isWord && opts.wordFill ? 3 : 2;
+        var size = isWord ? wordSize : 180;
+        var limit = isWord ? wordLimit : 186;
+        var weight = 700;
+        x.font = weight + ' ' + size + 'px ' + fontFamily + ', system-ui, sans-serif';
+        if (isWord && 'letterSpacing' in x) x.letterSpacing = '3px';
+        while (size > 10 && x.measureText(word).width > limit) {
+          size -= 2;
+          x.font = weight + ' ' + size + 'px ' + fontFamily + ', system-ui, sans-serif';
+        }
+        x.fillText(word, 100, 100);
+        if (isWord && opts.wordFill) {
+          x.strokeStyle = '#fff';
+          x.lineWidth = 2.5;
+          x.strokeText(word, 100, 100);
+        }
+        var d = x.getImageData(0, 0, 200, 200).data;
+        var pts = [], edges = [];
+        for (var cy = 0; cy < 200; cy++) {
+          for (var cx = 0; cx < 200; cx++) {
+            var i = (cy * 200 + cx) * 4;
+            if (d[i + 3] <= 110) continue;
+            var pt = { x: cx / 200, y: cy / 200, a: Math.random() * Math.PI };
+            pts.push(pt);
+            if (cx === 0 || cy === 0 || cx === 199 || cy === 199 ||
+                d[i - 4 + 3] <= 110 || d[i + 4 + 3] <= 110 ||
+                d[i - 800 + 3] <= 110 || d[i + 800 + 3] <= 110) {
+              for (var er = 0; er < edgeRep; er++) edges.push(pt);
+            }
+          }
+        }
+        var all = pts.concat(edges);
+        textCache[word] = all;
+        return all;
+      }
+
+      function assign(kind) {
+        var n = parts.length;
+        var base = kind === 'h' ? textPoints('H') : textPoints('Hisobçi');
+        var src = base.slice();
+        for (var s = src.length - 1; s > 0; s--) {
+          var j = Math.floor(Math.random() * (s + 1));
+          var tmp = src[s]; src[s] = src[j]; src[j] = tmp;
+        }
+        var hs = Math.min(W, H, hBox);
+        var box = null;
+        if (wordFit && kind !== 'h') {
+          var minX = 1, maxX = 0, minY = 1, maxY = 0;
+          for (var k = 0; k < base.length; k++) {
+            if (base[k].x < minX) minX = base[k].x;
+            if (base[k].x > maxX) maxX = base[k].x;
+            if (base[k].y < minY) minY = base[k].y;
+            if (base[k].y > maxY) maxY = base[k].y;
+          }
+          var bw = Math.max(.001, maxX - minX), bh = Math.max(.001, maxY - minY);
+          var sc = Math.min(W * .94 / bw, H * .94 / bh);
+          box = { ox: (W - bw * sc) / 2 - minX * sc, oy: (H - bh * sc) / 2 - minY * sc, sc: sc };
+        }
+        for (var i = 0; i < n; i++) {
+          var p = src[i % src.length];
+          if (kind === 'h' && hBox) {
+            parts[i].tx = (W - hs) / 2 + p.x * hs;
+            parts[i].ty = (H - hs) / 2 + p.y * hs;
+          } else if (box) {
+            parts[i].tx = box.ox + p.x * box.sc;
+            parts[i].ty = box.oy + p.y * box.sc;
+          } else {
+            parts[i].tx = p.x * W;
+            parts[i].ty = p.y * H;
+          }
+          parts[i].ta = kind === 'h' ? p.a : (Math.random() - .5) * .8;
+          parts[i].tl = kind === 'h' ? 3 + Math.random() * 4 : 2 + Math.random() * 2.5;
+          parts[i].on = !(kind === 'h' && hMaxParts && i >= hMaxParts);
+        }
+      }
+
+      function blob(light) {
+        var key = light ? 'w' : 'b';
+        if (blobCache[key]) return blobCache[key];
+        var c = document.createElement('canvas');
+        c.width = c.height = 32;
+        var x = c.getContext('2d');
+        var g = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+        var col = light ? '255,255,255' : '0,0,0';
+        g.addColorStop(0, 'rgba(' + col + ',1)');
+        g.addColorStop(.45, 'rgba(' + col + ',.8)');
+        g.addColorStop(1, 'rgba(' + col + ',0)');
+        x.fillStyle = g;
+        x.fillRect(0, 0, 32, 32);
+        blobCache[key] = c;
+        return c;
+      }
+
+      function paintBackdrop() {
+        if (!parts.length || !soft.width || !soft.height) return;
+        var img = blob(document.body.classList.contains('l'));
+        var size = Math.max(9, Math.min(W, H) * .1) / 3;
+        sctx.clearRect(0, 0, soft.width, soft.height);
+        sctx.globalAlpha = .55;
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          if (!p.on) continue;
+          sctx.drawImage(img, p.x / 3 - size / 2, p.y / 3 - size / 2, size, size);
+        }
+        sctx.globalAlpha = 1;
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(soft, 0, 0, W, H);
+        ctx.restore();
+      }
+
+      function setup() {
+        var r = canvas.getBoundingClientRect();
+        W = Math.max(1, r.width);
+        H = Math.max(1, r.height);
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        soft.width = Math.ceil(W / 3);
+        soft.height = Math.ceil(H / 3);
+
+        var n = Math.round(Math.min(maxParts, Math.max(220, (W * H) / density)));
+        parts = [];
+        for (var i = 0; i < n; i++) {
+          var pk = 0.02 + Math.random() * 0.028;
+          parts.push({
+            x: W / 2 + (Math.random() - .5) * W * .25,
+            y: H / 2 + (Math.random() - .5) * H * .25,
+            vx: 0, vy: 0,
+            tx: 0, ty: 0, ta: 0,
+            a: Math.random() * Math.PI,
+            len: 3 + Math.random() * 5,
+            tl: 4,
+            al: .32 + Math.random() * .58,
+            w: .9 + Math.random() * .6,
+            k: pk,
+            r: 1 - 2 * Math.sqrt(pk),
+            on: true
+          });
+        }
+        assign('h');
+        shapeIdx = 0;
+        lastMorph = performance.now();
+      }
+
+      function frame(now) {
+        if (!running) return;
+        if (now - lastMorph > MORPH_MS[shapeIdx % 2]) {
+          shapeIdx++;
+          assign(shapeIdx % 2 === 0 ? 'h' : 's');
+          lastMorph = now;
+        }
+
+        ctx.clearRect(0, 0, W, H);
+        if (!noBackdrop) paintBackdrop();
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(Math.sin(now * .0004) * .05);
+        ctx.translate(-W / 2, -H / 2);
+        ctx.lineCap = 'round';
+
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          p.vx = (p.vx + (p.tx - p.x) * p.k) * p.r;
+          p.vy = (p.vy + (p.ty - p.y) * p.k) * p.r;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          var d = p.ta - p.a;
+          while (d > Math.PI) d -= Math.PI * 2;
+          while (d < -Math.PI) d += Math.PI * 2;
+          p.a += d * .07;
+          p.len += (p.tl - p.len) * .08;
+
+          var sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+          var ang = sp > 2 ? Math.atan2(p.vy, p.vx) : p.a;
+          if (!p.on) continue;
+
+          ctx.strokeStyle = 'rgba(' + (document.body.classList.contains('l') ? '0,0,0' : '255,255,255') + ',' + p.al + ')';
+          ctx.lineWidth = p.w;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + Math.cos(ang) * p.len, p.y + Math.sin(ang) * p.len);
+          ctx.stroke();
+        }
+        ctx.restore();
+        raf = requestAnimationFrame(frame);
+      }
+
+      function start() {
+        setup();
+        if (reduced) {
+          ctx.clearRect(0, 0, W, H);
+          for (var i = 0; i < parts.length; i++) {
+            parts[i].x = parts[i].tx;
+            parts[i].y = parts[i].ty;
+            parts[i].len = parts[i].tl;
+            parts[i].a = parts[i].ta;
+          }
+          if (!noBackdrop) paintBackdrop();
+          ctx.lineCap = 'round';
+          for (var j = 0; j < parts.length; j++) {
+            var p = parts[j];
+            if (!p.on) continue;
+            ctx.strokeStyle = 'rgba(' + (document.body.classList.contains('l') ? '0,0,0' : '255,255,255') + ',' + p.al + ')';
+            ctx.lineWidth = p.w;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x + Math.cos(p.a) * p.len, p.y + Math.sin(p.a) * p.len);
+            ctx.stroke();
+          }
+          return;
+        }
+        running = true;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(frame);
+      }
+
+      function stop() {
+        running = false;
+        cancelAnimationFrame(raf);
+      }
+
+      var rt;
+      window.addEventListener('resize', function () {
+        clearTimeout(rt);
+        rt = setTimeout(function () {
+          var was = running;
+          stop();
+          setup();
+          if (was) {
+            running = true;
+            raf = requestAnimationFrame(frame);
+          }
+        }, 200);
+      });
+
+      if (withEvents) {
+        document.addEventListener('art:pause', stop);
+        document.addEventListener('art:play', start);
+      }
+      if (autoStart !== false) {
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(start);
+        } else {
+          start();
+        }
+      }
+      return { start: start, stop: stop };
+    }
+    var artBoot = function () { initArt('art', true, true); };
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load("400 100px 'Batica Sans'").then(artBoot, artBoot);
+    } else {
+      artBoot();
+    }
+    var obArt = initArt('obArt', false, false, true, { hBox: 150, wordFill: true, wordFit: true, font: "'Batica Sans'", density: 75, maxParts: 1050, hMaxParts: 680 });
+
+    /* ---------- fon: nuqtali tölqin ---------- */
+    (function () {
+      var canvas = document.getElementById('bgArt');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var W = 0, H = 0, raf = 0, running = true;
+      var SIN = new Float32Array(4096);
+      for (var si = 0; si < 4096; si++) SIN[si] = Math.sin(si * Math.PI * 2 / 4096);
+      var K = 4096 / (Math.PI * 2), MASK = 4095, COSO = 1024;
+      var dotN = 0, dX, dY, dA, dB, dC, dD;
+      var gap = 15, base = 1.1;
+      var colCaçe = '', alphaStr = null;
+
+      function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        gap = W < 700 ? 15 : 19;
+        base = W < 700 ? 1.1 : 1.3;
+        var cols = Math.ceil(W / gap), rows = Math.ceil(H / gap);
+        if (cols * rows > 6000) {
+          gap = Math.ceil(Math.sqrt(W * H / 6000));
+          cols = Math.ceil(W / gap); rows = Math.ceil(H / gap);
+        }
+        dotN = cols * rows;
+        dX = new Float32Array(dotN); dY = new Float32Array(dotN);
+        dA = new Float32Array(dotN); dB = new Float32Array(dotN);
+        dC = new Float32Array(dotN); dD = new Float32Array(dotN);
+        var i = 0;
+        for (var y = gap / 2; y < H && i < dotN; y += gap) {
+          for (var x = gap / 2; x < W && i < dotN; x += gap, i++) {
+            var nx = x * 0.006, ny = y * 0.006;
+            dX[i] = x; dY[i] = y;
+            dA[i] = nx * 2.2 * K;
+            dB[i] = ny * 2.8 * K;
+            dC[i] = (nx + ny) * 1.9 * K;
+            dD[i] = Math.sqrt((nx - 3.2) * (nx - 3.2) + (ny - 2.4) * (ny - 2.4)) * 2.4 * K;
+          }
+        }
+        dotN = i;
+        colCaçe = '';
+      }
+
+      function colors(light) {
+        var col = light ? '0,0,0' : '255,255,255';
+        if (col === colCaçe) return;
+        colCaçe = col;
+        alphaStr = new Array(12);
+        for (var k = 0; k < 12; k++) alphaStr[k] = 'rgba(' + col + ',' + (0.1 + (k + 0.5) / 12 * 0.72).toFixed(3) + ')';
+      }
+
+      function draw(now) {
+        if (!running) return;
+        if (!reduced) raf = requestAnimationFrame(draw);
+
+        var t = now * 0.0025;
+        colors(document.body.classList.contains('l'));
+        var T1 = t * 0.6 * K, T2 = t * 0.45 * K, T3 = t * 0.8 * K, T4 = t * 0.9 * K;
+        var g2 = gap * 0.2;
+
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < dotN; i++) {
+          var v = SIN[((dA[i] + T1) | 0) & MASK] * SIN[((dB[i] - T2 + COSO) | 0) & MASK]
+                + SIN[((dC[i] + T3) | 0) & MASK]
+                + SIN[((dD[i] - T4 + COSO) | 0) & MASK];
+          v = (v + 3) / 6;
+          if (v < 0) v = 0;
+          else if (v > 1) v = 1;
+          var r = base + v * v * g2;
+          var k = (v * 12) | 0;
+          if (k > 11) k = 11;
+          ctx.fillStyle = alphaStr[k];
+          ctx.fillRect(dX[i] - r / 2, dY[i] - r / 2, r, r);
+        }
+      }
+
+      function start() {
+        resize();
+        running = true;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', function () {
+        clearTimeout(window.__bgT);
+        window.__bgT = setTimeout(function () {
+          cancelAnimationFrame(raf);
+          resize();
+          raf = requestAnimationFrame(draw);
+        }, 200);
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          running = false;
+          cancelAnimationFrame(raf);
+        } else if (!running) {
+          running = true;
+          raf = requestAnimationFrame(draw);
+        }
+      });
+
+      start();
+    })();
+
+  </script>
+
+  <script>
+    /* ---------- reja / kredit kartalar / jamğarma ---------- */
+    (function () {
+      var store = { cards: [], savings: [], plans: [] };
+      try {
+        var saved = JSON.parse(localStorage.getItem('hisobchi.data') || 'null');
+        if (saved) store = saved;
+      } catch (e) {}
+
+      function persist() {
+        try { localStorage.setItem('hisobchi.data', JSON.stringify(store)); } catch (e) {}
+      }
+      function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+      function group(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function num(v) { var n = Number(String(v).replace(/[^\d]/g, '')); return n > 0 ? n : 0; }
+      function mask(last4) { return '****' + last4; }
+      function findCard(id) { for (var i = 0; i < store.cards.length; i++) if (store.cards[i].id === id) return store.cards[i]; return null; }
+      function findSav(id) { for (var i = 0; i < store.savings.length; i++) if (store.savings[i].id === id) return store.savings[i]; return null; }
+
+      /* sana maydoni */
+      function maskDate(inp) {
+        inp.addEventListener('input', function () {
+          var v = inp.value.replace(/\D/g, '').slice(0, 8), out = v;
+          if (v.length > 2) out = v.slice(0, 2) + '.' + v.slice(2);
+          if (v.length > 4) out = v.slice(0, 2) + '.' + v.slice(2, 4) + '.' + v.slice(4);
+          inp.value = out;
+        });
+      }
+      function dateISO(v) {
+        var m = String(v).match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+        if (!m) return null;
+        var d = +m[1], mo = +m[2], y = +m[3];
+        var dt = new Date(y, mo - 1, d);
+        if (mo < 1 || mo > 12 || d < 1 || dt.getDate() !== d || dt.getMonth() !== mo - 1) return null;
+        return y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      }
+      function shortDate(iso) { if (!iso) return '--'; var p = iso.split('-'); return p.length > 2 ? p[2] + '.' + p[1] : iso; }
+      function maskDateValue(inp) {
+        var v = inp.value.replace(/\D/g, '').slice(0, 8), out = v;
+        if (v.length > 2) out = v.slice(0, 2) + '.' + v.slice(2);
+        if (v.length > 4) out = v.slice(0, 2) + '.' + v.slice(2, 4) + '.' + v.slice(4);
+        inp.value = out;
+      }
+      function formatAmount(inp) {
+        var caret = inp.selectionStart || 0;
+        var before = inp.value.slice(0, caret).replace(/\D/g, '').length;
+        var digits = inp.value.replace(/\D/g, '');
+        var formatted = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        inp.value = formatted;
+        var count = 0, pos = 0;
+        if (before > 0) {
+          for (var i = 0; i < formatted.length; i++) {
+            if (/\d/.test(formatted[i])) count++;
+            if (count === before) { pos = i + 1; break; }
+          }
+        }
+        try { inp.setSelectionRange(pos, pos); } catch (e) {}
+        return digits;
+      }
+      document.addEventListener('input', function (e) {
+        var inp = e.target;
+        if (!inp || !inp.matches || !inp.matches('[data-amount]')) return;
+        formatAmount(inp);
+      });
+
+      /* elementlar */
+      var planEmpty = document.getElementById('planEmpty'), planContent = document.getElementById('planContent');
+      var cardEmpty = document.getElementById('cardEmpty'), cardContent = document.getElementById('cardContent');
+      var savEmpty = document.getElementById('savEmpty'), savContent = document.getElementById('savContent');
+
+      /* animatsiyalar */
+      var ART = { hBox: 150, wordFill: true, wordFit: true, font: "'Batica Sans'", density: 90, maxParts: 1050, hMaxParts: 680 };
+      var planArt = initArt('planArt', false, false);
+      var cardArt = initArt('cardArt', false, false);
+      var savArt = initArt('savArt', false, false);
+      var dashArt = initArt('dashArt', false, false);
+      var repArt = initArt('repArt', false, false);
+      var monArt = initArt('monArt', false, false);
+      var setArt = initArt('setArt', false, false);
+      var planModalArt = initArt('planModalArt', false, false, true, ART);
+      var cardModalArt = initArt('cardModalArt', false, false, true, ART);
+      var savModalArt = initArt('savModalArt', false, false, true, ART);
+
+      var secArts = { umumiy: dashArt, rejalastiriş: planArt, kredit: cardArt, jamgarma: savArt, hisobotlar: repArt, monitoring: monArt, sozlamalar: setArt };
+      var secCanvas = { umumiy: 'dashArt', rejalastiriş: 'planArt', kredit: 'cardArt', jamgarma: 'savArt', hisobotlar: 'repArt', monitoring: 'monArt', sozlamalar: 'setArt' };
+      var alwaysEmpty = { umumiy: 1, hisobotlar: 1, monitoring: 1, sozlamalar: 1 };
+      function isEmptyActive() {
+        var active = document.querySelector('.view.active');
+        var name = active ? active.id.replace('view-', '') : '';
+        if (name === 'rejalastiriş') return planEmpty && !planEmpty.hidden;
+        if (name === 'kredit') return cardEmpty && !cardEmpty.hidden;
+        if (name === 'jamgarma') return savEmpty && !savEmpty.hidden;
+        if (alwaysEmpty[name]) return true;
+        return false;
+      }
+      function syncSecArt() {
+        var active = document.querySelector('.view.active');
+        var name = active ? active.id.replace('view-', '') : '';
+        var dialogOpen = !!document.querySelector('dialog[open]');
+        Object.keys(secArts).forEach(function (k) {
+          var a = secArts[k], cv = document.getElementById(secCanvas[k]);
+          if (!a || !cv) return;
+          if (k === name && cv.offsetParent !== null && !dialogOpen) a.start(); else a.stop();
+        });
+        document.body.classList.toggle('is-empty', !!isEmptyActive());
+      }
+      document.querySelectorAll('.sec-art').forEach(function (cv) {
+        cv.addEventListener('click', function () {
+          var b = document.querySelector('[data-theme]');
+          if (b) b.click();
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-view]')) setTimeout(syncSecArt, 80);
+      });
+
+      /* ---------- kredit kartalar ---------- */
+      function renderCards() {
+        var list = document.getElementById('cardList');
+        list.innerHTML = '';
+        store.cards.forEach(function (c) {
+          var el = document.createElement('div');
+          el.className = 'fin-item';
+          el.innerHTML = '<span class="pay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-credit"/></svg></span>' +
+            '<div class="break"><div class="nm"></div><div class="no"></div></div><div class="sum"></div>' +
+            '<button class="act-del" type="button" aria-label="Öçiriş"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"/></svg></button>';
+          el.querySelector('.nm').textContent = c.bank;
+          el.querySelector('.no').textContent = mask(c.last4);
+          el.querySelector('.sum').innerHTML = group(c.limit) + '<small>kredit · ' + group(c.used || 0) + ' işlatildi</small>';
+          el.querySelector('.act-del').addEventListener('click', function () {
+            store.cards = store.cards.filter(function (x) { return x.id !== c.id; });
+            persist(); renderCards();
+          });
+          list.appendChild(el);
+        });
+        cardEmpty.hidden = store.cards.length > 0;
+        cardContent.hidden = store.cards.length === 0;
+        syncSecArt();
+      }
+
+      /* ---------- jamğarmalar ---------- */
+      function renderSavingsList() {
+        var list = document.getElementById('savingsList');
+        list.innerHTML = '';
+        store.savings.forEach(function (s) {
+          var el = document.createElement('div');
+          el.className = 'fin-item';
+          el.innerHTML = '<span class="pay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vault"/></svg></span>' +
+            '<div class="break"><div class="nm"></div><div class="no"></div></div><div class="sum"></div>' +
+            '<button class="act-del" type="button" aria-label="Öçiriş"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"/></svg></button>';
+          el.querySelector('.nm').textContent = s.name;
+          el.querySelector('.no').textContent = mask(s.last4);
+          el.querySelector('.sum').innerHTML = group(s.balance || 0) + '<small>balans</small>';
+          el.querySelector('.act-del').addEventListener('click', function () {
+            store.savings = store.savings.filter(function (x) { return x.id !== s.id; });
+            persist(); renderSavingsList();
+          });
+          list.appendChild(el);
+        });
+        savEmpty.hidden = store.savings.length > 0;
+        savContent.hidden = store.savings.length === 0;
+        syncSecArt();
+      }
+
+      /* ---------- rejalar ---------- */
+      function findPlan(id) { for (var i = 0; i < store.plans.length; i++) if (store.plans[i].id === id) return store.plans[i]; return null; }
+      function planItemRow(it) {
+        var el = document.createElement('div');
+        el.className = 'plan-item' + (it.done ? ' done' : '');
+        el.innerHTML = '<span class="dt"></span><div><div class="nm"></div><div class="meta"></div></div><div class="amt"></div>' +
+          (it.done ? '<span class="ok">Bajarildi</span>' : '<button class="ok" type="button">Bajarildi</button>');
+        el.querySelector('.dt').textContent = shortDate(it.date);
+        el.querySelector('.nm').textContent = it.name;
+        var meta = [];
+        if (it.cardId) { var c = findCard(it.cardId); if (c) meta.push('Kredit: ' + c.bank + ' ' + mask(c.last4)); }
+        if (it.savId) { var s = findSav(it.savId); if (s) meta.push('Jamğarma: ' + s.name + ' ' + mask(s.last4)); }
+        el.querySelector('.meta').textContent = meta.join(' · ') || 'Boğlanmagan';
+        el.querySelector('.amt').textContent = group(it.amount);
+        var btn = el.querySelector('button.ok');
+        if (btn) btn.addEventListener('click', function () {
+          btn.remove();
+          var inp = document.createElement('input');
+          inp.className = 'ok-amt';
+          inp.value = group(it.amount);
+          inp.setAttribute('inputmode', 'numeric');
+          inp.setAttribute('data-amount', '');
+          var yes = document.createElement('button');
+          yes.className = 'ok-yes';
+          yes.type = 'button';
+          yes.textContent = '✓';
+          el.appendChild(inp);
+          el.appendChild(yes);
+          inp.focus();
+          yes.addEventListener('click', function () {
+            var val = num(inp.value);
+            if (!val) return;
+            if (it.cardId) { var cc = findCard(it.cardId); if (cc) cc.used = (cc.used || 0) + val; }
+            if (it.savId) { var ss = findSav(it.savId); if (ss) ss.balance = (ss.balance || 0) + val; }
+            it.done = true;
+            persist(); renderPlans(); renderCards(); renderSavingsList();
+          });
+        });
+        return el;
+      }
+      function renderPlanGroup(listId, kind) {
+        var list = document.getElementById(listId);
+        list.innerHTML = '';
+        var plans = store.plans.filter(function (pl) { return (pl.kind || 'xarajat') === kind; });
+        var sum = 0;
+        plans.forEach(function (pl) {
+          var block = document.createElement('div');
+          block.className = 'plan-block';
+          var head = document.createElement('div');
+          head.className = 'plan-block-head';
+          head.innerHTML = '<span class="plan-title"></span>' +
+            '<button class="plan-act" type="button" data-edit aria-label="Tahrirlaş"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-edit"/></svg></button>' +
+            '<button class="plan-act" type="button" data-del aria-label="Öçiriş"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-trash"/></svg></button>';
+          head.querySelector('.plan-title').textContent = pl.name || 'Reja';
+          head.querySelector('[data-edit]').addEventListener('click', function () { openPlan(pl); });
+          head.querySelector('[data-del]').addEventListener('click', function () {
+            if (!window.confirm('"' + (pl.name || 'Reja') + '" öçirilsinmi?')) return;
+            store.plans = store.plans.filter(function (x) { return x.id !== pl.id; });
+            persist(); renderPlans();
+          });
+          block.appendChild(head);
+          pl.items.forEach(function (it) { sum += it.amount || 0; block.appendChild(planItemRow(it)); });
+          list.appendChild(block);
+        });
+        if (!plans.length) {
+          var none = document.createElement('div');
+          none.className = 'plan-none';
+          none.textContent = 'Hozirça reja yoq';
+          list.appendChild(none);
+        } else {
+          var tot = document.createElement('div');
+          tot.className = 'plan-total-row';
+          tot.innerHTML = '<span>Umumiy summa</span><b></b>';
+          tot.querySelector('b').textContent = group(sum) + ' söm';
+          list.appendChild(tot);
+        }
+        return plans.length > 0;
+      }
+      function renderPlans() {
+        var hasX = renderPlanGroup('planList', 'xarajat');
+        var hasJ = renderPlanGroup('savPlanList', 'jamgarma');
+        document.getElementById('xCol').hidden = !hasX;
+        document.getElementById('jCol').hidden = !hasJ;
+        document.querySelector('.plans-dash').classList.toggle('single', !(hasX && hasJ));
+        planEmpty.hidden = hasX || hasJ;
+        planContent.hidden = !(hasX || hasJ);
+        syncSecArt();
+      }
+
+      /* ---------- reja oynasi ---------- */
+      var planModal = document.getElementById('planModal');
+      var planRowsEl = document.getElementById('planRows');
+      var rowsByKind = { xarajat: [blankItem()], jamgarma: [blankItem()] };
+      var planItems = rowsByKind.xarajat;
+      var refocusGuard = false;
+
+      function popMarkup() {
+        return '<div class="field-pop" hidden>' +
+          '<div class="pop-sec" data-pop="card"><span class="pay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-credit"/></svg></span><span>Kredit karta</span><span class="arrow">›</span></div>' +
+          '<div class="pop-list" data-list="card" hidden></div>' +
+          '<div class="pop-sec" data-pop="sav"><span class="pay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vault"/></svg></span><span>Jamğarma</span><span class="arrow">›</span></div>' +
+          '<div class="pop-list" data-list="sav" hidden></div>' +
+          '</div>';
+      }
+      function renderTags(row, it) {
+        var wrap = row.querySelector('.row-tags');
+        wrap.innerHTML = '';
+        function tag(text) {
+          var t = document.createElement('span');
+          t.className = 'row-tag';
+          t.textContent = text;
+          wrap.appendChild(t);
+        }
+        if (it.cardId) { var c = findCard(it.cardId); if (c) tag('Kredit: ' + c.bank + ' ' + mask(c.last4)); }
+        if (it.savId) { var s = findSav(it.savId); if (s) tag('Jamğarma: ' + s.name + ' ' + mask(s.last4)); }
+      }
+      function updatePlanTotal() {
+        var total = planItems.reduce(function (a, b) { return a + (b.amount || 0); }, 0);
+        document.getElementById('planTotal').textContent = group(total) + ' söm';
+      }
+      function renderPlanRows(focusIndex) {
+        planRowsEl.innerHTML = '';
+        planItems.forEach(function (it, i) {
+          var row = document.createElement('div');
+          row.className = 'plan-row';
+          row.dataset.row = i;
+          row.innerHTML = '<span class="idx">' + (i + 1) + '.</span>' +
+            '<label class="field"><input class="row-name" placeholder="Xarajat nomi" maxlength="40" autocomplete="off"></label>' +
+            '<label class="field"><input class="row-amount" inputmode="numeric" placeholder="Summa" autocomplete="off"></label>' +
+            '<label class="field row-date-wrap"><input class="row-date" inputmode="numeric" maxlength="10" placeholder="KK.OO.YYYY" autocomplete="off"></label>' +
+            '<button class="row-minus" type="button" aria-label="Qatorni öçiriş"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-minus"/></svg></button>' +
+            '<button class="row-plus" type="button" aria-label="Yana qöşiş"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg></button>' +
+            '<div class="row-tags"></div>' + popMarkup();
+          row.querySelector('.row-name').value = it.name || '';
+          row.querySelector('.row-amount').value = it.amount ? group(it.amount) : '';
+          row.querySelector('.row-date').value = it.date || '';
+          renderTags(row, it);
+          planRowsEl.appendChild(row);
+        });
+        if (typeof focusIndex === 'number' && focusIndex >= 0) {
+          var target = planRowsEl.children[focusIndex];
+          if (target) target.querySelector('.row-name').focus();
+        }
+        updatePlanTotal();
+      }
+      function fillCardList(list) {
+        list.innerHTML = '';
+        if (!store.cards.length) { list.innerHTML = '<div class="pop-empty">Karta qöşilmagan</div>'; return; }
+        store.cards.forEach(function (c) {
+          var el = document.createElement('div');
+          el.className = 'pop-item';
+          el.dataset.card = c.id;
+          el.innerHTML = '<span></span><b></b>';
+          el.querySelector('span').textContent = c.bank;
+          el.querySelector('b').textContent = mask(c.last4);
+          list.appendChild(el);
+        });
+      }
+      function fillSavList(list) {
+        list.innerHTML = '';
+        if (!store.savings.length) { list.innerHTML = '<div class="pop-empty">Jamğarma qöşilmagan</div>'; return; }
+        store.savings.forEach(function (s) {
+          var el = document.createElement('div');
+          el.className = 'pop-item';
+          el.dataset.sav = s.id;
+          el.innerHTML = '<span></span><b></b>';
+          el.querySelector('span').textContent = s.name;
+          el.querySelector('b').textContent = mask(s.last4);
+          list.appendChild(el);
+        });
+      }
+      planRowsEl.addEventListener('click', function (e) {
+        var row = e.target.closest('.plan-row');
+        if (!row) return;
+        var i = +row.dataset.row;
+        var plus = e.target.closest('.row-plus');
+        if (plus && plus.tagName === 'BUTTON') {
+          planItems.splice(i + 1, 0, { name: '', amount: 0, date: '', cardId: null, savId: null });
+          renderPlanRows(i + 1);
+          return;
+        }
+        var minus = e.target.closest('.row-minus');
+        if (minus) {
+          if (planItems.length <= 1) planItems[0] = { name: '', amount: 0, date: '', cardId: null, savId: null };
+          else planItems.splice(i, 1);
+          renderPlanRows(Math.min(i, planItems.length - 1));
+          return;
+        }
+        var sec = e.target.closest('.pop-sec');
+        if (sec) {
+          var list = row.querySelector('[data-list="' + sec.dataset.pop + '"]');
+          if (sec.dataset.pop === 'card') fillCardList(list); else fillSavList(list);
+          list.hidden = !list.hidden;
+          return;
+        }
+        var item = e.target.closest('.pop-item');
+        if (item) {
+          if (item.dataset.card) { planItems[i].cardId = item.dataset.card; planItems[i].savId = null; }
+          if (item.dataset.sav) { planItems[i].savId = item.dataset.sav; planItems[i].cardId = null; }
+          renderTags(row, planItems[i]);
+          row.querySelector('.field-pop').hidden = true;
+          refocusGuard = true;
+          row.querySelector('.row-name').focus();
+        }
+      });
+      planRowsEl.addEventListener('input', function (e) {
+        var row = e.target.closest('.plan-row');
+        if (!row) return;
+        var i = +row.dataset.row;
+        if (e.target.classList.contains('row-name')) planItems[i].name = e.target.value;
+        if (e.target.classList.contains('row-amount')) {
+          planItems[i].amount = num(formatAmount(e.target));
+        }
+        if (e.target.classList.contains('row-date')) {
+          maskDateValue(e.target);
+          planItems[i].date = e.target.value;
+        }
+        updatePlanTotal();
+      });
+      planRowsEl.addEventListener('focusin', function (e) {
+        if (!e.target.matches('.row-name')) return;
+        if (refocusGuard) { refocusGuard = false; return; }
+        var row = e.target.closest('.plan-row');
+        planRowsEl.querySelectorAll('.field-pop').forEach(function (p) { p.hidden = true; });
+        var pop = row.querySelector('.field-pop');
+        if (pop) { pop.hidden = false; try { pop.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+      });
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('.field-pop') || e.target.closest('.row-name')) return;
+        document.querySelectorAll('.field-pop').forEach(function (p) { p.hidden = true; });
+      });
+
+      var planKind = 'xarajat';
+      var kindBtn = document.getElementById('planKindBtn');
+      var kindMenu = document.getElementById('kindMenu');
+      function syncKindUI() {
+        kindBtn.textContent = planKind === 'xarajat' ? 'Xarajatlar' : 'Jamğarma';
+        kindMenu.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.kind === planKind); });
+        kindMenu.hidden = true;
+        kindBtn.setAttribute('aria-expanded', 'false');
+        document.getElementById('planXarajat').hidden = planKind !== 'xarajat';
+        document.getElementById('planJamgarma').hidden = planKind !== 'jamgarma';
+        document.getElementById('planSubmit').hidden = planKind !== 'xarajat';
+        document.getElementById('planTotal').hidden = planKind !== 'xarajat';
+        if (planKind === 'xarajat') renderPlanRows();
+      }
+      function setPlanKind(kind) {
+        rowsByKind[planKind] = planItems;
+        planKind = kind;
+        planItems = rowsByKind[kind];
+        syncKindUI();
+      }
+      kindBtn.addEventListener('click', function () {
+        kindMenu.hidden = !kindMenu.hidden;
+        kindBtn.setAttribute('aria-expanded', String(!kindMenu.hidden));
+      });
+      kindMenu.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-kind]');
+        if (b) setPlanKind(b.dataset.kind);
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.kind-wrap')) kindMenu.hidden = true;
+      });
+
+      var editingPlanId = null;
+      function blankItem() { return { name: '', amount: 0, date: '', cardId: null, savId: null }; }
+      function isoToDots(iso) { if (!iso) return ''; var p = iso.split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso; }
+      function openPlan(plan) {
+        editingPlanId = plan ? plan.id : null;
+        rowsByKind = { xarajat: [blankItem()], jamgarma: [blankItem()] };
+        var kind = plan ? (plan.kind || 'xarajat') : 'xarajat';
+        if (plan) {
+          var mapped = plan.items.map(function (it) {
+            return { name: it.name, amount: it.amount, date: isoToDots(it.date), cardId: it.cardId || null, savId: it.savId || null };
+          });
+          if (mapped.length) rowsByKind[kind] = mapped;
+          document.getElementById('planName').value = plan.name || '';
+        } else {
+          document.getElementById('planName').value = '';
+        }
+        planKind = kind;
+        planItems = rowsByKind[kind];
+        document.getElementById('planModalTitle').textContent = plan ? 'Rejani tahrirlaş' : 'Yangi reja';
+        document.getElementById('planSubmit').textContent = plan ? 'Yangilaş' : 'Saqlaş';
+        document.getElementById('planMsg').textContent = '';
+        syncKindUI();
+        planModal.showModal();
+        syncSecArt();
+        if (planModalArt) setTimeout(function () { planModalArt.start(); }, 80);
+      }
+      planModal.addEventListener('close', function () {
+        if (planModalArt) planModalArt.stop();
+        syncSecArt();
+      });
+      document.querySelectorAll('[data-open-plan]').forEach(function (b) { b.addEventListener('click', function () { openPlan(); }); });
+      document.querySelector('[data-plan-close]').addEventListener('click', function () { planModal.close(); });
+      document.getElementById('planForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (planKind !== 'xarajat') return;
+        var msg = document.getElementById('planMsg');
+        var pname = document.getElementById('planName').value.trim();
+        if (!pname) { msg.textContent = 'Reja nomini kiriting.'; return; }
+        var items = [];
+        var oldItems = editingPlanId ? (findPlan(editingPlanId) || {}).items || [] : [];
+        for (var i = 0; i < planItems.length; i++) {
+          var it = planItems[i];
+          if (!it.name.trim() && !it.amount && !it.date) continue;
+          if (!it.name.trim()) { msg.textContent = (i + 1) + '-qatorda xarajat nomi yoq.'; return; }
+          if (!it.amount) { msg.textContent = (i + 1) + '-qatorda summa yoq.'; return; }
+          var iso = dateISO(it.date);
+          if (!iso) { msg.textContent = (i + 1) + '-qatorda sana KK.OO.YYYY körinişida bölişi kerak.'; return; }
+          items.push({ name: it.name.trim(), amount: it.amount, date: iso, cardId: it.cardId, savId: it.savId, done: oldItems[items.length] ? !!oldItems[items.length].done : false });
+        }
+        if (!items.length) { msg.textContent = 'Kamida bitta xarajat qatori kerak.'; return; }
+        var payload = { id: editingPlanId || uid(), name: pname, kind: planKind, items: items };
+        if (editingPlanId) {
+          var idx = -1;
+          for (var j = 0; j < store.plans.length; j++) if (store.plans[j].id === editingPlanId) idx = j;
+          if (idx > -1) store.plans[idx] = payload; else store.plans.push(payload);
+        } else {
+          store.plans.push(payload);
+        }
+        persist(); renderPlans(); planModal.close();
+      });
+
+      /* ---------- karta oynasi ---------- */
+      var cardModal = document.getElementById('cardModal');
+      function openCard() {
+        document.getElementById('cardForm').reset();
+        document.getElementById('cardMsg').textContent = '';
+        cardModal.showModal();
+        syncSecArt();
+        if (cardModalArt) setTimeout(function () { cardModalArt.start(); }, 80);
+      }
+      cardModal.addEventListener('close', function () {
+        if (cardModalArt) cardModalArt.stop();
+        syncSecArt();
+      });
+      document.querySelectorAll('[data-open-card]').forEach(function (b) { b.addEventListener('click', openCard); });
+      document.querySelector('[data-card-close]').addEventListener('click', function () { cardModal.close(); });
+      var last4Card = document.getElementById('cardLast4');
+      last4Card.addEventListener('input', function () { last4Card.value = last4Card.value.replace(/\D/g, '').slice(0, 4); });
+      document.getElementById('cardForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('cardMsg');
+        var bank = document.getElementById('cardBank').value.trim();
+        var last4 = last4Card.value.trim();
+        var limit = num(document.getElementById('cardLimit').value);
+        if (!bank) { msg.textContent = 'Bank nomini kiriting.'; return; }
+        if (last4.length !== 4) { msg.textContent = 'Kartaning oxirgi 4 raqamini kiriting.'; return; }
+        if (!limit) { msg.textContent = 'Kredit summasini kiriting.'; return; }
+        store.cards.push({ id: uid(), bank: bank, last4: last4, limit: limit, used: 0 });
+        persist(); renderCards(); cardModal.close();
+      });
+
+      /* ---------- jamğarma oynasi ---------- */
+      var savModal = document.getElementById('savModal');
+      function openSav() {
+        document.getElementById('savForm').reset();
+        document.getElementById('savMsg').textContent = '';
+        savModal.showModal();
+        syncSecArt();
+        if (savModalArt) setTimeout(function () { savModalArt.start(); }, 80);
+      }
+      savModal.addEventListener('close', function () {
+        if (savModalArt) savModalArt.stop();
+        syncSecArt();
+      });
+      document.querySelectorAll('[data-open-savnew]').forEach(function (b) { b.addEventListener('click', openSav); });
+      document.querySelector('[data-sav-close]').addEventListener('click', function () { savModal.close(); });
+      var last4Sav = document.getElementById('savLast4');
+      last4Sav.addEventListener('input', function () { last4Sav.value = last4Sav.value.replace(/\D/g, '').slice(0, 4); });
+      document.getElementById('savForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('savMsg');
+        var name = document.getElementById('savName').value.trim();
+        var last4 = last4Sav.value.trim();
+        if (!name) { msg.textContent = 'Jamğarma nomini kiriting.'; return; }
+        if (last4.length !== 4) { msg.textContent = 'Hisob raqamning 4 raqamini kiriting.'; return; }
+        store.savings.push({ id: uid(), name: name, last4: last4, balance: 0 });
+        persist(); renderSavingsList(); savModal.close();
+      });
+
+      var topAdd = document.getElementById('topAdd');
+      if (topAdd) topAdd.addEventListener('click', function () {
+        var active = document.querySelector('.view.active');
+        var name = active ? active.id.replace('view-', '') : '';
+        if (name === 'rejalastiriş') openPlan();
+        else if (name === 'kredit') openCard();
+        else if (name === 'jamgarma') openSav();
+        else {
+          var trigger = document.querySelector('[data-open-tx]');
+          if (trigger) trigger.click();
+        }
+      });
+
+      renderCards();
+      renderSavingsList();
+      renderPlans();
+    })();
+  </script>
+</body>
+</html>
