@@ -777,6 +777,18 @@
     .login.enter .stage, .login.enter .pill, .login.enter .pill-label span, .login.enter .switch-line{animation:none !important}
     .bg-art{animation:none !important; opacity:.55}
   }
+
+  /* profil pill'lari va sayt paydo bo'lişi */
+  #loginForm[hidden],#onboardForm[hidden]{display:none}
+  #obMsg:not(:empty){opacity:.8; margin-top:4px}
+  body.reveal .rail, body.reveal .top, body.reveal .view.active > *{animation:appIn 1.4s cubic-bezier(.16,1,.3,1) both}
+  body.reveal .top{animation-delay:.3s}
+  body.reveal .view.active > *:nth-child(1){animation-delay:.55s}
+  body.reveal .view.active > *:nth-child(2){animation-delay:.75s}
+  body.reveal .view.active > *:nth-child(3){animation-delay:.95s}
+  body.reveal .view.active > *:nth-child(n+4){animation-delay:1.15s}
+  @keyframes appIn{from{opacity:0; translate:0 18px}to{opacity:1; translate:0 0}}
+  @media (prefers-reduced-motion: reduce){body.reveal *{animation:none !important}}
 </style>
 </head>
 <body class="d locked">
@@ -910,6 +922,20 @@
             <button class="switch-btn" type="button" id="switchMode">Röyxatdan ötiş</button>
           </span>
         </div>
+      </form>
+      <form class="auth" id="onboardForm" novalidate hidden>
+        <div class="pill pill-light">
+          <input id="obName" type="text" maxlength="60" autocomplete="name" placeholder=" ">
+          <label class="pill-label" for="obName"><span>Ism va familiya</span></label>
+          <button class="act act-enter" type="submit" aria-label="Davom etiş"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="pill pill-dark">
+          <input id="obDate" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder=" ">
+          <label class="pill-label" for="obDate"><span>Tuğilgan sana</span></label>
+          <button class="act act-enter" type="submit" aria-label="Davom etiş"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+        </div>
+        <p class="err" id="obMsg" role="status" aria-live="polite"></p>
+        <div class="switch-row"><span class="line switch-line"><button class="switch-btn" type="button" data-onboard-exit>Çiqiş</button></span></div>
       </form>
     </div>
   </section>
@@ -1108,24 +1134,7 @@
     </form>
   </dialog>
 
-  <!-- bir martalik profil -->
-  <dialog class="modal" id="onboard" aria-labelledby="onboardTitle">
-    <form class="modal-box" id="onboardForm" novalidate>
-      <canvas class="ob-art" id="obArt" aria-hidden="true"></canvas>
-      <div class="ob-head">
-        <h2 id="onboardTitle">Hisobçiga xuş kelibsiz</h2>
-        <p class="muted-note">Iltimos ism şarifingizni va tuğilgan sanangizni kiriting</p>
-      </div>
-      <label class="field"><span>Ism va familiya</span><input id="obName" maxlength="60" autocomplete="name" placeholder="Masalan: Javohir Narziyev"></label>
-      <label class="field"><span>Tuğilgan sana</span><input id="obDate" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder="KK.OO.YYYY"></label>
-      <p class="modal-msg" id="obMsg" role="status" aria-live="polite"></p>
-      <button class="add-btn" type="submit" style="justify-content:center">Saqlaş</button>
-      <button class="btn-soft" type="button" data-onboard-exit>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-logout"/></svg>
-        Çiqiş
-      </button>
-    </form>
-  </dialog>
+  
 
   <!-- reja qöşiş -->
   <dialog class="modal" id="planModal" aria-labelledby="planModalTitle">
@@ -1206,7 +1215,8 @@
       var body = document.body;
       var sb = window.supabase.createClient(
         'https://xrtrnswvsgqogchiomcq.supabase.co',
-        'sb_publishable_StKShZF_0ZTrER1AvX8UhQ_S9TLOka3'
+        'sb_publishable_StKShZF_0ZTrER1AvX8UhQ_S9TLOka3',
+        { global: { fetch: function (u, o) { return window.HLoader ? HLoader.fetch(u, o) : fetch(u, o); } } }
       );
 
       /* ---------- parolni körsatiş ---------- */
@@ -1323,7 +1333,7 @@
             return;
           }
           if (res.data.user) syncProfile(res.data.user);
-          if (!askProfile(res.data.user)) openApp();
+          if (!askProfile(res.data.user)) { if (window.HLoader) HLoader.enter(openApp); else openApp(); }
         }).catch(function () {
           if (arrow) arrow.disabled = false;
           fail('Ulanişda xatolik. Internetni tekşiring.');
@@ -1331,6 +1341,7 @@
       });
 
       function showLoginScreen() {
+        resetOnboard();
         body.classList.add('locked');
         login.style.display = '';
         void login.offsetWidth;
@@ -1736,10 +1747,7 @@
       var obMsg = document.getElementById('obMsg');
       var obUser = null;
 
-      ob.addEventListener('cancel', function (e) { e.preventDefault(); });
-      ob.addEventListener('close', function () { if (obArt) obArt.stop(); });
       document.querySelector('[data-onboard-exit]').addEventListener('click', function () {
-        ob.close();
         sb.auth.signOut();
         showLoginScreen();
       });
@@ -1778,6 +1786,53 @@
           em.textContent = '@' + obUser.email.split('@')[0] + (data.birth_date ? ' · ' + formatBirth(data.birth_date) : '');
         }
       }
+      var obShown = false, obBusy = false;
+      function morphPills(from, to, after) {
+        var ease = 'cubic-bezier(.65,0,.35,1)';
+        function each(f, open) {
+          f.querySelectorAll('.pill').forEach(function (el, i) {
+            var full = { width: '100%', paddingLeft: '22px', paddingRight: '8px' };
+            var dot = { width: '56px', paddingLeft: '0px', paddingRight: '0px' };
+            el.style.margin = '0 auto'; el.style.overflow = 'hidden';
+            var t = { duration: 520, delay: i * 110, easing: ease, fill: 'both' };
+            el.animate(open ? [dot, full] : [full, dot], t);
+            [].forEach.call(el.children, function (c) {
+              c.animate(open ? [{ opacity: 0 }, {}] : [{}, { opacity: 0 }],
+                { duration: 220, delay: i * 110 + (open ? 320 : 0), fill: open ? 'backwards' : 'forwards' });
+            });
+          });
+        }
+        login.classList.remove('enter');
+        each(from, false);
+        setTimeout(function () {
+          from.hidden = true; to.hidden = false; each(to, true);
+          setTimeout(function () {
+            [from, to].forEach(function (f) {
+              f.querySelectorAll('.pill, .pill *').forEach(function (e) {
+                e.getAnimations().forEach(function (an) { an.cancel(); });
+              });
+            });
+            if (after) after();
+          }, 720);
+        }, 640);
+      }
+      function resetOnboard() {
+        obShown = obBusy = false;
+        form.hidden = false; obForm.hidden = true;
+        obName.value = obDate.value = obMsg.textContent = '';
+      }
+      function enterWithWelcome(name) {
+        obName.blur(); obDate.blur();
+        setTimeout(function () {
+          var run = window.hisobchiWelcome ? hisobchiWelcome(name) : Promise.resolve();
+          run.then(function () {
+            login.style.transition = 'none';
+            body.classList.add('reveal');
+            openApp();
+            setTimeout(function () { body.classList.remove('reveal'); login.style.transition = ''; resetOnboard(); }, 3000);
+          });
+        }, 350);
+      }
       function askProfile(user) {
         if (!user) return false;
         obUser = user;
@@ -1789,16 +1844,19 @@
           if (sb && sb.auth) sb.auth.updateUser({ data: local }).then(function () {}, function () {});
           return false;
         }
-        obName.value = data.full_name || '';
-        obDate.value = data.birth_date ? formatBirth(data.birth_date) : '';
-        obMsg.textContent = '';
-        if (!ob.open) ob.showModal();
-        if (obArt) setTimeout(function () { obArt.start(); }, 80);
-        setTimeout(function () { obName.focus(); }, 40);
+        if (!obShown) {
+          obShown = true;
+          obName.value = data.full_name || '';
+          obDate.value = data.birth_date ? formatBirth(data.birth_date) : '';
+          obMsg.textContent = '';
+          err.classList.remove('show');
+          mail.blur(); pass.blur(); morphPills(form, obForm);
+        }
         return true;
       }
       obForm.addEventListener('submit', function (e) {
         e.preventDefault();
+        if (obBusy) return;
         var name = obName.value.trim();
         var date = obDate.value.trim();
         if (name.length < 3) { obMsg.textContent = 'Ism va familiyani kiriting.'; obName.focus(); return; }
@@ -1809,6 +1867,7 @@
         if (mm < 1 || mm > 12 || dd < 1 || dt.getDate() !== dd || dt.getMonth() !== mm - 1 || yy < 1900 || dt > new Date()) {
           obMsg.textContent = "Tuğilgan sana notoğri."; obDate.focus(); return;
         }
+        obBusy = true; obMsg.textContent = '';
         var iso = yy + '-' + String(mm).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
         var data = { full_name: name, birth_date: iso };
         try {
@@ -1818,17 +1877,16 @@
         } catch (e2) {}
         if (obUser && sb && sb.auth) {
           sb.auth.updateUser({ data: data }).then(function (res) {
-            if (res.error) { obMsg.textContent = 'Saqlaşda xatolik: ' + uzError(res.error.message); return; }
+            if (res.error) { obBusy = false; obMsg.textContent = 'Saqlaşda xatolik: ' + uzError(res.error.message); return; }
             applyProfile(data);
-            ob.close();
-            openApp();
+            enterWithWelcome(name);
           }, function () {
+            obBusy = false;
             obMsg.textContent = 'Ulanişda xatolik. Qayta urinib köring.';
           });
         } else {
           applyProfile(data);
-          ob.close();
-          openApp();
+          enterWithWelcome(name);
         }
       });
 
@@ -2804,5 +2862,7 @@
       renderPlans();
     })();
   </script>
+<script src="loader.js"></script>
+<script src="welcome.js"></script>
 </body>
 </html>
