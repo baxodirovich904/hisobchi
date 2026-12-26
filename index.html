@@ -156,9 +156,9 @@
     width:100%; max-width:360px;
     display:flex; flex-direction:column; align-items:center;
   }
-  .login.enter .caption{animation:softIn 1.8s ease 1.9s backwards}
-  .login.enter .pill{animation:pillIn 1.8s ease 1.9s backwards}
-  .login.enter .pill-label span{animation:softIn 1.8s ease 1.9s backwards}
+  .login.enter .caption{animation:softIn 1.8s ease .1s backwards}
+  .login.enter .pill{animation:pillIn 1.8s ease .1s backwards}
+  .login.enter .pill-label span{animation:softIn 1.8s ease .1s backwards}
   @keyframes softIn{from{opacity:0}to{opacity:1}}
   @keyframes pillIn{from{background-color:transparent}}
   .art{
@@ -266,7 +266,7 @@
   .switch-row{display:flex; justify-content:center; align-items:center; gap:5px; font-size:11.5px; color:var(--muted); margin-top:2px}
   .switch-line{display:inline-flex; align-items:center; gap:5px; padding:0 2px}
   .switch-line::before{inset:-4px -10px; filter:blur(10px)}
-  .login.enter .switch-line{animation:softIn 1.8s ease 1.9s backwards}
+  .login.enter .switch-line{animation:softIn 1.8s ease .1s backwards}
   .switch-btn{
     border:0; background:none; color:var(--ink);
     font:600 11.5px 'Batica Sans', sans-serif; cursor:pointer; padding:2px;
@@ -1758,10 +1758,13 @@
         var img = blob(document.body.classList.contains('l'));
         var size = Math.max(9, Math.min(W, H) * .1) / 3;
         sctx.clearRect(0, 0, soft.width, soft.height);
-        sctx.globalAlpha = .55;
+        sctx.globalAlpha = opts.gather ? .35 : .55;
+        var cY = H * centerY, lim = fitBox ? fitBox * .5 : 0;
         for (var i = 0; i < parts.length; i++) {
           var p = parts[i];
           if (!p.on) continue;
+          /* yig'ilish paytida blur faqat markaziy animatsiya atrofida qoladi */
+          if (opts.gather && lim && Math.hypot(p.x - W / 2, p.y - cY) > lim) continue;
           sctx.drawImage(img, p.x / 3 - size / 2, p.y / 3 - size / 2, size, size);
         }
         sctx.globalAlpha = 1;
@@ -1999,7 +2002,7 @@
           centerY: .37, density: 55, maxParts: 1000
         });
         if (api) window.__artHit = api.hit;
-      }, 3700);
+      }, 1900);
     };
     if (document.fonts && document.fonts.load) {
       document.fonts.load("400 100px 'Batica Sans'").then(artBoot, artBoot);
