@@ -45,7 +45,7 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
     if(active) return active;
     var c=canvas(), g=grid(c.W,c.H), n=g.n, S=Math.min(c.W,c.H)*.46;
     var bg=document.getElementById('bgArt');
-    if(bg) bg.style.visibility='hidden';
+    if(bg){ bg.style.transition='none'; bg.style.opacity='0'; bg.style.visibility='hidden'; }
     document.body.classList.add('hloading');
     shownAt=Date.now();
     var order=[], i;
@@ -53,20 +53,33 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
     for(i=n-1;i>0;i--){ var j=Math.random()*(i+1)|0, tmp=order[i]; order[i]=order[j]; order[j]=tmp; }
     var Q=[], scale=Math.min(1,(P.length*2)/n);
     for(i=0;i<n;i++){
-      var k=.016+Math.random()*.02, home=g.homes[i];
-      Q.push({x:home[0],y:home[1],vx:0,vy:0,k:k,r:1-2*Math.sqrt(k),
-        hx:home[0],hy:home[1],pi:Math.floor(order[i]*P.length/n),m:0,d:Math.random()*.35});
+      var k=.016+Math.random()*.02, rk=.010+Math.random()*.010, home=g.homes[i];
+      Q.push({x:home[0],y:home[1],vx:0,vy:0,k:k,r:1-2*Math.sqrt(k),rk:rk,rr:1-2*Math.sqrt(rk),
+        hx:home[0],hy:home[1],pi:Math.floor(order[i]*P.length/n),m:0});
     }
-    active={c:c,g:g,Q:Q,S:S,scale:scale,bg:bg,t0:null,last:0,out:null,mode:'',raf:0,hideT:0,endT:0};
+    active={c:c,g:g,Q:Q,S:S,scale:scale,bg:bg,t0:null,last:0,out:null,released:false,mode:'',raf:0,hideT:0,endT:0};
     document.body.appendChild(c);
     return active;
+  }
+  /* H tugagach: zarralar tarqaladi, sayt foni bir vaqtda sekin paydo bo'ladi */
+  function release(A){
+    if(A.released) return;
+    A.released=true;
+    document.body.classList.remove('hloading');
+    if(A.bg){
+      A.bg.style.visibility='';
+      A.bg.style.transition='opacity 2.2s ease';
+      A.bg.style.opacity='.55';
+    }
+    A.c.style.transition='opacity 2.2s ease';
+    A.c.style.opacity='0';
   }
   function endOverlay(){
     if(!active) return;
     var A=active; active=null;
     cancelAnimationFrame(A.raf);
     clearTimeout(A.hideT); clearTimeout(A.endT);
-    if(A.bg) A.bg.style.visibility='';
+    if(A.bg){ A.bg.style.transition=''; A.bg.style.opacity=''; A.bg.style.visibility=''; }
     document.body.classList.remove('hloading');
     A.c.remove();
   }
@@ -76,19 +89,20 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
     var s=(now-A.t0)/1000, steps=Math.min(4,Math.max(1,Math.round((now-(A.last||now-16.7))/16.7)));
     A.last=now;
     var t=now*.0025, cx=c.W/2, cy=c.H/2, col=light()?'0,0,0':'255,255,255';
-    var g2=g.gap*.2, e=A.out===null?0:s-A.out, sc=A.scale;
+    var g2=g.gap*.2, sc=A.scale, leave=A.out!==null;
+    if(leave) release(A);
     c.g.clearRect(0,0,c.W,c.H);
     for(var i=0;i<Q.length;i++){
       var p=Q[i];
       var v=bgLevel(g,i,t), bgR=g.base+v*v*g2, bgA=.1+v*.72;
-      var leave=A.out!==null && e>p.d;
       var tx=leave?p.hx:cx+P[p.pi][0]*S, ty=leave?p.hy:cy+P[p.pi][1]*S;
+      var kk=leave?p.rk:p.k, rr=leave?p.rr:p.r;
       for(var n=0;n<steps;n++){
-        p.vx=(p.vx+(tx-p.x)*p.k)*p.r;
-        p.vy=(p.vy+(ty-p.y)*p.k)*p.r;
+        p.vx=(p.vx+(tx-p.x)*kk)*rr;
+        p.vy=(p.vy+(ty-p.y)*kk)*rr;
         p.x+=p.vx; p.y+=p.vy;
       }
-      p.m+=((leave?0:1)-p.m)*.08;
+      p.m+=((leave?0:1)-p.m)*(leave?.06:.08);
       var lum=level(Math.max(0,s-.6),p.pi), hr=.8+lum*1.5, ha=.14+lum*.86;
       var rad=bgR+(hr/2-bgR)*p.m, al=(bgA+(ha-bgA)*p.m)*(sc+(1-sc)*(1-p.m));
       c.g.fillStyle='rgba('+col+','+al+')';
@@ -116,7 +130,7 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
       if(active!==A) return;
       A.out=(performance.now()-A.t0)/1000;
       clearTimeout(A.endT);
-      A.endT=setTimeout(function(){ if(active===A) endOverlay(); }, 1100);
+      A.endT=setTimeout(function(){ if(active===A) endOverlay(); }, 2400);
     }, Math.max(0, 700-(Date.now()-shownAt)));
   }
   var waiting=0;
@@ -153,7 +167,7 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
           entering=false;
         },3200);
       }
-      if(A.out!==null && s-A.out>2.9) return endOverlay();
+      if(A.out!==null && s-A.out>2.4) return endOverlay();
       A.raf=requestAnimationFrame(frame);
     }
     A.raf=requestAnimationFrame(frame);
