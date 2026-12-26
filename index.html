@@ -374,9 +374,8 @@
   .top{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px}
   .date{margin:0 0 6px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:500}
   .hello{
-    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
-    overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%);
-    white-space:nowrap; border:0;
+    margin:0; font-size:22px; font-weight:500; letter-spacing:-.02em;
+    line-height:1.2; color:var(--ink); text-align:left;
   }
   .top-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
 
@@ -632,8 +631,9 @@
   .empty-state .install-wrap{display:flex; flex-direction:column; align-items:center; gap:10px}
   body.hloading .app{opacity:.12; transition:opacity .3s ease}
   body.is-empty .main{display:flex; flex-direction:column; justify-content:center; min-height:100vh}
-  body.is-empty .top{justify-content:center; text-align:center; margin-bottom:10px}
+  body.is-empty .top{margin-bottom:10px}
   body.is-empty .top .date{position:absolute; left:30px; top:26px; text-align:left; margin:0}
+  body.is-empty .top .hello{position:absolute; left:30px; top:46px; text-align:left}
   body.is-empty .top-actions{display:none}
   body.is-empty .empty-state{min-height:0; padding:0}
   body.is-empty .empty-state .sec-art{cursor:pointer}
@@ -812,7 +812,9 @@
     .tabbar a.active{color:var(--on-fg)}
   }
   @media (max-width:560px){
-    .hello{font-size:28px}
+    .hello{font-size:20px}
+    body.is-empty .top .date{top:18px}
+    body.is-empty .top .hello{top:38px; font-size:20px}
     .big{font-size:44px}
     .glass{padding:18px; border-radius:24px}
     .balance-card{padding:20px 18px 16px}
@@ -1020,10 +1022,9 @@
     <aside class="rail" aria-label="Yon menyu">
       <nav class="rail-nav" id="railNav">
         <span class="rail-ind" id="railInd" aria-hidden="true"></span>
-        <a href="#" class="active" aria-current="page" data-view="umumiy" aria-label="Daşboard"><img class="gi-logo" src="Tungi.png" alt=""></a>
-        <a href="#" data-view="rejalastiriş" aria-label="Rejalaştiriş"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plan"/></svg></a>
-        <a href="#" data-view="kredit" aria-label="Kredit kartalar"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-credit"/></svg></a>
-        <a href="#" data-view="jamgarma" aria-label="Jamğarma"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vault"/></svg></a>
+        <a href="#" class="active" aria-current="page" data-view="asosiy" aria-label="Asosiy"><img class="gi-logo" src="Tungi.png" alt=""></a>
+        <a href="#" data-view="kirimchiqim" aria-label="Kirim-Çiqim"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-diff"/></svg></a>
+        <a href="#" data-view="hamyon" aria-label="Hamyon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vault"/></svg></a>
         <a href="#" data-view="statistika" aria-label="Statistika"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pie"/></svg></a>
         <a href="#" data-view="monitoring" aria-label="Monitoring"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-activity"/></svg></a>
         <a href="#" data-view="sozlamalar" aria-label="Sozlamalar"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sliders"/></svg></a>
@@ -1034,113 +1035,49 @@
       <header class="top">
         <div>
           <p class="date">Seşanba · 22-Dekabr · 2026-yil</p>
-          <h1 class="hello" id="pageTitle">Salom</h1>
+          <h1 class="hello" id="pageTitle">Asosiy</h1>
         </div>
         <div class="top-actions">
-          <div class="seg-pill" id="periodPill" role="group" aria-label="Davr">
-            <button type="button" data-period="kun">Kun</button>
-            <button type="button" data-period="hafta">Hafta</button>
-            <button type="button" data-period="oy" class="on">Oy</button>
-          </div>
           <button class="icon-btn" type="button" data-theme aria-label="Kun yoki tun rejimi">
             <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sun"/></svg>
             <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-moon"/></svg>
           </button>
-          <button class="add-btn" type="button" id="topAdd" aria-label="Qöşiş">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
-            <span class="add-label">Qöşiş</span>
-          </button>
         </div>
       </header>
 
-            <!-- ============ UMUMIY ============ -->
-      <section class="view active" id="view-umumiy">
+            <!-- ============ ASOSIY ============ -->
+      <section class="view active" id="view-asosiy">
         <div class="empty-state" id="dashEmpty">
           <canvas class="sec-art" id="dashArt" aria-hidden="true"></canvas>
-          <button class="add-btn" type="button" data-open-tx>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
-            Qöşiş
-          </button>
         </div>
       </section>
 
-      <!-- ============ REJALAŞTIRIŞ ============ -->
-            <section class="view" id="view-rejalastiriş">
+      <!-- ============ KIRIM-ÇIQIM ============ -->
+            <section class="view" id="view-kirimchiqim">
         <div class="empty-state" id="planEmpty">
           <canvas class="sec-art" id="planArt" aria-hidden="true"></canvas>
-          <button class="add-btn" type="button" data-open-plan>
+          <button class="add-btn" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
-            Reja qöşiş
+            Amal qöşiş
           </button>
-        </div>
-        <div id="planContent" hidden>
-          <div class="dash plans-dash">
-            <div class="col" id="xCol">
-              <article class="glass">
-                <div class="card-head"><h2>Xarajatlar</h2></div>
-                <div id="planList"></div>
-              </article>
-            </div>
-            <div class="col" id="jCol">
-              <article class="glass">
-                <div class="card-head"><h2>Jamğarma</h2></div>
-                <div id="savPlanList"></div>
-              </article>
-            </div>
-          </div>
         </div>
       </section>
 
-      <!-- ============ KREDIT KARTALAR ============ -->
-            <section class="view" id="view-kredit">
+      <!-- ============ HAMYON ============ -->
+            <section class="view" id="view-hamyon">
         <div class="empty-state" id="cardEmpty">
           <canvas class="sec-art" id="cardArt" aria-hidden="true"></canvas>
-          <button class="add-btn" type="button" data-open-card>
+          <button class="add-btn" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
-            Karta qöşiş
+            Ma'lumot qöşiş
           </button>
-        </div>
-        <div id="cardContent" hidden>
-          <div class="dash">
-            <div class="col">
-              <article class="glass">
-                <div class="card-head"><h2>Kredit kartalar</h2><button class="link link-btn" type="button" data-open-card>+ Karta qöşiş</button></div>
-                <div id="cardList" class="fin-list"></div>
-              </article>
-            </div>
-          </div>
         </div>
       </section>
 
-      <!-- ============ JAMĞARMA ============ -->
-            <section class="view" id="view-jamgarma">
-        <div class="empty-state" id="savEmpty">
-          <canvas class="sec-art" id="savArt" aria-hidden="true"></canvas>
-          <button class="add-btn" type="button" data-open-savnew>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
-            Qöşiş
-          </button>
-        </div>
-        <div id="savContent" hidden>
-          <div class="dash">
-            <div class="col">
-              <article class="glass">
-                <div class="card-head"><h2>Jamğarmalar</h2><button class="link link-btn" type="button" data-open-savnew>+ Qöşiş</button></div>
-                <div id="savingsList" class="fin-list"></div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-            <!-- ============ HISOBOTLAR ============ -->
+            <!-- ============ STATISTIKA ============ -->
       <section class="view" id="view-hisobotlar">
         <div class="empty-state" id="repEmpty">
           <canvas class="sec-art" id="repArt" aria-hidden="true"></canvas>
-          <button class="add-btn" type="button" data-open-tx>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
-            Qöşiş
-          </button>
         </div>
       </section>
 
@@ -1148,14 +1085,7 @@
       <section class="view" id="view-sozlamalar">
         <div class="empty-state" id="setEmpty">
           <canvas class="sec-art" id="setArt" aria-hidden="true"></canvas>
-          <div class="install-wrap">
-            <button class="add-btn" type="button" id="installBtn" hidden>Ilovani örnatiş</button>
-            <p class="install-hint" id="installHint" hidden>Ulaşiş → Bosh ekranga qöşiş</p>
-          </div>
-          <button class="add-btn" type="button" id="logout">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-logout"/></svg>
-            Çiqiş
-          </button>
+          <button class="add-btn" type="button" id="logout">← Hisobdan çiqiş</button>
         </div>
       </section>
 
@@ -1163,123 +1093,18 @@
       <section class="view" id="view-monitoring">
         <div class="empty-state" id="monEmpty">
           <canvas class="sec-art" id="monArt" aria-hidden="true"></canvas>
-          <button class="add-btn" type="button" data-open-tx>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
-            Qöşiş
-          </button>
         </div>
       </section>
 
     </main>
   </div>
 
-  <!-- modal -->
-  <dialog class="modal" id="modal" aria-labelledby="modalTitle">
-    <form class="modal-box" id="modalForm" novalidate>
-      <div class="card-head">
-        <h2 id="modalTitle">Yangi harakat</h2>
-        <button class="icon-btn" type="button" data-close aria-label="Yopiş">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"/></svg>
-        </button>
-      </div>
-
-      <div id="txFields">
-        <label class="field"><span>Nomi</span><input id="txName" maxlength="40" placeholder="Masalan: Oziq-ovqat" autocomplete="off"></label>
-        <label class="field" style="margin-top:12px"><span>Summa (söm)</span><input id="txAmount" inputmode="numeric" placeholder="150 000" autocomplete="off" data-amount></label>
-        <div class="seg-pill full" id="txKind" role="group" aria-label="Turi" style="margin-top:12px">
-          <button type="button" data-kind="in">Kirim</button>
-          <button type="button" data-kind="out" class="on">Çiqim</button>
-        </div>
-      </div>
-
-      <div id="savFields" hidden>
-        <label class="field"><span>Qöşiladigan summa (söm)</span><input id="savAmount" inputmode="numeric" placeholder="500 000" autocomplete="off" data-amount></label>
-      </div>
-
-      <div id="goalFields" hidden>
-        <label class="field"><span>Maqsad nomi</span><input id="goalName" maxlength="40" placeholder="Masalan: Telefon" autocomplete="off"></label>
-        <label class="field" style="margin-top:12px"><span>Maqsad summasi (söm)</span><input id="goalTarget" inputmode="numeric" placeholder="5 000 000" autocomplete="off" data-amount></label>
-      </div>
-
-      <div id="passFields" hidden>
-        <label class="field"><span>Yangi parol</span><input id="passNew" type="password" placeholder="Kamida 6 belgi" autocomplete="new-password"></label>
-      </div>
-
-      <p class="modal-msg" id="modalMsg" role="status" aria-live="polite"></p>
-      <button class="add-btn" type="submit" style="justify-content:center" id="modalSubmit">Saqlaş</button>
-    </form>
-  </dialog>
-
-  
-
-  <!-- reja qöşiş -->
-  <dialog class="modal" id="planModal" aria-labelledby="planModalTitle">
-    <form class="modal-box" id="planForm" novalidate>
-      <div class="card-head modal-head">
-        <h2 id="planModalTitle">Yangi reja</h2>
-      </div>
-      <canvas class="ob-art ob-art-sm" id="planModalArt" aria-hidden="true"></canvas>
-      <label class="field"><span>Rejangiz nomi</span><input id="planName" maxlength="40" placeholder="Masalan: Dekabr rejasi" autocomplete="off"></label>
-      <div class="plan-items-head">
-        <div class="kind-wrap">
-          <button class="link link-btn" type="button" id="planKindBtn" aria-expanded="false">Xarajatlar</button>
-          <div class="kind-menu" id="kindMenu" hidden>
-            <button type="button" data-kind="xarajat" class="on">Xarajatlar</button>
-            <button type="button" data-kind="jamgarma">Jamğarma</button>
-          </div>
-        </div>
-        <span id="planTotal">0 söm</span>
-      </div>
-      <div class="plan-scroll">
-        <div id="planXarajat">
-          <div id="planRows"></div>
-          <p class="modal-msg" id="planMsg" role="status" aria-live="polite"></p>
-        </div>
-        <div class="plan-empty" id="planJamgarma" hidden></div>
-        <button class="add-btn" type="submit" style="justify-content:center" id="planSubmit">Saqlaş</button>
-        <button class="btn-soft" type="button" data-plan-close>Yopiş</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- karta qöşiş -->
-  <dialog class="modal" id="cardModal" aria-labelledby="cardModalTitle">
-    <form class="modal-box" id="cardForm" novalidate>
-      <div class="card-head modal-head">
-        <h2 id="cardModalTitle">Yangi karta</h2>
-      </div>
-      <canvas class="ob-art ob-art-sm" id="cardModalArt" aria-hidden="true"></canvas>
-      <label class="field"><span>Bank nomi</span><input id="cardBank" maxlength="30" placeholder="Masalan: Kapitalbank" autocomplete="off"></label>
-      <label class="field"><span>Kartaning oxirgi 4 raqami</span><input id="cardLast4" inputmode="numeric" maxlength="4" placeholder="****1234" autocomplete="off"></label>
-      <label class="field"><span>Kredit summasi (söm)</span><input id="cardLimit" inputmode="numeric" placeholder="5 000 000" autocomplete="off" data-amount></label>
-      <p class="modal-msg" id="cardMsg" role="status" aria-live="polite"></p>
-      <button class="add-btn" type="submit" style="justify-content:center">Saqlaş</button>
-      <button class="btn-soft" type="button" data-card-close>Yopiş</button>
-    </form>
-  </dialog>
-
-  <!-- jamğarma qöşiş -->
-  <dialog class="modal" id="savModal" aria-labelledby="savModalTitle">
-    <form class="modal-box" id="savForm" novalidate>
-      <div class="card-head modal-head">
-        <h2 id="savModalTitle">Yangi jamğarma</h2>
-      </div>
-      <canvas class="ob-art ob-art-sm" id="savModalArt" aria-hidden="true"></canvas>
-      <label class="field"><span>Jamğarma uçun yangi nom</span><input id="savName" maxlength="30" placeholder="Masalan: Zaxira fondi" autocomplete="off"></label>
-      <label class="field"><span>Hisob raqam qöshing</span><input id="savLast4" inputmode="numeric" maxlength="4" placeholder="****1234" autocomplete="off"></label>
-      <p class="modal-msg" id="savMsg" role="status" aria-live="polite"></p>
-      <button class="add-btn" type="submit" style="justify-content:center">Saqlaş</button>
-      <button class="btn-soft" type="button" data-sav-close>Yopiş</button>
-    </form>
-  </dialog>
-
   <!-- mobil menyu -->
   <nav class="tabbar" aria-label="Mobil menyu">
     <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
-    <a href="#" class="active" aria-current="page" data-view="umumiy" aria-label="Daşboard"><img class="gi-logo" src="Tungi.png" alt=""></a>
-    <a href="#" data-view="rejalastiriş" aria-label="Rejalaştiriş"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plan"/></svg></a>
-    <a href="#" data-view="kredit" aria-label="Kredit kartalar"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-credit"/></svg></a>
-    <a href="#" data-view="jamgarma" aria-label="Jamğarma"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vault"/></svg></a>
+    <a href="#" class="active" aria-current="page" data-view="asosiy" aria-label="Asosiy"><img class="gi-logo" src="Tungi.png" alt=""></a>
+    <a href="#" data-view="kirimchiqim" aria-label="Kirim-Çiqim"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-diff"/></svg></a>
+    <a href="#" data-view="hamyon" aria-label="Hamyon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vault"/></svg></a>
     <a href="#" data-view="statistika" aria-label="Statistika"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pie"/></svg></a>
     <a href="#" data-view="monitoring" aria-label="Monitoring"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-activity"/></svg></a>
     <a href="#" data-view="sozlamalar" aria-label="Sozlamalar"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sliders"/></svg></a>
@@ -1520,35 +1345,8 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipTheme(); }
       });
 
-      /* ---------- PWA: örnatiş ---------- */
+      /* ---------- PWA ---------- */
       (function () {
-        var btn = document.getElementById('installBtn');
-        var hint = document.getElementById('installHint');
-        var deferred = null;
-        var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-        function hide() { if (btn) btn.hidden = true; if (hint) hint.hidden = true; }
-        if (standalone) {
-          hide();
-        } else {
-          window.addEventListener('beforeinstallprompt', function (e) {
-            e.preventDefault();
-            deferred = e;
-            if (btn) btn.hidden = false;
-            if (hint) hint.hidden = true;
-          });
-          window.addEventListener('appinstalled', function () { deferred = null; hide(); });
-          if (btn) btn.addEventListener('click', function () {
-            if (!deferred) return;
-            deferred.prompt();
-            deferred.userChoice.then(function () { deferred = null; hide(); });
-          });
-          var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-          if (ios && !deferred) {
-            if (hint) hint.hidden = false;
-            if (btn) btn.hidden = true;
-          }
-        }
         if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
           window.addEventListener('load', function () {
             navigator.serviceWorker.register('./sw.js').catch(function () {});
@@ -1558,25 +1356,22 @@
 
       /* ---------- körinişlar ---------- */
       var titles = {
-        umumiy: 'Salom',
-        rejalastiriş: 'Rejalaştiriş',
-        kredit: 'Kredit kartalar',
-        jamgarma: "Jamğarma",
+        asosiy: 'Asosiy',
+        kirimchiqim: 'Kirim-Çiqim',
+        hamyon: 'Hamyon',
         statistika: 'Statistika',
         monitoring: 'Monitoring',
         sozlamalar: 'Sozlamalar'
       };
       var viewMap = {
-        umumiy: 'umumiy',
-        rejalastiriş: 'rejalastiriş',
-        kredit: 'kredit',
-        jamgarma: 'jamgarma',
+        asosiy: 'asosiy',
+        kirimchiqim: 'kirimchiqim',
+        hamyon: 'hamyon',
         statistika: 'hisobotlar',
         monitoring: 'monitoring',
         sozlamalar: 'sozlamalar'
       };
       var pageTitle = document.getElementById('pageTitle');
-      var periodPill = document.getElementById('periodPill');
       var railNav = document.getElementById('railNav');
       var railInd = document.getElementById('railInd');
       var tabInd = document.getElementById('tabInd');
@@ -1610,7 +1405,6 @@
           pageTitle.style.opacity = 1;
         }, 120);
 
-        periodPill.hidden = !(target === 'umumiy' || target === 'hisobotlar');
         placeIndicators();
 
         var bar = document.querySelector('.tabbar');
@@ -1641,254 +1435,6 @@
         var d = new Date();
         el.textContent = kunlar[d.getDay()] + ' · ' + d.getDate() + '-' + oylar[d.getMonth()] + ' · ' + d.getFullYear() + '-yil';
       })();
-
-      /* ---------- söm / dollar ---------- */
-      var rate = 12000;
-      var cur = 'uzs';
-      function group(n) {
-        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-      }
-      function compact(n) {
-        if (n >= 1000000) return String(Math.round(n / 100000) / 10).replace('.', ',') + ' mln';
-        return group(n);
-      }
-      function moneyText(n, el) {
-        if (cur === 'usd') return '$' + group(Math.round(n / rate));
-        return el && el.hasAttribute('data-compact') ? compact(n) : group(n);
-      }
-      function renderCur() {
-        document.querySelectorAll('.money[data-uzs]').forEach(function (el) {
-          el.textContent = moneyText(Number(el.getAttribute('data-uzs')), el);
-        });
-        document.querySelectorAll('[data-currency]').forEach(function (el) {
-          el.textContent = cur === 'usd' ? '' : "söm";
-        });
-        document.querySelectorAll('#curSeg button, #dashCurSeg button').forEach(function (b) {
-          b.classList.toggle('on', b.getAttribute('data-cur') === cur);
-        });
-        document.querySelectorAll('[data-rate-label]').forEach(function (el) {
-          el.textContent = group(rate);
-        });
-      }
-      document.querySelectorAll('#curSeg button, #dashCurSeg button').forEach(function (b) {
-        b.addEventListener('click', function () {
-          cur = b.getAttribute('data-cur');
-          renderCur();
-        });
-      });
-
-      /* ---------- dollar kursi ---------- */
-      function parseAmount(v) {
-        var n = Number(String(v).replace(/[^\d]/g, ''));
-        return n > 0 ? n : 0;
-      }
-      var rateInputs = document.querySelectorAll('[data-rate-input]');
-      var rateTimer;
-      rateInputs.forEach(function (inp) {
-        inp.addEventListener('input', function () {
-          clearTimeout(rateTimer);
-          rateTimer = setTimeout(function () {
-            var r = parseAmount(inp.value);
-            if (!r) return;
-            rate = r;
-            rateInputs.forEach(function (o) { if (o !== inp) o.value = group(rate); });
-            renderCur();
-          }, 350);
-        });
-      });
-
-      /* ---------- jamğarma holati ---------- */
-      var savingsTotal = 0;
-      var savingsGoal = 0;
-      function renderSavings() {
-        document.querySelectorAll('[data-savings-total]').forEach(function (el) { el.setAttribute('data-uzs', savingsTotal); });
-        document.querySelectorAll('[data-savings-goal]').forEach(function (el) { el.setAttribute('data-uzs', savingsGoal); });
-        var pct = savingsGoal > 0 ? Math.min(100, Math.round(savingsTotal / savingsGoal * 100)) : 0;
-        document.querySelectorAll('[data-savings-pct]').forEach(function (el) { el.textContent = pct + '%'; });
-        document.querySelectorAll('[data-savings-pct-label]').forEach(function (el) { el.textContent = pct + '% yiğildi'; });
-        var mini = document.querySelector('#ringMini .prog');
-        if (mini) mini.setAttribute('stroke-dasharray', (pct / 100 * 326.7).toFixed(1) + ' 326.7');
-        var lg = document.querySelector('#ringLg .prog');
-        if (lg) lg.setAttribute('stroke-dasharray', (pct / 100 * 552.9).toFixed(1) + ' 552.9');
-        renderCur();
-      }
-
-      /* ---------- davr tanlaş ---------- */
-      var PERIODS = {
-        kun: { label: 'Bugun qoldiği, söm', big: 0, income: 0, expense: 0, delta: '↗ 0%' },
-        hafta: { label: 'Hafta qoldiği, söm', big: 0, income: 0, expense: 0, delta: '↗ 0%' },
-        oy: { label: 'Dekabr qoldiği, söm', big: 0, income: 0, expense: 0, delta: '↗ 0%' }
-      };
-      function applyPeriod(p) {
-        var d = PERIODS[p];
-        if (!d) return;
-        document.querySelectorAll('#periodPill button').forEach(function (b) {
-          b.classList.toggle('on', b.getAttribute('data-period') === p);
-        });
-        var q = function (s) { return document.querySelector(s); };
-        if (q('[data-balance-label]')) q('[data-balance-label]').textContent = d.label;
-        if (q('[data-balance-big]')) q('[data-balance-big]').textContent = group(d.big);
-        if (q('[data-balance-delta]')) q('[data-balance-delta]').textContent = d.delta;
-        if (q('[data-balance-income]')) q('[data-balance-income]').textContent = group(d.income);
-        if (q('[data-balance-expense]')) q('[data-balance-expense]').textContent = group(d.expense);
-        if (q('[data-rep-income]')) q('[data-rep-income]').textContent = '+' + group(d.income);
-        if (q('[data-rep-expense]')) q('[data-rep-expense]').textContent = '−' + group(d.expense);
-        if (q('[data-rep-diff]')) q('[data-rep-diff]').textContent = '+' + group(d.income - d.expense);
-        if (q('[data-rep-diff-label]')) {
-          var nm = p === 'kun' ? 'Bugun' : p === 'hafta' ? 'Hafta' : 'Dekabr';
-          q('[data-rep-diff-label]').textContent = nm + ' farqi: +' + group(d.income - d.expense) + ' söm';
-        }
-      }
-      document.querySelectorAll('#periodPill button').forEach(function (b) {
-        b.addEventListener('click', function () { applyPeriod(b.getAttribute('data-period')); });
-      });
-
-      /* ---------- harakatlar filtri ---------- */
-      var txFilter = 'all';
-      function applyTxFilter() {
-        document.querySelectorAll('#txList .tx').forEach(function (row) {
-          row.classList.toggle('is-hidden', txFilter !== 'all' && row.getAttribute('data-kind') !== txFilter);
-        });
-      }
-      document.querySelectorAll('#filter button').forEach(function (b) {
-        b.addEventListener('click', function () {
-          document.querySelectorAll('#filter button').forEach(function (x) { x.classList.remove('on'); });
-          b.classList.add('on');
-          txFilter = b.getAttribute('data-filter');
-          applyTxFilter();
-        });
-      });
-
-      /* ---------- modal ---------- */
-      var modal = document.getElementById('modal');
-      var modalForm = document.getElementById('modalForm');
-      var modalTitle = document.getElementById('modalTitle');
-      var modalMsg = document.getElementById('modalMsg');
-      var modalSubmit = document.getElementById('modalSubmit');
-      var modalMode = 'tx';
-      var txKindValue = 'out';
-      var modalFields = {
-        tx: document.getElementById('txFields'),
-        sav: document.getElementById('savFields'),
-        goal: document.getElementById('goalFields'),
-        pass: document.getElementById('passFields')
-      };
-      var MODAL_TITLES = {
-        tx: ['Yangi harakat', 'Saqlaş'],
-        sav: ['Jamğarmaga pul qöşiş', 'Qöşiş'],
-        goal: ['Yangi maqsad', 'Yaratiş'],
-        pass: ['Parolni özgartiriş', 'Özgartiriş']
-      };
-      function todayShort() {
-        var months = ['yan', 'fev', 'mar', 'apr', 'may', 'iyun', 'iyul', 'avg', 'sen', 'okt', 'noy', 'dek'];
-        var d = new Date();
-        return d.getDate() + '-' + months[d.getMonth()];
-      }
-      function openModal(mode) {
-        modalMode = mode;
-        modalMsg.textContent = '';
-        modalMsg.style.color = '';
-        modalTitle.textContent = MODAL_TITLES[mode][0];
-        modalSubmit.textContent = MODAL_TITLES[mode][1];
-        Object.keys(modalFields).forEach(function (k) { modalFields[k].hidden = k !== mode; });
-        modalForm.querySelectorAll('input').forEach(function (i) { i.value = ''; });
-        modal.showModal();
-        setTimeout(function () {
-          var id = mode === 'tx' ? 'txName' : mode === 'sav' ? 'savAmount' : mode === 'goal' ? 'goalName' : 'passNew';
-          var first = document.getElementById(id);
-          if (first) first.focus();
-        }, 30);
-      }
-      document.querySelectorAll('[data-open-tx]').forEach(function (b) { b.addEventListener('click', function () { openModal('tx'); }); });
-      document.querySelectorAll('[data-open-savings]').forEach(function (b) { b.addEventListener('click', function () { openModal('sav'); }); });
-      document.querySelectorAll('[data-open-goal]').forEach(function (b) { b.addEventListener('click', function () { openModal('goal'); }); });
-      document.querySelectorAll('[data-open-password]').forEach(function (b) { b.addEventListener('click', function () { openModal('pass'); }); });
-      document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { modal.close(); }); });
-      modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
-      document.querySelectorAll('#txKind button').forEach(function (b) {
-        b.addEventListener('click', function () {
-          txKindValue = b.getAttribute('data-kind');
-          document.querySelectorAll('#txKind button').forEach(function (x) { x.classList.toggle('on', x === b); });
-        });
-      });
-
-      function addTxRow(name, amount, kind) {
-        var list = document.getElementById('txList');
-        if (!list) return;
-        var row = document.createElement('div');
-        row.className = 'tx';
-        row.setAttribute('data-kind', kind);
-        row.innerHTML = '<span class="pay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#' + (kind === 'in' ? 'ic-in' : 'ic-out') + '"/></svg></span>' +
-          '<div><div class="tx-name"></div><div class="tx-meta">Qöda kiritildi</div></div><div class="tx-date"></div><div class="tx-amt ' + kind + '"></div>';
-        row.querySelector('.tx-name').textContent = name;
-        row.querySelector('.tx-date').textContent = todayShort();
-        row.querySelector('.tx-amt').textContent = (kind === 'in' ? '+' : '−') + group(amount);
-        list.insertBefore(row, list.firstChild);
-        var c = document.getElementById('txCount');
-        if (c) c.textContent = list.querySelectorAll('.tx').length;
-        applyTxFilter();
-      }
-
-      function addContribution(amount) {
-        var list = document.getElementById('contribList');
-        if (!list) return;
-        var row = document.createElement('div');
-        row.className = 'pay';
-        row.innerHTML = '<span class="pay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-in"/></svg></span><div><div class="pay-name">Yangi kirim</div><div class="pay-meta"></div></div><div class="contrib-amt"></div>';
-        row.querySelector('.pay-meta').textContent = todayShort();
-        row.querySelector('.contrib-amt').textContent = '+' + group(amount);
-        list.insertBefore(row, list.firstChild);
-      }
-
-      function addGoal(name, target) {
-        var list = document.getElementById('goalList');
-        if (!list) return;
-        var row = document.createElement('div');
-        row.className = 'goal-row';
-        row.innerHTML = '<div class="goal-top"><span></span><b>0%</b></div><div class="progress"><i style="width:0%"></i></div><div class="goal-meta"></div>';
-        row.querySelector('.goal-top span').textContent = name;
-        row.querySelector('.goal-meta').textContent = '0 / ' + group(target) + ' söm';
-        list.appendChild(row);
-      }
-
-      modalForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        modalMsg.textContent = '';
-        if (modalMode === 'tx') {
-          var name = document.getElementById('txName').value.trim();
-          var amt = parseAmount(document.getElementById('txAmount').value);
-          if (!name) { modalMsg.textContent = 'Nomini kiriting.'; return; }
-          if (!amt) { modalMsg.textContent = 'Summani kiriting.'; return; }
-          addTxRow(name, amt, txKindValue);
-          if (window.__scatterActive) window.__scatterActive();
-          modal.close();
-        } else if (modalMode === 'sav') {
-          var s = parseAmount(document.getElementById('savAmount').value);
-          if (!s) { modalMsg.textContent = 'Summani kiriting.'; return; }
-          savingsTotal += s;
-          renderSavings();
-          addContribution(s);
-          if (window.__scatterActive) window.__scatterActive();
-          modal.close();
-        } else if (modalMode === 'goal') {
-          var gname = document.getElementById('goalName').value.trim();
-          var gtarget = parseAmount(document.getElementById('goalTarget').value);
-          if (!gname) { modalMsg.textContent = 'Maqsad nomini kiriting.'; return; }
-          if (!gtarget) { modalMsg.textContent = 'Maqsad summasini kiriting.'; return; }
-          addGoal(gname, gtarget);
-          if (window.__scatterActive) window.__scatterActive();
-          modal.close();
-        } else if (modalMode === 'pass') {
-          var np = document.getElementById('passNew').value;
-          if (np.length < 6) { modalMsg.textContent = 'Parol kamida 6 belgidan bölişi kerak.'; return; }
-          sb.auth.updateUser({ password: np }).then(function (res) {
-            if (res.error) { modalMsg.textContent = uzError(res.error.message); return; }
-            modalMsg.style.color = 'var(--muted)';
-            modalMsg.textContent = 'Parol özgardi.';
-            document.getElementById('passNew').value = '';
-          });
-        }
-      });
 
       /* ---------- bir martalik profil ---------- */
       var ob = document.getElementById('onboard');
@@ -1928,11 +1474,8 @@
       function applyProfile(data) {
         if (!data || !data.full_name) return;
         var first = data.full_name.split(/\s+/)[0];
-        titles.umumiy = 'Salom, ' + first;
         window.__hisobchiFirstName = first;
         document.dispatchEvent(new CustomEvent('hisobchi:profile', { detail: { name: first } }));
-        var active = document.querySelector('.view.active');
-        if (active && active.id === 'view-umumiy') pageTitle.textContent = titles.umumiy;
         var nm = document.querySelector('.profile-card .nm');
         var em = document.querySelector('.profile-card .em');
         if (nm) nm.textContent = data.full_name;
@@ -2051,7 +1594,6 @@
         }
       });
 
-      renderSavings();
     })();
 
     /* ---------- animatsiya: zarraçalar ---------- */
@@ -2448,8 +1990,6 @@
     } else {
       artBoot();
     }
-    var obArt = initArt('obArt', false, false, true, { hBox: 150, wordFill: true, wordFit: true, font: "'Batica Sans'", density: 75, maxParts: 1050, hMaxParts: 680 });
-
     /* ---------- fon: nuqtali tölqin ---------- */
     (function () {
       var canvas = document.getElementById('bgArt');
@@ -2565,133 +2105,36 @@
   </script>
 
   <script>
-    /* ---------- reja / kredit kartalar / jamğarma ---------- */
+    /* ---------- böş holat animatsiyalari ---------- */
     (function () {
-      var store = { cards: [], savings: [], plans: [] };
-      try {
-        var saved = JSON.parse(localStorage.getItem('hisobchi.data') || 'null');
-        if (saved) store = saved;
-      } catch (e) {}
-
-      function persist() {
-        try { localStorage.setItem('hisobchi.data', JSON.stringify(store)); } catch (e) {}
-      }
-      function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
-      function group(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
-      function num(v) { var n = Number(String(v).replace(/[^\d]/g, '')); return n > 0 ? n : 0; }
-      function mask(last4) { return '****' + last4; }
-      function findCard(id) { for (var i = 0; i < store.cards.length; i++) if (store.cards[i].id === id) return store.cards[i]; return null; }
-      function findSav(id) { for (var i = 0; i < store.savings.length; i++) if (store.savings[i].id === id) return store.savings[i]; return null; }
-
-      /* sana maydoni */
-      function maskDate(inp) {
-        inp.addEventListener('input', function () {
-          var v = inp.value.replace(/\D/g, '').slice(0, 8), out = v;
-          if (v.length > 2) out = v.slice(0, 2) + '.' + v.slice(2);
-          if (v.length > 4) out = v.slice(0, 2) + '.' + v.slice(2, 4) + '.' + v.slice(4);
-          inp.value = out;
-        });
-      }
-      function dateISO(v) {
-        var m = String(v).match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
-        if (!m) return null;
-        var d = +m[1], mo = +m[2], y = +m[3];
-        var dt = new Date(y, mo - 1, d);
-        if (mo < 1 || mo > 12 || d < 1 || dt.getDate() !== d || dt.getMonth() !== mo - 1) return null;
-        return y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-      }
-      function shortDate(iso) { if (!iso) return '--'; var p = iso.split('-'); return p.length > 2 ? p[2] + '.' + p[1] : iso; }
-      function maskDateValue(inp) {
-        var v = inp.value.replace(/\D/g, '').slice(0, 8), out = v;
-        if (v.length > 2) out = v.slice(0, 2) + '.' + v.slice(2);
-        if (v.length > 4) out = v.slice(0, 2) + '.' + v.slice(2, 4) + '.' + v.slice(4);
-        inp.value = out;
-      }
-      function formatAmount(inp) {
-        var caret = inp.selectionStart || 0;
-        var before = inp.value.slice(0, caret).replace(/\D/g, '').length;
-        var digits = inp.value.replace(/\D/g, '');
-        var formatted = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        inp.value = formatted;
-        var count = 0, pos = 0;
-        if (before > 0) {
-          for (var i = 0; i < formatted.length; i++) {
-            if (/\d/.test(formatted[i])) count++;
-            if (count === before) { pos = i + 1; break; }
-          }
-        }
-        try { inp.setSelectionRange(pos, pos); } catch (e) {}
-        return digits;
-      }
-      document.addEventListener('input', function (e) {
-        var inp = e.target;
-        if (!inp || !inp.matches || !inp.matches('[data-amount]')) return;
-        formatAmount(inp);
-      });
-
-      /* elementlar */
-      var planEmpty = document.getElementById('planEmpty'), planContent = document.getElementById('planContent');
-      var cardEmpty = document.getElementById('cardEmpty'), cardContent = document.getElementById('cardContent');
-      var savEmpty = document.getElementById('savEmpty'), savContent = document.getElementById('savContent');
-
-      /* animatsiyalar */
-      var ART = { hBox: 150, wordFill: true, wordFit: true, font: "'Batica Sans'", density: 90, maxParts: 1050, hMaxParts: 680 };
       var SEC = { sec: true, words: ['Salom', window.__hisobchiFirstName || 'Hisobçi'] };
-      var planArt = initArt('planArt', false, false, false, { sec: true });
-      var cardArt = initArt('cardArt', false, false, false, { sec: true });
-      var savArt = initArt('savArt', false, false, false, { sec: true });
-      var dashArt = initArt('dashArt', false, false, false, { sec: true, words: SEC.words });
-      var repArt = initArt('repArt', false, false, false, { sec: true });
-      var monArt = initArt('monArt', false, false, false, { sec: true });
-      var setArt = initArt('setArt', false, false, false, { sec: true });
+      var secArts = {
+        asosiy: initArt('dashArt', false, false, false, SEC),
+        kirimchiqim: initArt('planArt', false, false, false, { sec: true }),
+        hamyon: initArt('cardArt', false, false, false, { sec: true }),
+        statistika: initArt('repArt', false, false, false, { sec: true }),
+        monitoring: initArt('monArt', false, false, false, { sec: true }),
+        sozlamalar: initArt('setArt', false, false, false, { sec: true })
+      };
+      var secCanvas = {
+        asosiy: 'dashArt', kirimchiqim: 'planArt', hamyon: 'cardArt',
+        statistika: 'repArt', monitoring: 'monArt', sozlamalar: 'setArt'
+      };
       document.addEventListener('hisobchi:profile', function (e) {
         var nm = e.detail && e.detail.name ? e.detail.name : 'Hisobçi';
         SEC.words = ['Salom', nm];
-        if (dashArt) dashArt.setWords(SEC.words);
+        if (secArts.asosiy) secArts.asosiy.setWords(SEC.words);
       });
-      var planModalArt = initArt('planModalArt', false, false, true, ART);
-      var cardModalArt = initArt('cardModalArt', false, false, true, ART);
-      var savModalArt = initArt('savModalArt', false, false, true, ART);
-
-      var secArts = { umumiy: dashArt, rejalastiriş: planArt, kredit: cardArt, jamgarma: savArt, hisobotlar: repArt, monitoring: monArt, sozlamalar: setArt };
-      var secCanvas = { umumiy: 'dashArt', rejalastiriş: 'planArt', kredit: 'cardArt', jamgarma: 'savArt', hisobotlar: 'repArt', monitoring: 'monArt', sozlamalar: 'setArt' };
-      var alwaysEmpty = { umumiy: 1, hisobotlar: 1, monitoring: 1, sozlamalar: 1 };
-      function isEmptyActive() {
-        var active = document.querySelector('.view.active');
-        var name = active ? active.id.replace('view-', '') : '';
-        if (name === 'rejalastiriş') return planEmpty && !planEmpty.hidden;
-        if (name === 'kredit') return cardEmpty && !cardEmpty.hidden;
-        if (name === 'jamgarma') return savEmpty && !savEmpty.hidden;
-        if (alwaysEmpty[name]) return true;
-        return false;
-      }
       function syncSecArt() {
-        if (window.__scatterLock > Date.now()) {
-          document.body.classList.toggle('is-empty', !!isEmptyActive());
-          return;
-        }
         var active = document.querySelector('.view.active');
         var name = active ? active.id.replace('view-', '') : '';
-        var dialogOpen = !!document.querySelector('dialog[open]');
         Object.keys(secArts).forEach(function (k) {
           var a = secArts[k], cv = document.getElementById(secCanvas[k]);
           if (!a || !cv) return;
-          if (k === name && cv.offsetParent !== null && !dialogOpen) a.start(); else a.stop();
+          if (k === name && cv.offsetParent !== null) a.start(); else a.stop();
         });
-        document.body.classList.toggle('is-empty', !!isEmptyActive());
+        document.body.classList.add('is-empty');
       }
-      function scatterActive() {
-        var active = document.querySelector('.view.active');
-        var name = active ? active.id.replace('view-', '') : '';
-        var a = secArts[name];
-        if (!a) return;
-        window.__scatterLock = Date.now() + 2300;
-        a.scatter();
-        setTimeout(function () {
-          if (isEmptyActive() && !document.querySelector('dialog[open]')) a.start();
-        }, 1100);
-      }
-      window.__scatterActive = scatterActive;
       document.querySelectorAll('.sec-art').forEach(function (cv) {
         cv.addEventListener('click', function () {
           var b = document.querySelector('[data-theme]');
@@ -2701,457 +2144,7 @@
       document.addEventListener('click', function (e) {
         if (e.target.closest && e.target.closest('[data-view]')) setTimeout(syncSecArt, 80);
       });
-
-      /* ---------- kredit kartalar ---------- */
-      function renderCards() {
-        var list = document.getElementById('cardList');
-        list.innerHTML = '';
-        store.cards.forEach(function (c) {
-          var el = document.createElement('div');
-          el.className = 'fin-item';
-          el.innerHTML = '<span class="pay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-credit"/></svg></span>' +
-            '<div class="break"><div class="nm"></div><div class="no"></div></div><div class="sum"></div>' +
-            '<button class="act-del" type="button" aria-label="Öçiriş"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"/></svg></button>';
-          el.querySelector('.nm').textContent = c.bank;
-          el.querySelector('.no').textContent = mask(c.last4);
-          el.querySelector('.sum').innerHTML = group(c.limit) + '<small>kredit · ' + group(c.used || 0) + ' işlatildi</small>';
-          el.querySelector('.act-del').addEventListener('click', function () {
-            store.cards = store.cards.filter(function (x) { return x.id !== c.id; });
-            persist(); renderCards();
-          });
-          list.appendChild(el);
-        });
-        cardEmpty.hidden = store.cards.length > 0;
-        cardContent.hidden = store.cards.length === 0;
-        syncSecArt();
-      }
-
-      /* ---------- jamğarmalar ---------- */
-      function renderSavingsList() {
-        var list = document.getElementById('savingsList');
-        list.innerHTML = '';
-        store.savings.forEach(function (s) {
-          var el = document.createElement('div');
-          el.className = 'fin-item';
-          el.innerHTML = '<span class="pay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vault"/></svg></span>' +
-            '<div class="break"><div class="nm"></div><div class="no"></div></div><div class="sum"></div>' +
-            '<button class="act-del" type="button" aria-label="Öçiriş"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"/></svg></button>';
-          el.querySelector('.nm').textContent = s.name;
-          el.querySelector('.no').textContent = mask(s.last4);
-          el.querySelector('.sum').innerHTML = group(s.balance || 0) + '<small>balans</small>';
-          el.querySelector('.act-del').addEventListener('click', function () {
-            store.savings = store.savings.filter(function (x) { return x.id !== s.id; });
-            persist(); renderSavingsList();
-          });
-          list.appendChild(el);
-        });
-        savEmpty.hidden = store.savings.length > 0;
-        savContent.hidden = store.savings.length === 0;
-        syncSecArt();
-      }
-
-      /* ---------- rejalar ---------- */
-      function findPlan(id) { for (var i = 0; i < store.plans.length; i++) if (store.plans[i].id === id) return store.plans[i]; return null; }
-      function planItemRow(it) {
-        var el = document.createElement('div');
-        el.className = 'plan-item' + (it.done ? ' done' : '');
-        el.innerHTML = '<span class="dt"></span><div><div class="nm"></div><div class="meta"></div></div><div class="amt"></div>' +
-          (it.done ? '<span class="ok">Bajarildi</span>' : '<button class="ok" type="button">Bajarildi</button>');
-        el.querySelector('.dt').textContent = shortDate(it.date);
-        el.querySelector('.nm').textContent = it.name;
-        var meta = [];
-        if (it.cardId) { var c = findCard(it.cardId); if (c) meta.push('Kredit: ' + c.bank + ' ' + mask(c.last4)); }
-        if (it.savId) { var s = findSav(it.savId); if (s) meta.push('Jamğarma: ' + s.name + ' ' + mask(s.last4)); }
-        el.querySelector('.meta').textContent = meta.join(' · ') || 'Boğlanmagan';
-        el.querySelector('.amt').textContent = group(it.amount);
-        var btn = el.querySelector('button.ok');
-        if (btn) btn.addEventListener('click', function () {
-          btn.remove();
-          var inp = document.createElement('input');
-          inp.className = 'ok-amt';
-          inp.value = group(it.amount);
-          inp.setAttribute('inputmode', 'numeric');
-          inp.setAttribute('data-amount', '');
-          var yes = document.createElement('button');
-          yes.className = 'ok-yes';
-          yes.type = 'button';
-          yes.textContent = '✓';
-          el.appendChild(inp);
-          el.appendChild(yes);
-          inp.focus();
-          yes.addEventListener('click', function () {
-            var val = num(inp.value);
-            if (!val) return;
-            if (it.cardId) { var cc = findCard(it.cardId); if (cc) cc.used = (cc.used || 0) + val; }
-            if (it.savId) { var ss = findSav(it.savId); if (ss) ss.balance = (ss.balance || 0) + val; }
-            it.done = true;
-            persist(); renderPlans(); renderCards(); renderSavingsList();
-          });
-        });
-        return el;
-      }
-      function renderPlanGroup(listId, kind) {
-        var list = document.getElementById(listId);
-        list.innerHTML = '';
-        var plans = store.plans.filter(function (pl) { return (pl.kind || 'xarajat') === kind; });
-        var sum = 0;
-        plans.forEach(function (pl) {
-          var block = document.createElement('div');
-          block.className = 'plan-block';
-          var head = document.createElement('div');
-          head.className = 'plan-block-head';
-          head.innerHTML = '<span class="plan-title"></span>' +
-            '<button class="plan-act" type="button" data-edit aria-label="Tahrirlaş"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-edit"/></svg></button>' +
-            '<button class="plan-act" type="button" data-del aria-label="Öçiriş"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-trash"/></svg></button>';
-          head.querySelector('.plan-title').textContent = pl.name || 'Reja';
-          head.querySelector('[data-edit]').addEventListener('click', function () { openPlan(pl); });
-          head.querySelector('[data-del]').addEventListener('click', function () {
-            if (!window.confirm('"' + (pl.name || 'Reja') + '" öçirilsinmi?')) return;
-            store.plans = store.plans.filter(function (x) { return x.id !== pl.id; });
-            persist(); renderPlans();
-          });
-          block.appendChild(head);
-          pl.items.forEach(function (it) { sum += it.amount || 0; block.appendChild(planItemRow(it)); });
-          list.appendChild(block);
-        });
-        if (!plans.length) {
-          var none = document.createElement('div');
-          none.className = 'plan-none';
-          none.textContent = 'Hozirça reja yoq';
-          list.appendChild(none);
-        } else {
-          var tot = document.createElement('div');
-          tot.className = 'plan-total-row';
-          tot.innerHTML = '<span>Umumiy summa</span><b></b>';
-          tot.querySelector('b').textContent = group(sum) + ' söm';
-          list.appendChild(tot);
-        }
-        return plans.length > 0;
-      }
-      function renderPlans() {
-        var hasX = renderPlanGroup('planList', 'xarajat');
-        var hasJ = renderPlanGroup('savPlanList', 'jamgarma');
-        document.getElementById('xCol').hidden = !hasX;
-        document.getElementById('jCol').hidden = !hasJ;
-        document.querySelector('.plans-dash').classList.toggle('single', !(hasX && hasJ));
-        planEmpty.hidden = hasX || hasJ;
-        planContent.hidden = !(hasX || hasJ);
-        syncSecArt();
-      }
-
-      /* ---------- reja oynasi ---------- */
-      var planModal = document.getElementById('planModal');
-      var planRowsEl = document.getElementById('planRows');
-      var rowsByKind = { xarajat: [blankItem()], jamgarma: [blankItem()] };
-      var planItems = rowsByKind.xarajat;
-      var refocusGuard = false;
-
-      function popMarkup() {
-        return '<div class="field-pop" hidden>' +
-          '<div class="pop-sec" data-pop="card"><span class="pay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-credit"/></svg></span><span>Kredit karta</span><span class="arrow">›</span></div>' +
-          '<div class="pop-list" data-list="card" hidden></div>' +
-          '<div class="pop-sec" data-pop="sav"><span class="pay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vault"/></svg></span><span>Jamğarma</span><span class="arrow">›</span></div>' +
-          '<div class="pop-list" data-list="sav" hidden></div>' +
-          '</div>';
-      }
-      function renderTags(row, it) {
-        var wrap = row.querySelector('.row-tags');
-        wrap.innerHTML = '';
-        function tag(text) {
-          var t = document.createElement('span');
-          t.className = 'row-tag';
-          t.textContent = text;
-          wrap.appendChild(t);
-        }
-        if (it.cardId) { var c = findCard(it.cardId); if (c) tag('Kredit: ' + c.bank + ' ' + mask(c.last4)); }
-        if (it.savId) { var s = findSav(it.savId); if (s) tag('Jamğarma: ' + s.name + ' ' + mask(s.last4)); }
-      }
-      function updatePlanTotal() {
-        var total = planItems.reduce(function (a, b) { return a + (b.amount || 0); }, 0);
-        document.getElementById('planTotal').textContent = group(total) + ' söm';
-      }
-      function renderPlanRows(focusIndex) {
-        planRowsEl.innerHTML = '';
-        planItems.forEach(function (it, i) {
-          var row = document.createElement('div');
-          row.className = 'plan-row';
-          row.dataset.row = i;
-          row.innerHTML = '<span class="idx">' + (i + 1) + '.</span>' +
-            '<label class="field"><input class="row-name" placeholder="Xarajat nomi" maxlength="40" autocomplete="off"></label>' +
-            '<label class="field"><input class="row-amount" inputmode="numeric" placeholder="Summa" autocomplete="off"></label>' +
-            '<label class="field row-date-wrap"><input class="row-date" inputmode="numeric" maxlength="10" placeholder="KK.OO.YYYY" autocomplete="off"></label>' +
-            '<button class="row-minus" type="button" aria-label="Qatorni öçiriş"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-minus"/></svg></button>' +
-            '<button class="row-plus" type="button" aria-label="Yana qöşiş"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg></button>' +
-            '<div class="row-tags"></div>' + popMarkup();
-          row.querySelector('.row-name').value = it.name || '';
-          row.querySelector('.row-amount').value = it.amount ? group(it.amount) : '';
-          row.querySelector('.row-date').value = it.date || '';
-          renderTags(row, it);
-          planRowsEl.appendChild(row);
-        });
-        if (typeof focusIndex === 'number' && focusIndex >= 0) {
-          var target = planRowsEl.children[focusIndex];
-          if (target) target.querySelector('.row-name').focus();
-        }
-        updatePlanTotal();
-      }
-      function fillCardList(list) {
-        list.innerHTML = '';
-        if (!store.cards.length) { list.innerHTML = '<div class="pop-empty">Karta qöşilmagan</div>'; return; }
-        store.cards.forEach(function (c) {
-          var el = document.createElement('div');
-          el.className = 'pop-item';
-          el.dataset.card = c.id;
-          el.innerHTML = '<span></span><b></b>';
-          el.querySelector('span').textContent = c.bank;
-          el.querySelector('b').textContent = mask(c.last4);
-          list.appendChild(el);
-        });
-      }
-      function fillSavList(list) {
-        list.innerHTML = '';
-        if (!store.savings.length) { list.innerHTML = '<div class="pop-empty">Jamğarma qöşilmagan</div>'; return; }
-        store.savings.forEach(function (s) {
-          var el = document.createElement('div');
-          el.className = 'pop-item';
-          el.dataset.sav = s.id;
-          el.innerHTML = '<span></span><b></b>';
-          el.querySelector('span').textContent = s.name;
-          el.querySelector('b').textContent = mask(s.last4);
-          list.appendChild(el);
-        });
-      }
-      planRowsEl.addEventListener('click', function (e) {
-        var row = e.target.closest('.plan-row');
-        if (!row) return;
-        var i = +row.dataset.row;
-        var plus = e.target.closest('.row-plus');
-        if (plus && plus.tagName === 'BUTTON') {
-          planItems.splice(i + 1, 0, { name: '', amount: 0, date: '', cardId: null, savId: null });
-          renderPlanRows(i + 1);
-          return;
-        }
-        var minus = e.target.closest('.row-minus');
-        if (minus) {
-          if (planItems.length <= 1) planItems[0] = { name: '', amount: 0, date: '', cardId: null, savId: null };
-          else planItems.splice(i, 1);
-          renderPlanRows(Math.min(i, planItems.length - 1));
-          return;
-        }
-        var sec = e.target.closest('.pop-sec');
-        if (sec) {
-          var list = row.querySelector('[data-list="' + sec.dataset.pop + '"]');
-          if (sec.dataset.pop === 'card') fillCardList(list); else fillSavList(list);
-          list.hidden = !list.hidden;
-          return;
-        }
-        var item = e.target.closest('.pop-item');
-        if (item) {
-          if (item.dataset.card) { planItems[i].cardId = item.dataset.card; planItems[i].savId = null; }
-          if (item.dataset.sav) { planItems[i].savId = item.dataset.sav; planItems[i].cardId = null; }
-          renderTags(row, planItems[i]);
-          row.querySelector('.field-pop').hidden = true;
-          refocusGuard = true;
-          row.querySelector('.row-name').focus();
-        }
-      });
-      planRowsEl.addEventListener('input', function (e) {
-        var row = e.target.closest('.plan-row');
-        if (!row) return;
-        var i = +row.dataset.row;
-        if (e.target.classList.contains('row-name')) planItems[i].name = e.target.value;
-        if (e.target.classList.contains('row-amount')) {
-          planItems[i].amount = num(formatAmount(e.target));
-        }
-        if (e.target.classList.contains('row-date')) {
-          maskDateValue(e.target);
-          planItems[i].date = e.target.value;
-        }
-        updatePlanTotal();
-      });
-      planRowsEl.addEventListener('focusin', function (e) {
-        if (!e.target.matches('.row-name')) return;
-        if (refocusGuard) { refocusGuard = false; return; }
-        var row = e.target.closest('.plan-row');
-        planRowsEl.querySelectorAll('.field-pop').forEach(function (p) { p.hidden = true; });
-        var pop = row.querySelector('.field-pop');
-        if (pop) { pop.hidden = false; try { pop.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
-      });
-      document.addEventListener('click', function (e) {
-        if (e.target.closest('.field-pop') || e.target.closest('.row-name')) return;
-        document.querySelectorAll('.field-pop').forEach(function (p) { p.hidden = true; });
-      });
-
-      var planKind = 'xarajat';
-      var kindBtn = document.getElementById('planKindBtn');
-      var kindMenu = document.getElementById('kindMenu');
-      function syncKindUI() {
-        kindBtn.textContent = planKind === 'xarajat' ? 'Xarajatlar' : 'Jamğarma';
-        kindMenu.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.kind === planKind); });
-        kindMenu.hidden = true;
-        kindBtn.setAttribute('aria-expanded', 'false');
-        document.getElementById('planXarajat').hidden = planKind !== 'xarajat';
-        document.getElementById('planJamgarma').hidden = planKind !== 'jamgarma';
-        document.getElementById('planSubmit').hidden = planKind !== 'xarajat';
-        document.getElementById('planTotal').hidden = planKind !== 'xarajat';
-        if (planKind === 'xarajat') renderPlanRows();
-      }
-      function setPlanKind(kind) {
-        rowsByKind[planKind] = planItems;
-        planKind = kind;
-        planItems = rowsByKind[kind];
-        syncKindUI();
-      }
-      kindBtn.addEventListener('click', function () {
-        kindMenu.hidden = !kindMenu.hidden;
-        kindBtn.setAttribute('aria-expanded', String(!kindMenu.hidden));
-      });
-      kindMenu.addEventListener('click', function (e) {
-        var b = e.target.closest('button[data-kind]');
-        if (b) setPlanKind(b.dataset.kind);
-      });
-      document.addEventListener('click', function (e) {
-        if (!e.target.closest('.kind-wrap')) kindMenu.hidden = true;
-      });
-
-      var editingPlanId = null;
-      function blankItem() { return { name: '', amount: 0, date: '', cardId: null, savId: null }; }
-      function isoToDots(iso) { if (!iso) return ''; var p = iso.split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso; }
-      function openPlan(plan) {
-        editingPlanId = plan ? plan.id : null;
-        rowsByKind = { xarajat: [blankItem()], jamgarma: [blankItem()] };
-        var kind = plan ? (plan.kind || 'xarajat') : 'xarajat';
-        if (plan) {
-          var mapped = plan.items.map(function (it) {
-            return { name: it.name, amount: it.amount, date: isoToDots(it.date), cardId: it.cardId || null, savId: it.savId || null };
-          });
-          if (mapped.length) rowsByKind[kind] = mapped;
-          document.getElementById('planName').value = plan.name || '';
-        } else {
-          document.getElementById('planName').value = '';
-        }
-        planKind = kind;
-        planItems = rowsByKind[kind];
-        document.getElementById('planModalTitle').textContent = plan ? 'Rejani tahrirlaş' : 'Yangi reja';
-        document.getElementById('planSubmit').textContent = plan ? 'Yangilaş' : 'Saqlaş';
-        document.getElementById('planMsg').textContent = '';
-        syncKindUI();
-        planModal.showModal();
-        syncSecArt();
-        if (planModalArt) setTimeout(function () { planModalArt.start(); }, 80);
-      }
-      planModal.addEventListener('close', function () {
-        if (planModalArt) planModalArt.stop();
-        syncSecArt();
-      });
-      document.querySelectorAll('[data-open-plan]').forEach(function (b) { b.addEventListener('click', function () { openPlan(); }); });
-      document.querySelector('[data-plan-close]').addEventListener('click', function () { planModal.close(); });
-      document.getElementById('planForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (planKind !== 'xarajat') return;
-        var msg = document.getElementById('planMsg');
-        var pname = document.getElementById('planName').value.trim();
-        if (!pname) { msg.textContent = 'Reja nomini kiriting.'; return; }
-        var items = [];
-        var oldItems = editingPlanId ? (findPlan(editingPlanId) || {}).items || [] : [];
-        for (var i = 0; i < planItems.length; i++) {
-          var it = planItems[i];
-          if (!it.name.trim() && !it.amount && !it.date) continue;
-          if (!it.name.trim()) { msg.textContent = (i + 1) + '-qatorda xarajat nomi yoq.'; return; }
-          if (!it.amount) { msg.textContent = (i + 1) + '-qatorda summa yoq.'; return; }
-          var iso = dateISO(it.date);
-          if (!iso) { msg.textContent = (i + 1) + '-qatorda sana KK.OO.YYYY körinişida bölişi kerak.'; return; }
-          items.push({ name: it.name.trim(), amount: it.amount, date: iso, cardId: it.cardId, savId: it.savId, done: oldItems[items.length] ? !!oldItems[items.length].done : false });
-        }
-        if (!items.length) { msg.textContent = 'Kamida bitta xarajat qatori kerak.'; return; }
-        var payload = { id: editingPlanId || uid(), name: pname, kind: planKind, items: items };
-        if (editingPlanId) {
-          var idx = -1;
-          for (var j = 0; j < store.plans.length; j++) if (store.plans[j].id === editingPlanId) idx = j;
-          if (idx > -1) store.plans[idx] = payload; else store.plans.push(payload);
-        } else {
-          store.plans.push(payload);
-        }
-        scatterActive();
-        persist(); renderPlans(); planModal.close();
-      });
-
-      /* ---------- karta oynasi ---------- */
-      var cardModal = document.getElementById('cardModal');
-      function openCard() {
-        document.getElementById('cardForm').reset();
-        document.getElementById('cardMsg').textContent = '';
-        cardModal.showModal();
-        syncSecArt();
-        if (cardModalArt) setTimeout(function () { cardModalArt.start(); }, 80);
-      }
-      cardModal.addEventListener('close', function () {
-        if (cardModalArt) cardModalArt.stop();
-        syncSecArt();
-      });
-      document.querySelectorAll('[data-open-card]').forEach(function (b) { b.addEventListener('click', openCard); });
-      document.querySelector('[data-card-close]').addEventListener('click', function () { cardModal.close(); });
-      var last4Card = document.getElementById('cardLast4');
-      last4Card.addEventListener('input', function () { last4Card.value = last4Card.value.replace(/\D/g, '').slice(0, 4); });
-      document.getElementById('cardForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var msg = document.getElementById('cardMsg');
-        var bank = document.getElementById('cardBank').value.trim();
-        var last4 = last4Card.value.trim();
-        var limit = num(document.getElementById('cardLimit').value);
-        if (!bank) { msg.textContent = 'Bank nomini kiriting.'; return; }
-        if (last4.length !== 4) { msg.textContent = 'Kartaning oxirgi 4 raqamini kiriting.'; return; }
-        if (!limit) { msg.textContent = 'Kredit summasini kiriting.'; return; }
-        store.cards.push({ id: uid(), bank: bank, last4: last4, limit: limit, used: 0 });
-        scatterActive();
-        persist(); renderCards(); cardModal.close();
-      });
-
-      /* ---------- jamğarma oynasi ---------- */
-      var savModal = document.getElementById('savModal');
-      function openSav() {
-        document.getElementById('savForm').reset();
-        document.getElementById('savMsg').textContent = '';
-        savModal.showModal();
-        syncSecArt();
-        if (savModalArt) setTimeout(function () { savModalArt.start(); }, 80);
-      }
-      savModal.addEventListener('close', function () {
-        if (savModalArt) savModalArt.stop();
-        syncSecArt();
-      });
-      document.querySelectorAll('[data-open-savnew]').forEach(function (b) { b.addEventListener('click', openSav); });
-      document.querySelector('[data-sav-close]').addEventListener('click', function () { savModal.close(); });
-      var last4Sav = document.getElementById('savLast4');
-      last4Sav.addEventListener('input', function () { last4Sav.value = last4Sav.value.replace(/\D/g, '').slice(0, 4); });
-      document.getElementById('savForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var msg = document.getElementById('savMsg');
-        var name = document.getElementById('savName').value.trim();
-        var last4 = last4Sav.value.trim();
-        if (!name) { msg.textContent = 'Jamğarma nomini kiriting.'; return; }
-        if (last4.length !== 4) { msg.textContent = 'Hisob raqamning 4 raqamini kiriting.'; return; }
-        store.savings.push({ id: uid(), name: name, last4: last4, balance: 0 });
-        scatterActive();
-        persist(); renderSavingsList(); savModal.close();
-      });
-
-      var topAdd = document.getElementById('topAdd');
-      if (topAdd) topAdd.addEventListener('click', function () {
-        var active = document.querySelector('.view.active');
-        var name = active ? active.id.replace('view-', '') : '';
-        if (name === 'rejalastiriş') openPlan();
-        else if (name === 'kredit') openCard();
-        else if (name === 'jamgarma') openSav();
-        else {
-          var trigger = document.querySelector('[data-open-tx]');
-          if (trigger) trigger.click();
-        }
-      });
-
-      renderCards();
-      renderSavingsList();
-      renderPlans();
+      syncSecArt();
     })();
   </script>
 <script src="loader.js"></script>
