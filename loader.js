@@ -48,17 +48,16 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
     if(bg) bg.style.visibility='hidden';
     document.body.classList.add('hloading');
     shownAt=Date.now();
-    var hCount=Math.min(n, P.length*2);
     var order=[], i;
     for(i=0;i<n;i++) order.push(i);
     for(i=n-1;i>0;i--){ var j=Math.random()*(i+1)|0, tmp=order[i]; order[i]=order[j]; order[j]=tmp; }
-    var Q=[];
+    var Q=[], scale=Math.min(1,(P.length*2)/n);
     for(i=0;i<n;i++){
-      var h=i<hCount, home=g.homes[i], k=h?.016+Math.random()*.02:.02+Math.random()*.02;
+      var k=.016+Math.random()*.02, home=g.homes[i];
       Q.push({x:home[0],y:home[1],vx:0,vy:0,k:k,r:1-2*Math.sqrt(k),
-        hx:home[0],hy:home[1],h:h,pi:h?Math.floor(i*P.length/hCount):0,m:0,d:Math.random()*.35});
+        hx:home[0],hy:home[1],pi:Math.floor(order[i]*P.length/n),m:0,d:Math.random()*.35});
     }
-    active={c:c,g:g,Q:Q,S:S,hCount:hCount,bg:bg,t0:null,last:0,out:null,mode:'',raf:0,hideT:0,endT:0};
+    active={c:c,g:g,Q:Q,S:S,scale:scale,bg:bg,t0:null,last:0,out:null,mode:'',raf:0,hideT:0,endT:0};
     document.body.appendChild(c);
     return active;
   }
@@ -77,17 +76,11 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
     var s=(now-A.t0)/1000, steps=Math.min(4,Math.max(1,Math.round((now-(A.last||now-16.7))/16.7)));
     A.last=now;
     var t=now*.0025, cx=c.W/2, cy=c.H/2, col=light()?'0,0,0':'255,255,255';
-    var g2=g.gap*.2, e=A.out===null?0:s-A.out, dim=A.out===null?.28:1;
+    var g2=g.gap*.2, e=A.out===null?0:s-A.out, sc=A.scale;
     c.g.clearRect(0,0,c.W,c.H);
     for(var i=0;i<Q.length;i++){
       var p=Q[i];
       var v=bgLevel(g,i,t), bgR=g.base+v*v*g2, bgA=.1+v*.72;
-      if(!p.h){
-        /* H dan tashqari nuqtalar xira, asl joyida */
-        c.g.fillStyle='rgba('+col+','+(bgA*dim)+')';
-        c.g.fillRect(p.hx-bgR/2,p.hy-bgR/2,bgR,bgR);
-        continue;
-      }
       var leave=A.out!==null && e>p.d;
       var tx=leave?p.hx:cx+P[p.pi][0]*S, ty=leave?p.hy:cy+P[p.pi][1]*S;
       for(var n=0;n<steps;n++){
@@ -97,7 +90,7 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
       }
       p.m+=((leave?0:1)-p.m)*.08;
       var lum=level(Math.max(0,s-.6),p.pi), hr=.8+lum*1.5, ha=.14+lum*.86;
-      var rad=bgR+(hr/2-bgR)*p.m, al=bgA+(ha-bgA)*p.m;
+      var rad=bgR+(hr/2-bgR)*p.m, al=(bgA+(ha-bgA)*p.m)*(sc+(1-sc)*(1-p.m));
       c.g.fillStyle='rgba('+col+','+al+')';
       c.g.beginPath(); c.g.arc(p.x,p.y,rad,0,6.2832); c.g.fill();
     }
@@ -147,20 +140,16 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
     entering=true; if(document.activeElement) document.activeElement.blur();
     var A=startOverlay(); A.mode='enter';
     document.dispatchEvent(new CustomEvent('art:pause'));
-    /* #art ham boshqa elementlar bilan birga so'nadi */
-    var others=[].slice.call(login.querySelectorAll('*'));
-    others.forEach(function(el){
-      el.style.animation='none';
-      el.style.transition='opacity '+(el===art?'.6s':'1s')+' ease';
-      el.style.opacity=0;
-    });
+    /* kirish oynasi butunlay bir tekis so'nadi (mobil va desktopda pill'lar qolmaydi) */
+    login.style.transition='opacity .4s ease';
+    login.style.opacity='0';
     function frame(now){
       var s=draw(now,A);
       if(A.out===null && s>4 && (pending===0 || s>12)){
         A.out=s; document.body.classList.add('reveal'); login.style.transition='none'; openApp();
         setTimeout(function(){
-          document.body.classList.remove('reveal'); login.style.transition='';
-          others.forEach(function(el){ el.style.animation=el.style.transition=el.style.opacity=''; });
+          document.body.classList.remove('reveal');
+          login.style.opacity=''; login.style.transition='';
           entering=false;
         },3200);
       }
