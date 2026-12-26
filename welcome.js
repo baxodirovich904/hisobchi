@@ -90,6 +90,7 @@ function hisobchiWelcome(name, opts) {
         ctx.beginPath(); ctx.moveTo(p.x - Math.cos(ang) * len / 2, p.y - Math.sin(ang) * len / 2);
         ctx.lineTo(p.x + Math.cos(ang) * (len / 2 + .1), p.y + Math.sin(ang) * len / 2); ctx.stroke();
       }
+      if (s >= HOME && !opts.revealed) { opts.revealed = true; if (opts.onReveal) opts.onReveal(); }
       if (s >= END) return finish();
       if (!opts.manual) requestAnimationFrame(frame);
     }

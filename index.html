@@ -2,9 +2,15 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Hisobçi — moliya daftari</title>
 <meta name="description" content="Hisobçi — şaxsiy moliya daftari: balans, jamğarma, xarajat tahlili, byudjet rejasi va tölovlar nazorati." />
+<meta name="theme-color" id="themeColor" content="#000000" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Hisobçi" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="icon" id="favicon" href="hisobchi.svg" type="image/svg+xml">
 <style>
   @font-face{
@@ -142,7 +148,7 @@
     background:radial-gradient(70% 45% at 50% 40%, var(--glow), rgba(0,0,0,0) 70%);
     color:var(--ink); overflow:hidden;
     display:flex; align-items:center; justify-content:center;
-    padding:64px 20px 28px;
+    padding:calc(64px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
     transition:opacity .5s ease, visibility .5s ease;
   }
   .login.closed{opacity:0; visibility:hidden; pointer-events:none}
@@ -157,7 +163,7 @@
   @keyframes pillIn{from{background-color:transparent}}
   .art{
     width:100%; aspect-ratio:1; display:block; margin-bottom:26px;
-    cursor:pointer;
+    cursor:default;
   }
   .stage{
     width:100%; display:flex; flex-direction:column; align-items:center;
@@ -169,14 +175,29 @@
   }
   .line{position:relative; display:inline-block; isolation:isolate}
   .line::before{
-    content:""; position:absolute; inset:-6px -16px; z-index:-1;
+    content:""; position:absolute; inset:-6px -10px; z-index:-1;
     background:var(--bg); border-radius:999px;
     filter:blur(14px);
   }
   .welcome h1{
-    margin:0; text-align:center; white-space:nowrap;
-    font-weight:600; font-size:clamp(14px, 5vw, 20px);
-    letter-spacing:-.02em; line-height:1.2;
+    display:grid; width:100%; margin:0; text-align:center;
+    font-weight:600; font-size:clamp(11px, calc((100vw - 32px) / 22.5), 20px);
+    letter-spacing:-.02em; line-height:1.25;
+  }
+  .welcome h1 > .line{
+    grid-area:1 / 1;
+    transition:opacity .45s ease, transform .45s ease, filter .45s ease;
+  }
+  .welcome h1 .cap-main{white-space:nowrap}
+  .welcome h1 .cap-profile{
+    white-space:normal; text-wrap:balance;
+    opacity:0; transform:translateY(8px); filter:blur(4px); pointer-events:none;
+  }
+  .welcome h1.swapped .cap-main{
+    opacity:0; transform:translateY(-8px); filter:blur(4px); pointer-events:none;
+  }
+  .welcome h1.swapped .cap-profile{
+    opacity:1; transform:none; filter:blur(0);
   }
   .welcome .sub{
     margin:0; text-align:center;
@@ -232,7 +253,8 @@
   .pill input:not(:placeholder-shown) ~ .act{opacity:1; transform:none; pointer-events:auto}
   .act-enter{background:transparent; color:inherit; border:0}
   .act-enter:hover{opacity:.75}
-  .act-eye{background:transparent; border:0; color:inherit}
+  .act-eye{background:transparent; border:0; color:inherit; position:relative}
+  .act-eye svg{position:absolute}
   .act-eye:hover{background:rgba(128,128,128,.22)}
   .err{
     margin:0; text-align:center; font-size:11.5px; color:var(--ink);
@@ -260,13 +282,46 @@
     .pill{height:60px}
   }
   @media (max-height:700px){
-    .login{padding-top:38px; padding-bottom:14px}
+    .login{padding-top:calc(38px + env(safe-area-inset-top)); padding-bottom:calc(14px + env(safe-area-inset-bottom))}
     .art{width:min(100%, 245px); margin-bottom:16px}
-    .welcome h1{font-size:17px}
+    .welcome h1{font-size:clamp(11px, calc((100vw - 32px) / 22.5), 17px)}
     .welcome .sub{font-size:13px}
     .auth{margin-top:18px}
     .pill{height:50px}
   }
+
+  /* ikki holatli parol ko‘zi */
+  .act-eye .eye-on{opacity:0; transition:opacity .2s ease}
+  .act-eye .eye-off{opacity:1; transition:opacity .2s ease}
+  .act-eye.shown .eye-on{opacity:1}
+  .act-eye.shown .eye-off{opacity:0}
+
+  /* Edge/Chromium autofill: pill rangi va shakli o‘zgarmasin */
+  .pill input:-webkit-autofill{
+    -webkit-text-fill-color:var(--pill-fg);
+    -webkit-box-shadow:0 0 0 100px var(--pill-bg) inset;
+    box-shadow:0 0 0 100px var(--pill-bg) inset;
+    border-radius:99px;
+    font:500 15px 'Batica Sans', sans-serif;
+    caret-color:var(--pill-fg);
+  }
+  .pill input:-webkit-autofill-preview{
+    -webkit-text-fill-color:var(--pill-fg);
+    -webkit-box-shadow:0 0 0 100px var(--pill-bg) inset;
+    box-shadow:0 0 0 100px var(--pill-bg) inset;
+    border-radius:99px;
+  }
+  .pill input:autofill{
+    -webkit-text-fill-color:var(--pill-fg);
+    -webkit-box-shadow:0 0 0 100px var(--pill-bg) inset;
+    box-shadow:0 0 0 100px var(--pill-bg) inset;
+    background-color:var(--pill-bg);
+    border-radius:99px;
+    font:500 15px 'Batica Sans', sans-serif;
+  }
+  .pill:has(input:-webkit-autofill) .pill-label,
+  .pill:has(input:-webkit-autofill-preview) .pill-label,
+  .pill:has(input:autofill) .pill-label{opacity:0; transform:scale(.97)}
 
   /* ---------- ilova ---------- */
   .app{position:relative; z-index:1; display:flex; min-height:100vh}
@@ -312,12 +367,16 @@
   .rail-nav a:hover:not(.active){color:var(--ink); background:var(--card-2)}
   .rail-nav a.active{color:var(--on-fg)}
 
-  .main{flex:1; min-width:0; padding:26px 30px 40px; margin-left:76px; position:relative; z-index:1}
+  .main{
+    flex:1; min-width:0; margin-left:76px; position:relative; z-index:1;
+    padding:calc(26px + env(safe-area-inset-top)) calc(30px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(30px + env(safe-area-inset-left));
+  }
   .top{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px}
   .date{margin:0 0 6px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:500}
   .hello{
-    margin:0; font-weight:300; font-size:34px; letter-spacing:-.035em; line-height:1.1;
-    transition:opacity .18s ease;
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%);
+    white-space:nowrap; border:0;
   }
   .top-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
 
@@ -326,7 +385,9 @@
   .view.active{display:block}
   @keyframes viewIn{from{transform:translateY(12px)}to{transform:none}}
   @keyframes cardIn{from{transform:translateY(14px) scale(.985)}to{transform:none}}
-  @keyframes appIn{from{transform:translateY(16px)}to{transform:none}}
+  @keyframes appIn{from{opacity:0}to{opacity:1}}
+  @keyframes railIn{from{opacity:0; translate:-100px 0}to{opacity:1; translate:0 0}}
+  @keyframes tabIn{from{opacity:0; translate:0 100px}to{opacity:1; translate:0 0}}
   body:not(.locked) .main{animation:appIn .6s cubic-bezier(.22,.8,.28,1) both}
   .view.active{animation:viewIn .45s cubic-bezier(.22,.8,.28,1) both}
   .view.active .col > .glass,
@@ -565,7 +626,11 @@
   /* ---------- böş holat ---------- */
   .empty-state{min-height:calc(100vh - 210px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; text-align:center; padding:16px 0}
   .empty-state .sec-art{width:min(300px, 68vw); aspect-ratio:1; display:block; transition:opacity .5s ease}
+  body.is-empty #dashArt{width:min(360px, 82vw)}
   .empty-state .add-btn{height:46px; padding:0 22px}
+  .install-hint{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
+  .empty-state .install-wrap{display:flex; flex-direction:column; align-items:center; gap:10px}
+  body.hloading .app{opacity:.12; transition:opacity .3s ease}
   body.is-empty .main{display:flex; flex-direction:column; justify-content:center; min-height:100vh}
   body.is-empty .top{justify-content:center; text-align:center; margin-bottom:10px}
   body.is-empty .top .date{position:absolute; left:30px; top:26px; text-align:left; margin:0}
@@ -721,7 +786,7 @@
     .dash{grid-template-columns:1fr}
     .tabbar{
       display:flex; align-items:center; justify-content:space-between; gap:2px;
-      position:fixed; left:12px; right:12px; bottom:12px; z-index:40;
+      position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:40;
       padding:6px 18px calc(6px + env(safe-area-inset-bottom));
       background:var(--card); border:1px solid var(--line); border-radius:99px;
       backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
@@ -781,14 +846,20 @@
   /* profil pill'lari va sayt paydo bo'lişi */
   #loginForm[hidden],#onboardForm[hidden]{display:none}
   #obMsg:not(:empty){opacity:.8; margin-top:4px}
-  body.reveal .rail, body.reveal .top, body.reveal .view.active > *{animation:appIn 1.4s cubic-bezier(.16,1,.3,1) both}
+  body.reveal .top, body.reveal .view.active > *{animation:appIn 1.4s cubic-bezier(.16,1,.3,1) both}
+  body.reveal .rail{animation:railIn 1.1s cubic-bezier(.16,1,.3,1) both}
+  @media (max-width:900px){
+    body.reveal .tabbar{animation:tabIn 1.1s cubic-bezier(.16,1,.3,1) both}
+  }
   body.reveal .top{animation-delay:.3s}
   body.reveal .view.active > *:nth-child(1){animation-delay:.55s}
   body.reveal .view.active > *:nth-child(2){animation-delay:.75s}
   body.reveal .view.active > *:nth-child(3){animation-delay:.95s}
   body.reveal .view.active > *:nth-child(n+4){animation-delay:1.15s}
-  @keyframes appIn{from{opacity:0; translate:0 18px}to{opacity:1; translate:0 0}}
-  @media (prefers-reduced-motion: reduce){body.reveal *{animation:none !important}}
+  @media (prefers-reduced-motion: reduce){
+    body.reveal *{animation:none !important}
+    .art{cursor:default}
+  }
 </style>
 </head>
 <body class="d locked">
@@ -893,13 +964,13 @@
         <canvas class="art" id="art" role="button" tabindex="0" aria-label="Mavzuni almaştiriş"></canvas>
 
         <div class="caption">
-          <h1><span class="line">Moliyaviy barqarorlik Hisobçidan böşlanadi</span></h1>
+          <h1 id="capTitle"><span class="line cap-main">Moliyaviy barqarorlik Hisobçidan böşlanadi</span><span class="line cap-profile" aria-hidden="true">Ism familiya va tuğilgan sanangizni kiriting</span></h1>
         </div>
       </div>
 
       <form class="auth" id="loginForm" novalidate>
         <div class="pill pill-light">
-          <input id="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder=" " required>
+          <input id="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder=" " required readonly>
           <label class="pill-label" for="u"><span>Login</span></label>
           <button class="act act-enter" type="submit" tabindex="-1" aria-label="Kiriş">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
@@ -907,10 +978,11 @@
         </div>
 
         <div class="pill pill-dark">
-          <input id="p" type="password" autocomplete="current-password" placeholder=" " required>
+          <input id="p" type="password" autocomplete="current-password" placeholder=" " required readonly>
           <label class="pill-label" for="p"><span>Parol</span></label>
-          <button class="act act-eye" type="button" id="eye" aria-label="Parolni körsatiş">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <button class="act act-eye" type="button" id="eye" aria-label="Parolni körsatiş" aria-pressed="false">
+            <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><path d="M3 3l18 18"/></svg>
+            <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
 
@@ -925,17 +997,17 @@
       </form>
       <form class="auth" id="onboardForm" novalidate hidden>
         <div class="pill pill-light">
-          <input id="obName" type="text" maxlength="60" autocomplete="name" placeholder=" ">
+          <input id="obName" type="text" maxlength="60" autocomplete="name" enterkeyhint="next" placeholder=" ">
           <label class="pill-label" for="obName"><span>Ism va familiya</span></label>
-          <button class="act act-enter" type="submit" aria-label="Davom etiş"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+          <button class="act act-enter" type="submit" tabindex="-1" aria-label="Davom etiş"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
         </div>
         <div class="pill pill-dark">
           <input id="obDate" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder=" ">
           <label class="pill-label" for="obDate"><span>Tuğilgan sana</span></label>
-          <button class="act act-enter" type="submit" aria-label="Davom etiş"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+          <button class="act act-enter" type="submit" tabindex="-1" aria-label="Davom etiş"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
         </div>
         <p class="err" id="obMsg" role="status" aria-live="polite"></p>
-        <div class="switch-row"><span class="line switch-line"><button class="switch-btn" type="button" data-onboard-exit>Çiqiş</button></span></div>
+        <div class="switch-row"><span class="line switch-line"><button class="switch-btn" type="button" data-onboard-exit>← Orqaga</button></span></div>
       </form>
     </div>
   </section>
@@ -962,7 +1034,7 @@
       <header class="top">
         <div>
           <p class="date">Seşanba · 22-Dekabr · 2026-yil</p>
-          <h1 class="hello" tabindex="-1" id="pageTitle">Salom</h1>
+          <h1 class="hello" id="pageTitle">Salom</h1>
         </div>
         <div class="top-actions">
           <div class="seg-pill" id="periodPill" role="group" aria-label="Davr">
@@ -1076,6 +1148,10 @@
       <section class="view" id="view-sozlamalar">
         <div class="empty-state" id="setEmpty">
           <canvas class="sec-art" id="setArt" aria-hidden="true"></canvas>
+          <div class="install-wrap">
+            <button class="add-btn" type="button" id="installBtn" hidden>Ilovani örnatiş</button>
+            <p class="install-hint" id="installHint" hidden>Ulaşiş → Bosh ekranga qöşiş</p>
+          </div>
           <button class="add-btn" type="button" id="logout">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-logout"/></svg>
             Çiqiş
@@ -1223,15 +1299,39 @@
       var eye = document.getElementById('eye');
       var pass = document.getElementById('p');
       var mail = document.getElementById('u');
+      function unlockInput(inp) {
+        if (inp && inp.readOnly) inp.readOnly = false;
+      }
+      [mail, pass].forEach(function (inp) {
+        if (!inp) return;
+        inp.addEventListener('pointerdown', function () { unlockInput(inp); });
+        inp.addEventListener('focus', function () {
+          if (!inp.readOnly) return;
+          /* faqat foydalanuvchi harakati bilan kelgan fokusda ochilsin */
+          if (document.activeElement === inp) unlockInput(inp);
+        });
+      });
+      function resetEye() {
+        pass.type = 'password';
+        eye.classList.remove('shown');
+        eye.setAttribute('aria-pressed', 'false');
+        eye.setAttribute('aria-label', 'Parolni körsatiş');
+      }
       document.querySelectorAll('.pill').forEach(function (pill) {
         pill.addEventListener('click', function (e) {
-          if (e.target === pill) pill.querySelector('input').focus();
+          if (e.target === pill) {
+            var inp = pill.querySelector('input');
+            unlockInput(inp);
+            inp.focus();
+          }
         });
       });
       eye.addEventListener('click', function () {
         var show = pass.type === 'password';
         pass.type = show ? 'text' : 'password';
-        eye.setAttribute('aria-label', show ? 'Parolni yaşiriş' : "Parolni körsatiş");
+        eye.classList.toggle('shown', show);
+        eye.setAttribute('aria-pressed', String(show));
+        eye.setAttribute('aria-label', show ? 'Parolni yaşiriş' : 'Parolni körsatiş');
       });
 
       /* ---------- kiriş / röyxatdan ötiş ---------- */
@@ -1351,11 +1451,12 @@
         login.classList.add('enter');
         pass.value = '';
         mail.value = '';
-        pass.type = 'password';
+        mail.readOnly = true;
+        pass.readOnly = true;
+        resetEye();
         err.classList.remove('show');
         setMode('in');
         document.dispatchEvent(new CustomEvent('art:play'));
-        setTimeout(function () { mail.focus(); }, 350);
       }
       var logoutBtn = document.getElementById('logout');
       if (logoutBtn) logoutBtn.addEventListener('click', function () {
@@ -1387,6 +1488,10 @@
         body.classList.toggle('l', !dark);
         var fav = document.getElementById('favicon');
         if (fav) fav.href = dark ? 'hisobchi.svg' : 'hisobchi-kunduz.svg';
+        var tc = document.getElementById('themeColor');
+        if (tc) tc.setAttribute('content', dark ? '#000000' : '#ffffff');
+        var sbStyle = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+        if (sbStyle) sbStyle.setAttribute('content', dark ? 'black-translucent' : 'default');
         syncThemeButtons();
       }
       document.querySelectorAll('[data-theme]').forEach(function (btn) {
@@ -1400,13 +1505,56 @@
         });
       });
       setTheme(document.body.classList.contains('l') ? 'l' : 'd');
-      /* faqat animatsiya ustiga bosilganda mavzu almaşadi */
+      /* faqat animatsiyadagi harflar ustiga bosilganda mavzu almaşadi */
       var artCanvas = document.getElementById('art');
       function flipTheme() { setTheme(body.classList.contains('d') ? 'l' : 'd'); }
-      artCanvas.addEventListener('click', flipTheme);
+      artCanvas.addEventListener('click', function (e) {
+        if (window.__artHit && !window.__artHit(e.clientX, e.clientY)) return;
+        flipTheme();
+      });
+      artCanvas.addEventListener('pointermove', function (e) {
+        artCanvas.style.cursor = (!window.__artHit || window.__artHit(e.clientX, e.clientY)) ? 'pointer' : 'default';
+      });
+      artCanvas.addEventListener('pointerleave', function () { artCanvas.style.cursor = 'default'; });
       artCanvas.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipTheme(); }
       });
+
+      /* ---------- PWA: örnatiş ---------- */
+      (function () {
+        var btn = document.getElementById('installBtn');
+        var hint = document.getElementById('installHint');
+        var deferred = null;
+        var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+        function hide() { if (btn) btn.hidden = true; if (hint) hint.hidden = true; }
+        if (standalone) {
+          hide();
+        } else {
+          window.addEventListener('beforeinstallprompt', function (e) {
+            e.preventDefault();
+            deferred = e;
+            if (btn) btn.hidden = false;
+            if (hint) hint.hidden = true;
+          });
+          window.addEventListener('appinstalled', function () { deferred = null; hide(); });
+          if (btn) btn.addEventListener('click', function () {
+            if (!deferred) return;
+            deferred.prompt();
+            deferred.userChoice.then(function () { deferred = null; hide(); });
+          });
+          var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+          if (ios && !deferred) {
+            if (hint) hint.hidden = false;
+            if (btn) btn.hidden = true;
+          }
+        }
+        if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('./sw.js').catch(function () {});
+          });
+        }
+      })();
 
       /* ---------- körinişlar ---------- */
       var titles = {
@@ -1712,6 +1860,7 @@
           if (!name) { modalMsg.textContent = 'Nomini kiriting.'; return; }
           if (!amt) { modalMsg.textContent = 'Summani kiriting.'; return; }
           addTxRow(name, amt, txKindValue);
+          if (window.__scatterActive) window.__scatterActive();
           modal.close();
         } else if (modalMode === 'sav') {
           var s = parseAmount(document.getElementById('savAmount').value);
@@ -1719,6 +1868,7 @@
           savingsTotal += s;
           renderSavings();
           addContribution(s);
+          if (window.__scatterActive) window.__scatterActive();
           modal.close();
         } else if (modalMode === 'goal') {
           var gname = document.getElementById('goalName').value.trim();
@@ -1726,6 +1876,7 @@
           if (!gname) { modalMsg.textContent = 'Maqsad nomini kiriting.'; return; }
           if (!gtarget) { modalMsg.textContent = 'Maqsad summasini kiriting.'; return; }
           addGoal(gname, gtarget);
+          if (window.__scatterActive) window.__scatterActive();
           modal.close();
         } else if (modalMode === 'pass') {
           var np = document.getElementById('passNew').value;
@@ -1741,6 +1892,7 @@
 
       /* ---------- bir martalik profil ---------- */
       var ob = document.getElementById('onboard');
+      var capTitle = document.getElementById('capTitle');
       var obForm = document.getElementById('onboardForm');
       var obName = document.getElementById('obName');
       var obDate = document.getElementById('obDate');
@@ -1777,6 +1929,8 @@
         if (!data || !data.full_name) return;
         var first = data.full_name.split(/\s+/)[0];
         titles.umumiy = 'Salom, ' + first;
+        window.__hisobchiFirstName = first;
+        document.dispatchEvent(new CustomEvent('hisobchi:profile', { detail: { name: first } }));
         var active = document.querySelector('.view.active');
         if (active && active.id === 'view-umumiy') pageTitle.textContent = titles.umumiy;
         var nm = document.querySelector('.profile-card .nm');
@@ -1820,17 +1974,24 @@
         obShown = obBusy = false;
         form.hidden = false; obForm.hidden = true;
         obName.value = obDate.value = obMsg.textContent = '';
+        capTitle.classList.remove('swapped');
       }
       function enterWithWelcome(name) {
         obName.blur(); obDate.blur();
         setTimeout(function () {
-          var run = window.hisobchiWelcome ? hisobchiWelcome(name) : Promise.resolve();
-          run.then(function () {
-            login.style.transition = 'none';
-            body.classList.add('reveal');
-            openApp();
-            setTimeout(function () { body.classList.remove('reveal'); login.style.transition = ''; resetOnboard(); }, 3000);
-          });
+          var opts = window.hisobchiWelcome ? {
+            onReveal: function () {
+              login.style.transition = 'none';
+              body.classList.add('reveal');
+              openApp();
+              setTimeout(function () {
+                body.classList.remove('reveal');
+                login.style.transition = '';
+              }, 3500);
+            }
+          } : null;
+          var run = window.hisobchiWelcome ? hisobchiWelcome(name, opts) : Promise.resolve();
+          run.then(resetOnboard);
         }, 350);
       }
       function askProfile(user) {
@@ -1850,7 +2011,7 @@
           obDate.value = data.birth_date ? formatBirth(data.birth_date) : '';
           obMsg.textContent = '';
           err.classList.remove('show');
-          mail.blur(); pass.blur(); morphPills(form, obForm);
+          mail.blur(); pass.blur(); capTitle.classList.add('swapped'); morphPills(form, obForm);
         }
         return true;
       }
@@ -1913,7 +2074,9 @@
       var sctx = soft.getContext('2d');
       var blobCache = {};
       var MORPH_MS = [1800, 3600];
-      var textCache = {};
+      var textCache = {}, boxCache = {}, lastBox = null;
+      var words = opts.words || ['H', 'Hisobçi'];
+      var scattering = false, scatterT = 0;
 
       function textPoints(word) {
         if (textCache[word]) return textCache[word];
@@ -1941,11 +2104,12 @@
           x.strokeText(word, 100, 100);
         }
         var d = x.getImageData(0, 0, 200, 200).data;
-        var pts = [], edges = [];
+        var pts = [], edges = [], inkCol = new Uint8Array(200);
         for (var cy = 0; cy < 200; cy++) {
           for (var cx = 0; cx < 200; cx++) {
             var i = (cy * 200 + cx) * 4;
             if (d[i + 3] <= 110) continue;
+            inkCol[cx] = 1;
             var pt = { x: cx / 200, y: cy / 200, a: Math.random() * Math.PI };
             pts.push(pt);
             if (cx === 0 || cy === 0 || cx === 199 || cy === 199 ||
@@ -1957,12 +2121,35 @@
         }
         var all = pts.concat(edges);
         textCache[word] = all;
+        /* har harfning hududi (niqob ustunlariga qarab) */
+        var boxes = [], x0 = -1;
+        for (var c = 0; c <= 200; c++) {
+          var on = c < 200 && inkCol[c] === 1;
+          if (on && x0 < 0) x0 = c;
+          if (!on && x0 >= 0) {
+            var y0 = 200, y1 = 0;
+            for (var yy = 0; yy < 200; yy++) {
+              for (var xx = x0; xx < c; xx++) {
+                if (d[(yy * 200 + xx) * 4 + 3] > 110) {
+                  if (yy < y0) y0 = yy;
+                  if (yy > y1) y1 = yy;
+                  break;
+                }
+              }
+            }
+            if (y1 >= y0) boxes.push({ x0: x0 / 200, x1: c / 200, y0: y0 / 200, y1: (y1 + 1) / 200 });
+            x0 = -1;
+          }
+        }
+        boxCache[word] = boxes;
         return all;
       }
 
       function assign(kind) {
         var n = parts.length;
-        var base = kind === 'h' ? textPoints('H') : textPoints('Hisobçi');
+        var isH = !opts.words && kind === 0;
+        var w = words[kind % words.length];
+        var base = textPoints(w);
         var src = base.slice();
         for (var s = src.length - 1; s > 0; s--) {
           var j = Math.floor(Math.random() * (s + 1));
@@ -1970,7 +2157,7 @@
         }
         var hs = Math.min(W, H, hBox);
         var box = null;
-        if (wordFit && kind !== 'h') {
+        if (wordFit && !isH) {
           var minX = 1, maxX = 0, minY = 1, maxY = 0;
           for (var k = 0; k < base.length; k++) {
             if (base[k].x < minX) minX = base[k].x;
@@ -1982,9 +2169,10 @@
           var sc = Math.min(W * .94 / bw, H * .94 / bh);
           box = { ox: (W - bw * sc) / 2 - minX * sc, oy: (H - bh * sc) / 2 - minY * sc, sc: sc };
         }
+        lastBox = { isH: isH, hBox: hBox, box: box };
         for (var i = 0; i < n; i++) {
           var p = src[i % src.length];
-          if (kind === 'h' && hBox) {
+          if (isH && hBox) {
             parts[i].tx = (W - hs) / 2 + p.x * hs;
             parts[i].ty = (H - hs) / 2 + p.y * hs;
           } else if (box) {
@@ -1994,9 +2182,9 @@
             parts[i].tx = p.x * W;
             parts[i].ty = p.y * H;
           }
-          parts[i].ta = kind === 'h' ? p.a : (Math.random() - .5) * .8;
-          parts[i].tl = kind === 'h' ? 3 + Math.random() * 4 : 2 + Math.random() * 2.5;
-          parts[i].on = !(kind === 'h' && hMaxParts && i >= hMaxParts);
+          parts[i].ta = isH ? p.a : (Math.random() - .5) * .8;
+          parts[i].tl = isH ? 3 + Math.random() * 4 : 2 + Math.random() * 2.5;
+          parts[i].on = !(isH && hMaxParts && i >= hMaxParts);
         }
       }
 
@@ -2035,6 +2223,22 @@
         ctx.restore();
       }
 
+      function bgHomes(left, top) {
+        /* bgArt bilan bir xil to‘r: asl nuqtalar joyida qoladi, faqat nusxalar uchadi */
+        var vw = window.innerWidth, vh = window.innerHeight;
+        var gap = vw < 700 ? 15 : 19;
+        if (Math.ceil(vw / gap) * Math.ceil(vh / gap) > 6000) gap = Math.ceil(Math.sqrt(vw * vh / 6000));
+        var all = [];
+        for (var y = gap / 2; y < vh; y += gap) {
+          for (var x = gap / 2; x < vw; x += gap) {
+            var cx = x - left, cy = y - top;
+            if (cx >= -gap && cx <= W + gap && cy >= -gap && cy <= H + gap) all.push([cx, cy]);
+          }
+        }
+        if (!all.length) all.push([W / 2, H / 2]);
+        return all;
+      }
+
       function setup() {
         var r = canvas.getBoundingClientRect();
         W = Math.max(1, r.width);
@@ -2047,12 +2251,17 @@
         soft.height = Math.ceil(H / 3);
 
         var n = Math.round(Math.min(maxParts, Math.max(220, (W * H) / density)));
+        var homes = opts.sec ? bgHomes(r.left, r.top) : null;
         parts = [];
         for (var i = 0; i < n; i++) {
           var pk = 0.02 + Math.random() * 0.028;
+          var home = homes ? homes[Math.floor(i * homes.length / n) % homes.length] : null;
           parts.push({
-            x: W / 2 + (Math.random() - .5) * W * .25,
-            y: H / 2 + (Math.random() - .5) * H * .25,
+            x: home ? home[0] : W / 2 + (Math.random() - .5) * W * .25,
+            y: home ? home[1] : H / 2 + (Math.random() - .5) * H * .25,
+            hx: home ? home[0] : 0,
+            hy: home ? home[1] : 0,
+            fade: opts.sec ? 0 : 1,
             vx: 0, vy: 0,
             tx: 0, ty: 0, ta: 0,
             a: Math.random() * Math.PI,
@@ -2065,45 +2274,54 @@
             on: true
           });
         }
-        assign('h');
+        assign(0);
         shapeIdx = 0;
         lastMorph = performance.now();
+        scattering = false;
       }
 
       function frame(now) {
         if (!running) return;
-        if (now - lastMorph > MORPH_MS[shapeIdx % 2]) {
+        if (scattering) {
+          var e = (now - scatterT) / 1000;
+          if (e > 1.15) { stop(); ctx.clearRect(0, 0, W, H); return; }
+        } else if (now - lastMorph > MORPH_MS[shapeIdx % 2]) {
           shapeIdx++;
-          assign(shapeIdx % 2 === 0 ? 'h' : 's');
+          assign(shapeIdx % 2);
           lastMorph = now;
         }
 
         ctx.clearRect(0, 0, W, H);
-        if (!noBackdrop) paintBackdrop();
+        if (!noBackdrop && !scattering) paintBackdrop();
         ctx.save();
-        ctx.translate(W / 2, H / 2);
-        ctx.rotate(Math.sin(now * .0004) * .05);
-        ctx.translate(-W / 2, -H / 2);
+        if (!scattering) {
+          ctx.translate(W / 2, H / 2);
+          ctx.rotate(Math.sin(now * .0004) * .05);
+          ctx.translate(-W / 2, -H / 2);
+        }
         ctx.lineCap = 'round';
 
+        var col = document.body.classList.contains('l') ? '0,0,0' : '255,255,255';
         for (var i = 0; i < parts.length; i++) {
           var p = parts[i];
-          p.vx = (p.vx + (p.tx - p.x) * p.k) * p.r;
-          p.vy = (p.vy + (p.ty - p.y) * p.k) * p.r;
+          var fx = scattering ? p.hx : p.tx, fy = scattering ? p.hy : p.ty;
+          p.vx = (p.vx + (fx - p.x) * p.k) * p.r;
+          p.vy = (p.vy + (fy - p.y) * p.k) * p.r;
           p.x += p.vx;
           p.y += p.vy;
 
-          var d = p.ta - p.a;
+          var d = (scattering ? p.a : p.ta) - p.a;
           while (d > Math.PI) d -= Math.PI * 2;
           while (d < -Math.PI) d += Math.PI * 2;
           p.a += d * .07;
           p.len += (p.tl - p.len) * .08;
+          p.fade = scattering ? Math.max(0, p.fade - .022) : Math.min(1, p.fade + .035);
 
           var sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
           var ang = sp > 2 ? Math.atan2(p.vy, p.vx) : p.a;
-          if (!p.on) continue;
+          if (!p.on || p.fade <= .01) continue;
 
-          ctx.strokeStyle = 'rgba(' + (document.body.classList.contains('l') ? '0,0,0' : '255,255,255') + ',' + p.al + ')';
+          ctx.strokeStyle = 'rgba(' + col + ',' + (p.al * p.fade) + ')';
           ctx.lineWidth = p.w;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
@@ -2123,6 +2341,7 @@
             parts[i].y = parts[i].ty;
             parts[i].len = parts[i].tl;
             parts[i].a = parts[i].ta;
+            parts[i].fade = 1;
           }
           if (!noBackdrop) paintBackdrop();
           ctx.lineCap = 'round';
@@ -2145,7 +2364,55 @@
 
       function stop() {
         running = false;
+        scattering = false;
         cancelAnimationFrame(raf);
+      }
+
+      function scatter() {
+        if (!parts.length) return;
+        if (reduced) { stop(); ctx.clearRect(0, 0, W, H); return; }
+        scattering = true;
+        scatterT = performance.now();
+        if (!running) {
+          running = true;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(frame);
+        }
+      }
+
+      function hit(clientX, clientY) {
+        if (!lastBox || !W || !H) return false;
+        var r = canvas.getBoundingClientRect();
+        var dx = clientX - (r.left + W / 2), dy = clientY - (r.top + H / 2);
+        var ang = Math.sin(performance.now() * .0004) * .05;
+        var cs = Math.cos(-ang), sn = Math.sin(-ang);
+        var ux = dx * cs - dy * sn + W / 2;
+        var uy = dx * sn + dy * cs + H / 2;
+        var w = words[shapeIdx % words.length];
+        var boxes = boxCache[w] || [];
+        var L = lastBox, hs = Math.min(W, H, L.hBox), pad = 7;
+        for (var i = 0; i < boxes.length; i++) {
+          var b = boxes[i], x0, y0, x1, y1;
+          if (L.isH && L.hBox) {
+            x0 = (W - hs) / 2 + b.x0 * hs; x1 = (W - hs) / 2 + b.x1 * hs;
+            y0 = (H - hs) / 2 + b.y0 * hs; y1 = (H - hs) / 2 + b.y1 * hs;
+          } else if (L.box) {
+            x0 = L.box.ox + b.x0 * L.box.sc; x1 = L.box.ox + b.x1 * L.box.sc;
+            y0 = L.box.oy + b.y0 * L.box.sc; y1 = L.box.oy + b.y1 * L.box.sc;
+          } else {
+            x0 = b.x0 * W; x1 = b.x1 * W; y0 = b.y0 * H; y1 = b.y1 * H;
+          }
+          if (ux >= x0 - pad && ux <= x1 + pad && uy >= y0 - pad && uy <= y1 + pad) return true;
+        }
+        return false;
+      }
+
+      function setWords(next) {
+        if (!next || next.length < 2) return;
+        words = [next[0] || 'Salom', next[1] || 'Hisobçi'];
+        textCache = {}; boxCache = {};
+        assign(shapeIdx % 2);
+        if (reduced) start();
       }
 
       var rt;
@@ -2173,9 +2440,9 @@
           start();
         }
       }
-      return { start: start, stop: stop };
+      return { start: start, stop: stop, scatter: scatter, hit: hit, setWords: setWords };
     }
-    var artBoot = function () { initArt('art', true, true); };
+    var artBoot = function () { window.__artHit = initArt('art', true, true).hit; };
     if (document.fonts && document.fonts.load) {
       document.fonts.load("400 100px 'Batica Sans'").then(artBoot, artBoot);
     } else {
@@ -2369,13 +2636,19 @@
 
       /* animatsiyalar */
       var ART = { hBox: 150, wordFill: true, wordFit: true, font: "'Batica Sans'", density: 90, maxParts: 1050, hMaxParts: 680 };
-      var planArt = initArt('planArt', false, false);
-      var cardArt = initArt('cardArt', false, false);
-      var savArt = initArt('savArt', false, false);
-      var dashArt = initArt('dashArt', false, false);
-      var repArt = initArt('repArt', false, false);
-      var monArt = initArt('monArt', false, false);
-      var setArt = initArt('setArt', false, false);
+      var SEC = { sec: true, words: ['Salom', window.__hisobchiFirstName || 'Hisobçi'] };
+      var planArt = initArt('planArt', false, false, false, { sec: true });
+      var cardArt = initArt('cardArt', false, false, false, { sec: true });
+      var savArt = initArt('savArt', false, false, false, { sec: true });
+      var dashArt = initArt('dashArt', false, false, false, { sec: true, words: SEC.words });
+      var repArt = initArt('repArt', false, false, false, { sec: true });
+      var monArt = initArt('monArt', false, false, false, { sec: true });
+      var setArt = initArt('setArt', false, false, false, { sec: true });
+      document.addEventListener('hisobchi:profile', function (e) {
+        var nm = e.detail && e.detail.name ? e.detail.name : 'Hisobçi';
+        SEC.words = ['Salom', nm];
+        if (dashArt) dashArt.setWords(SEC.words);
+      });
       var planModalArt = initArt('planModalArt', false, false, true, ART);
       var cardModalArt = initArt('cardModalArt', false, false, true, ART);
       var savModalArt = initArt('savModalArt', false, false, true, ART);
@@ -2393,6 +2666,10 @@
         return false;
       }
       function syncSecArt() {
+        if (window.__scatterLock > Date.now()) {
+          document.body.classList.toggle('is-empty', !!isEmptyActive());
+          return;
+        }
         var active = document.querySelector('.view.active');
         var name = active ? active.id.replace('view-', '') : '';
         var dialogOpen = !!document.querySelector('dialog[open]');
@@ -2403,6 +2680,18 @@
         });
         document.body.classList.toggle('is-empty', !!isEmptyActive());
       }
+      function scatterActive() {
+        var active = document.querySelector('.view.active');
+        var name = active ? active.id.replace('view-', '') : '';
+        var a = secArts[name];
+        if (!a) return;
+        window.__scatterLock = Date.now() + 2300;
+        a.scatter();
+        setTimeout(function () {
+          if (isEmptyActive() && !document.querySelector('dialog[open]')) a.start();
+        }, 1100);
+      }
+      window.__scatterActive = scatterActive;
       document.querySelectorAll('.sec-art').forEach(function (cv) {
         cv.addEventListener('click', function () {
           var b = document.querySelector('[data-theme]');
@@ -2783,6 +3072,7 @@
         } else {
           store.plans.push(payload);
         }
+        scatterActive();
         persist(); renderPlans(); planModal.close();
       });
 
@@ -2813,6 +3103,7 @@
         if (last4.length !== 4) { msg.textContent = 'Kartaning oxirgi 4 raqamini kiriting.'; return; }
         if (!limit) { msg.textContent = 'Kredit summasini kiriting.'; return; }
         store.cards.push({ id: uid(), bank: bank, last4: last4, limit: limit, used: 0 });
+        scatterActive();
         persist(); renderCards(); cardModal.close();
       });
 
@@ -2841,6 +3132,7 @@
         if (!name) { msg.textContent = 'Jamğarma nomini kiriting.'; return; }
         if (last4.length !== 4) { msg.textContent = 'Hisob raqamning 4 raqamini kiriting.'; return; }
         store.savings.push({ id: uid(), name: name, last4: last4, balance: 0 });
+        scatterActive();
         persist(); renderSavingsList(); savModal.close();
       });
 
