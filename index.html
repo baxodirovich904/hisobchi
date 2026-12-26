@@ -1623,7 +1623,7 @@
       var fadeStep = opts.gather ? .012 : .035;
       var textCache = {}, boxCache = {}, lastBox = null;
       var words = opts.words || ['H', 'Hisobçi'];
-      var scattering = false, scatterT = 0;
+      var scattering = false, scatterT = 0, blurLevel = 0;
 
       function textPoints(word) {
         if (textCache[word]) return textCache[word];
@@ -1753,13 +1753,25 @@
         return c;
       }
 
+      function formation() {
+        var n = parts.length, ok = 0, tol = Math.max(6, (fitBox || Math.min(W, H)) * .055);
+        for (var i = 0; i < n; i++) {
+          var p = parts[i];
+          if (!p.on) { ok++; continue; }
+          var dx = p.tx - p.x, dy = p.ty - p.y;
+          if (dx * dx + dy * dy <= tol * tol) ok++;
+        }
+        var r = n ? ok / n : 0;
+        return r < .85 ? 0 : Math.min(1, (r - .85) / .15);
+      }
+
       function paintBackdrop() {
         if (!parts.length || !soft.width || !soft.height) return;
         var img = blob(document.body.classList.contains('l'));
-        var size = Math.max(9, Math.min(W, H) * .1) / 3;
+        var size = Math.max(4, Math.min(W, H) * .045) / 3;
         sctx.clearRect(0, 0, soft.width, soft.height);
-        sctx.globalAlpha = opts.gather ? .35 : .55;
-        var cY = H * centerY, lim = fitBox ? fitBox * .5 : 0;
+        sctx.globalAlpha = (opts.gather ? .22 : .55) * blurLevel;
+        var cY = H * centerY, lim = fitBox ? fitBox * .35 : 0;
         for (var i = 0; i < parts.length; i++) {
           var p = parts[i];
           if (!p.on) continue;
@@ -1842,8 +1854,11 @@
           lastMorph = now;
         }
 
+        var targetBlur = opts.gather ? formation() : 1;
+        blurLevel += (targetBlur - blurLevel) * (opts.gather ? .02 : 1);
+
         ctx.clearRect(0, 0, W, H);
-        if (!noBackdrop && !scattering) paintBackdrop();
+        if (!noBackdrop && !scattering && blurLevel > .01) paintBackdrop();
         ctx.save();
         if (!scattering) {
           ctx.translate(W / 2, H * centerY);
@@ -1894,6 +1909,7 @@
             parts[i].a = parts[i].ta;
             parts[i].fade = 1;
           }
+          blurLevel = 1;
           if (!noBackdrop) paintBackdrop();
           ctx.lineCap = 'round';
           for (var j = 0; j < parts.length; j++) {
