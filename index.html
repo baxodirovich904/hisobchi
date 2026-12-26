@@ -162,12 +162,12 @@
   @keyframes softIn{from{opacity:0}to{opacity:1}}
   @keyframes pillIn{from{background-color:transparent}}
   .art{
-    width:100%; aspect-ratio:1; display:block; margin-bottom:26px;
-    cursor:default;
+    position:fixed; inset:0; width:100vw; height:100vh;
+    display:block; pointer-events:none; z-index:1; cursor:default;
   }
   .stage{
     width:100%; display:flex; flex-direction:column; align-items:center;
-    padding:10px 0 0;
+    padding:calc(min(360px, 100vw - 32px) + 26px) 0 0;
   }
   .caption{
     width:100%; display:flex; flex-direction:column; align-items:center;
@@ -283,7 +283,7 @@
   }
   @media (max-height:700px){
     .login{padding-top:calc(38px + env(safe-area-inset-top)); padding-bottom:calc(14px + env(safe-area-inset-bottom))}
-    .art{width:min(100%, 245px); margin-bottom:16px}
+    .stage{padding:calc(min(245px, 100vw - 32px) + 16px) 0 0}
     .welcome h1{font-size:clamp(11px, calc((100vw - 32px) / 22.5), 17px)}
     .welcome .sub{font-size:13px}
     .auth{margin-top:18px}
@@ -1336,14 +1336,13 @@
       /* faqat animatsiyadagi harflar ustiga bosilganda mavzu almaşadi */
       var artCanvas = document.getElementById('art');
       function flipTheme() { setTheme(body.classList.contains('d') ? 'l' : 'd'); }
-      artCanvas.addEventListener('click', function (e) {
-        if (window.__artHit && !window.__artHit(e.clientX, e.clientY)) return;
-        flipTheme();
+      login.addEventListener('click', function (e) {
+        if (window.__artHit && window.__artHit(e.clientX, e.clientY)) flipTheme();
       });
-      artCanvas.addEventListener('pointermove', function (e) {
-        artCanvas.style.cursor = (!window.__artHit || window.__artHit(e.clientX, e.clientY)) ? 'pointer' : 'default';
+      login.addEventListener('pointermove', function (e) {
+        login.style.cursor = (window.__artHit && window.__artHit(e.clientX, e.clientY)) ? 'pointer' : 'default';
       });
-      artCanvas.addEventListener('pointerleave', function () { artCanvas.style.cursor = 'default'; });
+      login.addEventListener('pointerleave', function () { login.style.cursor = 'default'; });
       artCanvas.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipTheme(); }
       });
@@ -1610,6 +1609,8 @@
       var density = opts.density || 115;
       var maxParts = opts.maxParts || 680;
       var hMaxParts = opts.hMaxParts || 0;
+      var fitBox = opts.fitBox || 0;
+      var centerY = opts.centerY || .5;
       var canvas = document.getElementById(canvasId);
       if (!canvas) return null;
       var ctx = canvas.getContext('2d');
@@ -1701,7 +1702,8 @@
           var j = Math.floor(Math.random() * (s + 1));
           var tmp = src[s]; src[s] = src[j]; src[j] = tmp;
         }
-        var hs = Math.min(W, H, hBox);
+        var hb = hBox || fitBox;
+        var hs = Math.min(W, H, hb), cY = H * centerY;
         var box = null;
         if (wordFit && !isH) {
           var minX = 1, maxX = 0, minY = 1, maxY = 0;
@@ -1712,15 +1714,15 @@
             if (base[k].y > maxY) maxY = base[k].y;
           }
           var bw = Math.max(.001, maxX - minX), bh = Math.max(.001, maxY - minY);
-          var sc = Math.min(W * .94 / bw, H * .94 / bh);
-          box = { ox: (W - bw * sc) / 2 - minX * sc, oy: (H - bh * sc) / 2 - minY * sc, sc: sc };
+          var sc = Math.min((fitBox ? fitBox * 1.1 : W * .94) / bw, (fitBox ? fitBox * .6 : H * .94) / bh);
+          box = { ox: W / 2 - (minX + bw / 2) * sc, oy: cY - (minY + bh / 2) * sc, sc: sc };
         }
-        lastBox = { isH: isH, hBox: hBox, box: box };
+        lastBox = { isH: isH, hBox: hb, box: box, cY: cY };
         for (var i = 0; i < n; i++) {
           var p = src[i % src.length];
-          if (isH && hBox) {
+          if (isH && hb) {
             parts[i].tx = (W - hs) / 2 + p.x * hs;
-            parts[i].ty = (H - hs) / 2 + p.y * hs;
+            parts[i].ty = cY - hs / 2 + p.y * hs;
           } else if (box) {
             parts[i].tx = box.ox + p.x * box.sc;
             parts[i].ty = box.oy + p.y * box.sc;
@@ -1841,9 +1843,9 @@
         if (!noBackdrop && !scattering) paintBackdrop();
         ctx.save();
         if (!scattering) {
-          ctx.translate(W / 2, H / 2);
+          ctx.translate(W / 2, H * centerY);
           ctx.rotate(Math.sin(now * .0004) * .05);
-          ctx.translate(-W / 2, -H / 2);
+          ctx.translate(-W / 2, -H * centerY);
         }
         ctx.lineCap = 'round';
 
@@ -1929,19 +1931,19 @@
       function hit(clientX, clientY) {
         if (!lastBox || !W || !H) return false;
         var r = canvas.getBoundingClientRect();
-        var dx = clientX - (r.left + W / 2), dy = clientY - (r.top + H / 2);
+        var L = lastBox, hs = Math.min(W, H, L.hBox), cY = L.cY, pad = 7;
+        var dx = clientX - (r.left + W / 2), dy = clientY - (r.top + cY);
         var ang = Math.sin(performance.now() * .0004) * .05;
         var cs = Math.cos(-ang), sn = Math.sin(-ang);
         var ux = dx * cs - dy * sn + W / 2;
-        var uy = dx * sn + dy * cs + H / 2;
+        var uy = dx * sn + dy * cs + cY;
         var w = words[shapeIdx % words.length];
         var boxes = boxCache[w] || [];
-        var L = lastBox, hs = Math.min(W, H, L.hBox), pad = 7;
         for (var i = 0; i < boxes.length; i++) {
           var b = boxes[i], x0, y0, x1, y1;
           if (L.isH && L.hBox) {
             x0 = (W - hs) / 2 + b.x0 * hs; x1 = (W - hs) / 2 + b.x1 * hs;
-            y0 = (H - hs) / 2 + b.y0 * hs; y1 = (H - hs) / 2 + b.y1 * hs;
+            y0 = cY - hs / 2 + b.y0 * hs; y1 = cY - hs / 2 + b.y1 * hs;
           } else if (L.box) {
             x0 = L.box.ox + b.x0 * L.box.sc; x1 = L.box.ox + b.x1 * L.box.sc;
             y0 = L.box.oy + b.y0 * L.box.sc; y1 = L.box.oy + b.y1 * L.box.sc;
@@ -1988,7 +1990,17 @@
       }
       return { start: start, stop: stop, scatter: scatter, hit: hit, setWords: setWords };
     }
-    var artBoot = function () { window.__artHit = initArt('art', true, true, false, { gather: true }).hit; };
+    window.__artHit = function () { return false; };
+    var artBoot = function () {
+      setTimeout(function () {
+        var api = initArt('art', true, true, false, {
+          gather: true, wordFit: true,
+          fitBox: Math.min(innerWidth * .8, innerHeight * .5, 380),
+          centerY: .37, density: 55, maxParts: 1000
+        });
+        if (api) window.__artHit = api.hit;
+      }, 3700);
+    };
     if (document.fonts && document.fonts.load) {
       document.fonts.load("400 100px 'Batica Sans'").then(artBoot, artBoot);
     } else {
