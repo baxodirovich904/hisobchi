@@ -2143,13 +2143,13 @@
         asosiy: initArt('dashArt', false, false, false, SEC),
         kirimchiqim: initArt('planArt', false, false, false, { sec: true }),
         hamyon: initArt('cardArt', false, false, false, { sec: true }),
-        statistika: initArt('repArt', false, false, false, { sec: true }),
+        hisobotlar: initArt('repArt', false, false, false, { sec: true }),
         monitoring: initArt('monArt', false, false, false, { sec: true }),
         sozlamalar: initArt('setArt', false, false, false, { sec: true })
       };
       var secCanvas = {
         asosiy: 'dashArt', kirimchiqim: 'planArt', hamyon: 'cardArt',
-        statistika: 'repArt', monitoring: 'monArt', sozlamalar: 'setArt'
+        hisobotlar: 'repArt', monitoring: 'monArt', sozlamalar: 'setArt'
       };
       document.addEventListener('hisobchi:profile', function (e) {
         var nm = e.detail && e.detail.name ? e.detail.name : 'Hisobçi';
