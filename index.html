@@ -2018,13 +2018,9 @@
           centerY: .37, density: 55, maxParts: 1000
         });
         if (api) window.__artHit = api.hit;
-      }, 1900);
+      }, 1800);
     };
-    if (document.fonts && document.fonts.load) {
-      document.fonts.load("400 100px 'Batica Sans'").then(artBoot, artBoot);
-    } else {
-      artBoot();
-    }
+    artBoot();
     /* ---------- fon: nuqtali tölqin ---------- */
     (function () {
       var canvas = document.getElementById('bgArt');
