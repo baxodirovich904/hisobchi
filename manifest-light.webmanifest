@@ -1,0 +1,18 @@
+{
+  "id": "/hisobchi/",
+  "name": "Hisobçi — moliya daftari",
+  "short_name": "Hisobçi",
+  "description": "Hisobçi — şaxsiy moliya daftari: balans, jamğarma, xarajat tahlili va tölovlar nazorati.",
+  "lang": "uz",
+  "start_url": "/hisobchi/",
+  "scope": "/hisobchi/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/hisobchi/icon-light-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/hisobchi/icon-light-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/hisobchi/icon-maskable-light-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -9,9 +9,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Hisobçi" />
-<link rel="manifest" href="manifest.webmanifest" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" id="appManifest" href="manifest-dark.webmanifest" />
+<link rel="apple-touch-icon" media="(prefers-color-scheme: dark)" href="apple-touch-icon.png" />
+<link rel="apple-touch-icon" media="(prefers-color-scheme: light)" href="apple-touch-icon-light.png" />
 <link rel="icon" id="favicon" href="hisobchi.svg" type="image/svg+xml">
+<script>
+  /* Qurilma mavzusiga qarab o'rnatish logosi va PWA rangini tanlaydi */
+  (function () {
+    var m = document.getElementById('appManifest');
+    if (m && matchMedia('(prefers-color-scheme: light)').matches) m.href = 'manifest-light.webmanifest';
+  })();
+</script>
 <style>
   @font-face{
     font-family:'Batica Sans';

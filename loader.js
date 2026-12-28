@@ -80,7 +80,8 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
     c.g.clearRect(0,0,c.W,c.H);
     for(var i=0;i<Q.length;i++){
       var p=Q[i];
-      var v=bgLevel(g,i,t), bgR=g.base+v*v*g2, bgA=.1+v*.72;
+      var v=bgLevel(g,i,t), bgR=g.base+v*v*g2, kv=(v*12)|0; if(kv>11)kv=11;
+      var bgA=.1+(kv+.5)/12*.72; /* bgArt bilan aynan bir xil o'chib-yonish */
       var tx=leave?p.hx:cx+P[p.pi][0]*S, ty=leave?p.hy:cy+P[p.pi][1]*S;
       var kk=leave?p.rk:p.k, rr=leave?p.rr:p.r;
       for(var n=0;n<steps;n++){
@@ -89,9 +90,13 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
         p.x+=p.vx; p.y+=p.vy;
       }
       p.m+=((leave?0:1)-p.m)*(leave?.06:.08);
-      var lum=level(Math.max(0,s-.6),p.pi), hs=.8+lum*1.5, ha=.14+lum*.86;
+      /* tarqalishdan keyin H ning tez yaltirog'i o'chiriladi, faqat fon to'lqini qoladi */
+      if(leave && p.lum0===undefined) p.lum0=level(Math.max(0,s-.6),p.pi);
+      var lum=leave?p.lum0:level(Math.max(0,s-.6),p.pi);
+      var hm=leave?p.m*Math.max(0,1-(s-A.out-.15)/.55):p.m;
+      var hs=.8+lum*1.5, ha=.14+lum*.86;
       /* kvadrat zarrachalar: H shaklida hs, tarqalish oxirida fon kvadrati bgR bilan aynan bir xil */
-      var sz=bgR+(hs-bgR)*p.m, al=(bgA+(ha-bgA)*p.m)*(sc+(1-sc)*(1-p.m));
+      var sz=bgR+(hs-bgR)*hm, al=(bgA+(ha-bgA)*hm)*(sc+(1-sc)*(1-hm));
       c.g.fillStyle='rgba('+col+','+al+')';
       c.g.fillRect(p.x-sz/2,p.y-sz/2,sz,sz);
     }
