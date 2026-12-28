@@ -8,6 +8,7 @@
   var DOW = ['Yak', 'Du', 'Se', 'Çor', 'Pay', 'Ju', 'Şan'];
   var VIEW_KEY = { 'view-asosiy': 'asosiy', 'view-kirimchiqim': 'kirimchiqim', 'view-hamyon': 'hamyon', 'view-statistika': 'statistika', 'view-monitoring': 'monitoring', 'view-sozlamalar': 'sozlamalar' };
   var USER = null, STORE = null, clockTimer = 0, themeMQ = null, secAnim = null;
+  var SB = null, cloudReady = false, cloudSaveT = 0, cloudSyncing = false;
 
   function blank() {
     return { cards: [], cash: { UZS: 0, USD: 0, RUB: 0 }, savings: [], plans: [], log: [], settings: { timeFormat: '24', theme: 'd' } };
@@ -45,34 +46,80 @@
     try { inp.setSelectionRange(pos, pos); } catch (e) {}
   }
   function storeKey() { return 'hisobchi.data.' + (USER && USER.id ? USER.id : 'guest'); }
-  function load() {
-    var raw = null;
-    try { raw = localStorage.getItem(storeKey()) || localStorage.getItem('hisobchi.data'); } catch (e) {}
+  function applyStore(d) {
     STORE = blank();
-    if (raw) {
-      try {
-        var d = JSON.parse(raw);
-        if (d && typeof d === 'object') {
-          STORE.cards = Array.isArray(d.cards) ? d.cards : [];
-          STORE.savings = Array.isArray(d.savings) ? d.savings : [];
-          STORE.plans = Array.isArray(d.plans) ? d.plans : [];
-          STORE.log = Array.isArray(d.log) ? d.log : [];
-          if (d.cash && typeof d.cash === 'object') CURS.forEach(function (c) { STORE.cash[c] = +d.cash[c] || 0; });
-          else STORE.cash.UZS = +d.cash || 0;
-          if (d.settings) {
-            STORE.settings.timeFormat = d.settings.timeFormat === '12' ? '12' : '24';
-            STORE.settings.theme = /^(d|l|system)$/.test(d.settings.theme) ? d.settings.theme : 'd';
-          }
-        }
-      } catch (e) {}
+    if (d && typeof d === 'object') {
+      STORE.cards = Array.isArray(d.cards) ? d.cards : [];
+      STORE.savings = Array.isArray(d.savings) ? d.savings : [];
+      STORE.plans = Array.isArray(d.plans) ? d.plans : [];
+      STORE.log = Array.isArray(d.log) ? d.log : [];
+      if (d.cash && typeof d.cash === 'object') CURS.forEach(function (c) { STORE.cash[c] = +d.cash[c] || 0; });
+      else STORE.cash.UZS = +d.cash || 0;
+      if (d.settings) {
+        STORE.settings.timeFormat = d.settings.timeFormat === '12' ? '12' : '24';
+        STORE.settings.theme = /^(d|l|system)$/.test(d.settings.theme) ? d.settings.theme : 'd';
+      }
+      STORE.updatedAt = +d.updatedAt || 0;
     }
     /* eski yozuvlar: kartalar = credit/UZS, jamg'armalar = cash/UZS */
     STORE.cards.forEach(function (c) { c.currency = c.currency || 'UZS'; if (c.type !== 'plastic' && c.type !== 'credit') c.type = 'credit'; if (c.balance == null) c.balance = c.bal || 0; delete c.bal; });
     STORE.savings.forEach(function (s) { s.currency = s.currency || 'UZS'; if (s.type !== 'cash' && s.type !== 'deposit') s.type = 'cash'; if (s.balance == null) s.balance = s.bal || 0; delete s.bal; if (s.acceptsCash == null) s.acceptsCash = true; });
+  }
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(storeKey()) || localStorage.getItem('hisobchi.data'); } catch (e) {}
+    applyStore(raw ? JSON.parse(raw) : null);
     ensureApp();
   }
-  function persist() {
+  function persistLocal() {
+    if (!STORE) return;
+    STORE.updatedAt = Date.now();
     try { localStorage.setItem(storeKey(), JSON.stringify(STORE)); } catch (e) {}
+  }
+  function pushCloud() {
+    clearTimeout(cloudSaveT);
+    cloudSaveT = setTimeout(function () {
+      if (!SB || !USER || !cloudReady || cloudSyncing || !STORE) return;
+      cloudSyncing = true;
+      var snapshot = JSON.stringify(STORE);
+      SB.auth.updateUser({ data: { hisobchiStore: JSON.parse(snapshot) } }).then(function () {
+        cloudSyncing = false;
+      }, function () {
+        cloudSyncing = false;
+        if (window.hisobchiNotify) window.hisobchiNotify('Bulutga saqlashda xatolik. Ma\'lumot qurilmada saqlandi.');
+      });
+    }, 700);
+  }
+  function persist() {
+    persistLocal();
+    pushCloud();
+  }
+  function cloudSync(user) {
+    clearTimeout(cloudSaveT);
+    USER = user || null;
+    cloudReady = false;
+    if (!USER) { STORE = null; renderAll(); return; }
+    var localTs = 0;
+    try { var raw = localStorage.getItem(storeKey()); if (raw) localTs = +JSON.parse(raw).updatedAt || 0; } catch (e) {}
+    load();
+    var cloud = USER.user_metadata && USER.user_metadata.hisobchiStore;
+    if (cloud && typeof cloud === 'object') {
+      if ((+cloud.updatedAt || 0) > localTs) {
+        applyStore(cloud);
+        try { localStorage.setItem(storeKey(), JSON.stringify(STORE)); } catch (e) {}
+        ensureApp();
+      } else if (localTs > (+cloud.updatedAt || 0)) pushCloud();
+    } else if (localTs > 0) pushCloud();
+    cloudReady = true;
+  }
+  function refreshCloud() {
+    if (!SB || !USER || !cloudReady || cloudSyncing) return;
+    SB.auth.getUser().then(function (res) {
+      var u = res && res.data && res.data.user, cloud = u && u.user_metadata && u.user_metadata.hisobchiStore;
+      if (cloud && (+cloud.updatedAt || 0) > ((STORE && STORE.updatedAt) || 0)) {
+        applyStore(cloud); persistLocal(); ensureApp();
+      }
+    }, function () {});
   }
   function findCard(id) { for (var i = 0; i < STORE.cards.length; i++) if (STORE.cards[i].id === id) return STORE.cards[i]; return null; }
   function findSav(id) { for (var i = 0; i < STORE.savings.length; i++) if (STORE.savings[i].id === id) return STORE.savings[i]; return null; }
@@ -113,10 +160,11 @@
     if (planArt) { planArt.stop(); if (planModal && planModal.open) planArt.start(); }
   }
   function onSysTheme() { if (STORE && STORE.settings.theme === 'system') setThemeMode('system', true); }
-  function setTimeFormat(f) {
+  function setTimeFormat(f, skipPersist) {
     if (!STORE) return;
     STORE.settings.timeFormat = f === '12' ? '12' : '24';
-    persist(); tickClock();
+    if (!skipPersist) persist();
+    tickClock();
     document.querySelectorAll('[data-time-format]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-time-format') === STORE.settings.timeFormat); });
   }
 
@@ -667,7 +715,7 @@
   function ensureApp() {
     if (!STORE) load(); else { syncEmpty(); renderAll(); }
     setThemeMode(STORE.settings.theme, true);
-    setTimeFormat(STORE.settings.timeFormat);
+    setTimeFormat(STORE.settings.timeFormat, true);
   }
 
   window.HApp = {
@@ -683,16 +731,18 @@
   };
 
   document.addEventListener('DOMContentLoaded', function () {
+    SB = window.__hisobchiSb || null;
     initCardModal(); initPlanModal(); initEvents();
     tickClock(); clockTimer = setInterval(tickClock, 1000);
     if (document.hidden) clearInterval(clockTimer);
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) clearInterval(clockTimer);
-      else { tickClock(); clockTimer = setInterval(tickClock, 1000); }
+      else { tickClock(); clockTimer = setInterval(tickClock, 1000); refreshCloud(); }
     });
+    window.addEventListener('focus', refreshCloud);
     /* sessiya allaqachon ochilgan bo'lsa */
-    if (window.__hisobchiUser) { USER = window.__hisobchiUser; load(); }
+    if (window.__hisobchiUser) cloudSync(window.__hisobchiUser);
     else if (!document.body.classList.contains('locked')) load();
-    document.addEventListener('hisobchi:auth', function (e) { USER = e.detail && e.detail.user || null; load(); });
+    document.addEventListener('hisobchi:auth', function (e) { cloudSync(e.detail && e.detail.user || null); });
   });
 })();

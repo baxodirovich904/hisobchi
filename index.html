@@ -15,7 +15,7 @@
 <style>
   @font-face{
     font-family:'Batica Sans';
-    src:url('BaticaSans-Regular.otf') format('opentype');
+    src:url('BaticaSans-Regular.woff2') format('woff2');
     font-weight:400;
     font-style:normal;
     font-display:swap;
@@ -864,6 +864,7 @@
         'sb_publishable_StKShZF_0ZTrER1AvX8UhQ_S9TLOka3',
         { global: { fetch: function (u, o) { return window.HLoader ? HLoader.fetch(u, o) : fetch(u, o); } } }
       );
+      window.__hisobchiSb = sb;
 
       /* ---------- parolni körsatiş ---------- */
       var eye = document.getElementById('eye');
@@ -1031,11 +1032,17 @@
         setMode('in');
         document.dispatchEvent(new CustomEvent('art:play'));
       }
+      function clearLocalSession() {
+        try {
+          Object.keys(localStorage).forEach(function (k) { if (/^sb-/.test(k)) localStorage.removeItem(k); });
+        } catch (e) {}
+        document.dispatchEvent(new CustomEvent('hisobchi:auth', { detail: { user: null } }));
+      }
+      function doLogout() {
+        sb.auth.signOut().then(showLoginScreen, function () { clearLocalSession(); showLoginScreen(); });
+      }
       var logoutBtn = document.getElementById('logout');
-      if (logoutBtn) logoutBtn.addEventListener('click', function () {
-        sb.auth.signOut();
-        showLoginScreen();
-      });
+      if (logoutBtn) logoutBtn.addEventListener('click', doLogout);
 
       /* ---------- sessiya ---------- */
       sb.auth.getSession().then(function (res) {
@@ -1045,7 +1052,10 @@
         }
       });
       sb.auth.onAuthStateChange(function (ev, session) {
-        if (session && session.user) syncProfile(session.user);
+        if (ev === 'SIGNED_OUT') {
+          document.dispatchEvent(new CustomEvent('hisobchi:auth', { detail: { user: null } }));
+          showLoginScreen();
+        } else if ((ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION' || ev === 'TOKEN_REFRESHED') && session && session.user) syncProfile(session.user);
       });
 
       /* ---------- kun / tun ---------- */
@@ -1170,10 +1180,7 @@
       var obMsg = document.getElementById('obMsg');
       var obUser = null;
 
-      document.querySelector('[data-onboard-exit]').addEventListener('click', function () {
-        sb.auth.signOut();
-        showLoginScreen();
-      });
+      document.querySelector('[data-onboard-exit]').addEventListener('click', doLogout);
       obDate.addEventListener('input', function () {
         var v = obDate.value.replace(/\D/g, '').slice(0, 8);
         var out = v;
