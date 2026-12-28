@@ -363,6 +363,7 @@
   .rail-nav a.active{color:var(--on-fg)}
 
   .main{
+    --head-x:30px; --head-y:calc(26px + env(safe-area-inset-top));
     flex:1; min-width:0; margin-left:76px; position:relative; z-index:1;
     padding:calc(26px + env(safe-area-inset-top)) calc(30px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(30px + env(safe-area-inset-left));
   }
@@ -372,7 +373,7 @@
     margin:0; font-size:28px; font-weight:500; letter-spacing:-.02em;
     line-height:1.2; color:var(--ink); text-align:left;
   }
-  .top-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .top-actions{position:absolute; right:var(--head-x); top:var(--head-y); z-index:3; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
 
   /* körinişlar */
   .view{display:none}
@@ -436,8 +437,8 @@
   body.hloading .app{opacity:.12; transition:opacity .3s ease}
   body.is-empty .main{display:flex; flex-direction:column; justify-content:center; min-height:100vh}
   body.is-empty .top{margin-bottom:10px}
-  body.is-empty .top .date{position:absolute; left:30px; top:26px; text-align:left; margin:0}
-  body.is-empty .top .hello{position:absolute; left:30px; top:46px; text-align:left}
+  body.is-empty .top .date{position:absolute; left:var(--head-x); top:var(--head-y); text-align:left; margin:0}
+  body.is-empty .top .hello{position:absolute; left:var(--head-x); top:calc(var(--head-y) + 20px); text-align:left}
   body.is-empty .empty-state{min-height:0; padding:0}
   body.is-empty .empty-state .sec-art{cursor:pointer}
   body:has(dialog[open]) .empty-state .sec-art{opacity:0}
@@ -477,7 +478,7 @@
   }
   @media (max-width:900px){
     .rail{display:none}
-    .main{padding:18px 16px 108px; margin-left:0}
+    .main{--head-x:16px; --head-y:calc(18px + env(safe-area-inset-top)); padding:18px 16px 108px; margin-left:0}
     .dash{grid-template-columns:1fr}
     .tabbar{
       display:flex; align-items:center; justify-content:space-between; gap:2px;
@@ -508,13 +509,12 @@
   }
   @media (max-width:560px){
     .hello{font-size:20px}
-    body.is-empty .top .date{top:calc(18px + env(safe-area-inset-top))}
-    body.is-empty .top .hello{top:calc(40px + env(safe-area-inset-top)); font-size:24px}
+    .date{font-size:9px; letter-spacing:.08em}
+    .clock{font-size:11px; padding:0}
     .big{font-size:44px}
     .glass{padding:18px; border-radius:24px}
     .balance-card{padding:20px 18px 16px}
     .tx-amt{min-width:0}
-    .top-actions{width:100%; justify-content:space-between; gap:6px}
     .cat-line .name{min-width:72px}
     .profile-card{flex-wrap:wrap}
   }
