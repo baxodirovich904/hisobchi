@@ -1,0 +1,127 @@
+/* Hisobçi: soat, bo'sh holat o'tishi, sozlamalar, Qöşiş oynalari va bo'limlar */
+
+/* yuqori o'ng burchakdagi jonli soat */
+.clock{font:400 13px 'Batica Sans',sans-serif; color:var(--ink); letter-spacing:.04em; white-space:nowrap; padding:0 6px; font-variant-numeric:tabular-nums}
+
+/* bo'sh holat animatsiyasining sekin yo'qolişi */
+.empty-state{transition:opacity .75s ease, transform .75s ease}
+.empty-state.fading{opacity:0; transform:scale(.96); pointer-events:none}
+.empty-state[hidden]{display:none !important}
+.view-content[hidden]{display:none !important}
+
+/* sozlamalar: profil va tanlovlar */
+#profileCard{margin-bottom:16px}
+.settings-box{display:flex; flex-direction:column; gap:14px; margin-bottom:16px}
+.set-group{padding:16px 18px}
+.set-group h3{margin:0 0 10px; font-size:13px; font-weight:500}
+.set-pills{display:flex; gap:6px; flex-wrap:wrap}
+.set-pills button{border:1px solid var(--line); background:var(--card-2); color:var(--muted); border-radius:99px; padding:8px 14px; font:500 12px 'Batica Sans',sans-serif; cursor:pointer}
+.set-pills button.on{background:var(--on-bg); color:var(--on-fg); border-color:transparent}
+
+/* bo'limlar ichidagi umumiy sarlavha va qatorlar */
+.sec-title{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px}
+.sec-title h2{margin:0; font-size:16px; font-weight:500; letter-spacing:-.01em}
+.sec-sub{font-size:11px; color:var(--muted); margin:0 0 10px}
+.wallet-row{display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line)}
+.wallet-row:last-child{border-bottom:0; padding-bottom:0}
+.wallet-row .w-ic{width:34px; height:34px; flex:0 0 34px; border-radius:12px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center}
+.wallet-row .w-ic svg{width:16px; height:16px}
+.wallet-row .w-nm{font-size:12.5px; font-weight:500}
+.wallet-row .w-mt{font-size:10.5px; color:var(--muted); margin-top:2px}
+.wallet-row .w-val{margin-left:auto; font-size:12.5px; font-weight:500; white-space:nowrap}
+.wallet-row .w-add{border:1px solid var(--line); background:none; color:var(--muted); border-radius:99px; width:28px; height:28px; display:grid; place-items:center; cursor:pointer; flex:0 0 28px}
+.wallet-row .w-add:hover{color:var(--ink)}
+.wallet-add{border:1px dashed var(--line); background:none; color:var(--muted); border-radius:99px; padding:8px 14px; font:500 11.5px 'Batica Sans',sans-serif; cursor:pointer; margin-top:10px; width:100%}
+.wallet-add:hover{color:var(--ink)}
+.cur-tags{display:flex; gap:6px; flex-wrap:wrap; font-size:10px; color:var(--muted); margin-top:6px}
+.cur-tags span{border:1px solid var(--line); border-radius:99px; padding:2px 8px}
+.money-tot{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.money-tot b{border:1px solid var(--line); border-radius:99px; padding:6px 12px; font-size:12px; font-weight:500}
+.debt-card{border-color:rgba(255,90,95,.35)}
+.debt-card .debt-amt{font-size:20px; font-weight:500; color:#ff5a5f; margin:4px 0}
+.debt-card .btn-soft{margin-top:12px}
+.plan-table{width:100%; border-collapse:collapse; font-size:11.5px}
+.plan-table th,.plan-table td{padding:9px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+.plan-table th{font-size:10px; color:var(--muted); font-weight:500; text-transform:uppercase; letter-spacing:.06em}
+.plan-table td:last-child,.plan-table th:last-child{text-align:right; white-space:nowrap}
+.plan-table small{display:block; color:var(--muted); font-size:10px; margin-top:2px}
+.kq-do{display:inline-block; margin-top:5px; border:1px solid var(--track); background:none; color:var(--ink); border-radius:99px; font:500 10px 'Batica Sans',sans-serif; padding:5px 10px; cursor:pointer}
+.kq-done{color:var(--muted); font-size:10px}
+.debt{color:#ff5a5f; font-weight:600}
+
+
+/* ===== Yagona "Qöşiş" oynasi ===== */
+#cardModal .modal-box,#planModal .modal-box{max-height:94dvh; overflow-y:auto; scrollbar-width:none; gap:12px}
+#cardModal .modal-box,#planModal .modal-box > *{flex-shrink:0}
+.hq-title{margin:-6px 0 0; text-align:center; font-size:22px; font-weight:500; letter-spacing:-.02em; min-height:28px}
+.hq-title.in{animation:hqUp .45s cubic-bezier(.16,1,.3,1)}
+@keyframes hqUp{from{opacity:0; transform:translateY(9px); filter:blur(5px)}}
+.hq-tabs{position:relative; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:4px; border:1px solid var(--line); border-radius:999px}
+.hq-tabs button{position:relative; z-index:1; flex:0 0 auto; border:0; background:none; color:var(--muted); font:500 12px 'Batica Sans',sans-serif; padding:10px 14px; border-radius:999px; cursor:pointer; transition:color .3s}
+.hq-tabs button[aria-selected="true"]{color:var(--bg)}
+.hq-tabs button[aria-disabled="true"]{opacity:.45}
+.hq-ind{position:absolute; top:4px; bottom:4px; left:0; width:0; border-radius:999px; background:var(--ink); transition:left .45s cubic-bezier(.65,0,.35,1), width .45s cubic-bezier(.65,0,.35,1)}
+.hq-panel{display:flex; flex-direction:column; gap:12px}
+.hq-panel.in > *{animation:hqUp .4s cubic-bezier(.16,1,.3,1) both}
+.hq-panel.in > *:nth-child(2){animation-delay:.05s}
+.hq-panel.in > *:nth-child(3){animation-delay:.1s}
+.hq-row{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:8px}
+.hq-row.money{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.hq-row .field input{width:100%; min-width:0}
+.hq-pick{position:relative}
+.hq-btn{height:46px; width:100%; display:flex; align-items:center; justify-content:space-between; gap:6px; border-radius:14px; border:1px solid var(--track); background:var(--card); color:var(--ink); padding:0 12px; font:500 13px 'Batica Sans',sans-serif; cursor:pointer; white-space:nowrap; overflow:hidden}
+.hq-btn.ph{color:var(--muted-2)}
+.hq-btn svg{flex:none; width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.hq-menu{position:absolute; right:0; top:calc(100% + 6px); z-index:5; min-width:100%; width:max-content; max-height:300px; overflow-y:auto; padding:6px; border-radius:16px; border:1px solid var(--line); background:var(--bg); box-shadow:0 18px 50px rgba(0,0,0,.55); animation:hqUp .25s ease}
+.hq-menu button{display:block; width:100%; text-align:left; border:0; background:none; color:var(--ink); font:500 13px 'Batica Sans',sans-serif; padding:9px 12px; border-radius:10px; cursor:pointer}
+.hq-menu button:hover,.hq-menu button.on{background:var(--track)}
+/* taqvim: Date_picker.jpg */
+.hq-datecard,.hq-cal{border:1px solid var(--line); background:var(--card); box-shadow:inset 0 0 18px var(--card)}
+.hq-datecard{border-radius:22px; padding:14px; display:flex; flex-direction:column; gap:10px; font-size:13px; color:var(--ink)}
+.hq-datecard .hq-btn{border-radius:11px; font-weight:400}
+.hq-datecard .hq-btn svg{width:19px; height:19px}
+.hq-cal{border-radius:30px; padding:16px 12px 12px; animation:hqUp .35s cubic-bezier(.16,1,.3,1)}
+.hq-calhead{display:flex; justify-content:space-between; align-items:center; padding:0 4px 14px}
+.hq-cal button{border:0; background:none; color:var(--ink); font:400 15px 'Batica Sans',sans-serif; cursor:pointer}
+.hq-month{display:flex; align-items:center; gap:6px; padding:0}
+.hq-month svg,.hq-nav svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.hq-nav{display:flex; align-items:center; border:1px solid var(--track); border-radius:999px; padding:0 3px; height:32px}
+.hq-nav button{width:29px; height:28px; display:grid; place-items:center}
+.hq-nav i{width:1px; height:11px; background:var(--track)}
+.hq-grid{display:grid; grid-template-columns:repeat(7,1fr); justify-items:center; row-gap:7px}
+.hq-grid span{font-size:11px; color:var(--muted-2); padding:4px 0}
+.hq-cal .hq-grid button{position:relative; width:32px; height:32px; padding:0; border-radius:50%; transition:background .2s,color .2s}
+.hq-cal .hq-grid button.sel{background:var(--ink); color:var(--bg)}
+.hq-cal .hq-grid button.today::after{content:""; position:absolute; left:14px; bottom:-5px; width:4px; height:4px; border-radius:50%; background:var(--muted-2)}
+.hq-months{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+.hq-cal .hq-months button{padding:14px 0; border-radius:14px; font-size:13px}
+.hq-cal .hq-months button.sel{background:var(--ink); color:var(--bg)}
+.hq-toast{position:fixed; left:16px; right:16px; top:calc(14px + env(safe-area-inset-top,0px)); margin:auto; max-width:380px; z-index:20; padding:14px 18px; border-radius:18px; background:var(--ink); color:var(--bg); font:500 13px/1.4 'Batica Sans',sans-serif; text-align:center; animation:hqUp .35s ease}
+@media (prefers-reduced-motion:reduce){.hq-title.in,.hq-panel.in>*,.hq-menu,.hq-cal,.hq-toast{animation:none}.hq-ind{transition:none}}
+.hq-panel > *:has(.hq-menu){position:relative; z-index:8}
+/* yuqori qism qotib turadi, pasti suriladi */
+#cardModal .modal-box,#planModal .modal-box{overflow:hidden}
+#cardModal .modal-box,#planModal .modal-box > .hq-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; display:flex; flex-direction:column; gap:12px}
+.hq-scroll > *{flex-shrink:0}
+@media (max-height:640px){ #cardModal .ob-art,#planModal .ob-art{height:80px} }
+
+#planModal .modal-box{display:flex; flex-direction:column; height:94dvh; max-height:860px; gap:9px; overflow:hidden}
+#planModal .ob-art{height:96px; margin:0 auto; flex-shrink:0}
+#planModal .hq-title{margin:0}
+#planModal .hq-tabs{overflow:visible; flex-shrink:0} #planModal .hq-tabs button{flex:1}
+.kq-head{display:flex; justify-content:space-between; font-size:13px; color:var(--muted)} .kq-head b{color:var(--ink)}
+#opTotal{font-size:11px; color:var(--muted-2); text-align:right; margin-top:-6px}
+#nameWrap{position:relative; z-index:9}
+.kq-row{display:flex; gap:6px; align-items:flex-start; margin-bottom:12px}
+.kq-n{width:18px; font-size:12px; padding-top:13px; color:var(--muted)}
+.kq-fields{position:relative; flex:1; min-width:0; display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.kq-in,.kq-pct input{height:42px; width:100%; min-width:0; box-sizing:border-box; border-radius:12px; border:1px solid var(--track); background:var(--card); color:var(--ink); padding:0 12px; font:500 13px 'Batica Sans',sans-serif}
+.kq-name,.kq-chip,.kq-to,.kq-pct{grid-column:1/-1}
+.kq-chip{font-size:11px; color:var(--muted); padding:0 4px}
+.kq-pct{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted)} .kq-pct input{width:45%}
+.kq-pm{display:flex; flex-direction:column} .kq-pm button{border:0; background:none; color:var(--ink); font-size:20px; width:28px; height:30px}
+.kq-pop{left:0; right:0; width:auto; top:46px; z-index:20} #nameWrap .kq-pop{top:100%}
+.hq-menu.kq-pop button{display:flex; justify-content:space-between; gap:8px} .kq-pop small{color:var(--muted)}
+.hq-menu .kq-back{color:var(--muted)}
+.debt{color:#ff5a5f; font-weight:700}
+.kq-rows.in .kq-row{animation:hqUp .4s both}

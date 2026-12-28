@@ -341,11 +341,6 @@
     box-shadow:0 10px 30px -12px rgba(0,0,0,.35);
     z-index:2;
   }
-  .rail-logo{
-    width:30px; height:30px; border-radius:9px;
-    display:block; margin-bottom:14px;
-    object-fit:cover;
-  }
   .rail-nav{position:relative; display:flex; flex-direction:column; gap:5px; align-items:center; justify-content:center}
   .rail-ind{
     position:absolute; top:0; left:0; width:40px; height:40px;
@@ -409,140 +404,15 @@
   .big{font-weight:300; font-size:clamp(40px,4.6vw,58px); letter-spacing:-.045em; line-height:1.05; margin-top:2px; white-space:nowrap}
   .sub{color:var(--muted); font-size:12.5px; margin:8px 0 0}
   .sub b{color:var(--ink); font-weight:500}
-  .chart{margin:14px -6px 0}
-  .chart svg{display:block; width:100%; height:132px}
-  .months{display:grid; grid-template-columns:repeat(6,1fr); margin-top:10px; font-size:11px; color:var(--muted-2)}
-  .months span{text-align:center}
-  .months span:first-child{text-align:left}
-  .months span:last-child{text-align:right; color:var(--ink); font-weight:600}
-
-
-  /* jamğarma */
-  .savings{display:flex; flex-direction:column; gap:14px}
-  .savings-top{display:flex; align-items:center; gap:20px}
-  .ring{position:relative; width:126px; height:126px; flex:0 0 126px}
-  .ring svg{width:100%; height:100%; transform:rotate(-90deg)}
-  .ring circle{fill:none; stroke-width:9}
-  .ring .track{stroke:var(--track)}
-  .ring .prog{stroke:var(--accent); stroke-linecap:round; transition:stroke-dasharray .5s ease}
-  .ring-center{position:absolute; inset:0; display:grid; place-content:center; text-align:center}
-  .ring-center strong{font-size:24px; font-weight:300; letter-spacing:-.04em; line-height:1}
-  .ring-center .cur{font-size:10px; color:var(--muted); margin-top:2px}
-  .ring-center span{font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:3px}
-  .savings-info{min-width:0}
-  .savings-info .k{font-size:11.5px; color:var(--muted)}
-  .savings-info .v{font-size:30px; font-weight:300; letter-spacing:-.04em; line-height:1.15; margin-top:2px}
-  .savings-info .g{font-size:11px; color:var(--muted); margin-top:4px}
-  .btn-soft{
-    min-height:44px; width:100%; border-radius:99px;
-    border:1px solid var(--line); background:var(--card-2); color:var(--ink);
-    font:500 13px 'Batica Sans', sans-serif; cursor:pointer;
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    transition:background .18s ease;
-  }
-  .btn-soft:hover{background:var(--card)}
-  .btn-soft svg{width:15px; height:15px}
-  .rate{margin:0; text-align:center; font-size:10px; color:var(--muted-2)}
-
-  /* tölovlar / kommunalka */
-  .pay-list{display:flex; flex-direction:column}
-  .pay{display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--line)}
-  .pay:last-child{border-bottom:0; padding-bottom:0}
-  .pay-ic{
-    width:36px; height:36px; flex:0 0 36px; border-radius:12px;
-    background:var(--accent-soft); color:var(--accent);
-    display:grid; place-items:center;
-  }
-  .pay-ic svg{width:17px; height:17px}
-  .pay-name{font-size:12.5px; font-weight:500}
-  .pay-meta{font-size:10.5px; color:var(--muted); margin-top:1px}
-  .pay-amt{margin-left:auto; font-size:12.5px; font-weight:500; white-space:nowrap}
-  .total{display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); margin-top:10px; padding-top:12px; font-size:11px; color:var(--muted)}
-  .total b{color:var(--ink); font-weight:500; font-size:12.5px}
-  .util{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:12px}
-  .util:last-child{border-bottom:0}
-  .util .u-ic{color:var(--accent); display:flex; flex:0 0 18px}
-  .util .u-ic svg{width:16px; height:16px}
-  .util .name{color:var(--muted)}
-  .util .val{margin-left:auto; font-weight:500; font-size:11.5px}
-
-  /* donut */
-  .donut{display:flex; align-items:center; gap:22px; min-width:0}
-  .donut-wrap{position:relative; flex:0 0 148px}
-  .donut svg{width:148px; height:148px; display:block; transform:rotate(-90deg)}
-  .donut circle{fill:none; stroke-width:4.4}
-  .donut-center-text{position:absolute; inset:0; display:grid; place-content:center; text-align:center}
-  .donut-center-text strong{font-size:20px; font-weight:300; letter-spacing:-.03em; line-height:1.1; display:block}
-  .donut-center-text span{font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
-  .donut-legend{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; min-width:0; flex:1}
-  .donut-legend li{display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--muted); min-width:0}
-  .donut-legend i{width:7px; height:7px; border-radius:50%; flex:0 0 7px}
-  .donut-legend b{margin-left:auto; color:var(--ink); font-weight:500; white-space:nowrap}
-
-  /* jamğarma sahifasi */
-  .ring-lg{width:200px; height:200px; flex-basis:auto; margin:6px auto 4px}
-  .ring-lg circle{stroke-width:10}
-  .ring-lg .ring-center strong{font-size:30px}
-  .ring-lg .ring-center .cur{font-size:11px}
-  .ring-lg .ring-center span{font-size:9.5px}
-  .goal-line{text-align:center; font-size:11.5px; color:var(--muted); margin:2px 0 0}
-  .goal-line b{color:var(--ink); font-weight:500}
-  .contrib{margin-top:6px; display:flex; flex-direction:column}
-  .contrib .pay:first-child{padding-top:6px}
-  .contrib-amt{font-size:12px; font-weight:500; color:var(--pos); white-space:nowrap; margin-left:auto}
-  .goal-row{padding:11px 0; border-bottom:1px solid var(--line)}
-  .goal-row:last-child{border-bottom:0; padding-bottom:0}
-  .goal-top{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px}
-  .goal-top b{font-weight:500; color:var(--muted); font-size:11px}
-  .goal-meta{font-size:10px; color:var(--muted-2); margin-top:5px}
-  .progress{height:5px; border-radius:99px; background:var(--track); overflow:hidden; margin-top:8px}
-  .progress i{display:block; height:100%; border-radius:99px; background:var(--accent)}
-
-  /* hisobotlar */
-  .plot{
-    height:196px; display:grid; grid-template-columns:repeat(6,1fr); gap:10px; align-items:end;
-    padding-top:8px;
-    background-image:repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 25%);
-  }
-  .month{display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:8px; height:100%; min-width:0}
-  .pair{display:flex; align-items:flex-end; justify-content:center; gap:5px; width:100%; height:100%}
-  .bar{width:13px; border-radius:5px 5px 2px 2px; background:var(--accent); transition:filter .15s ease}
-  .bar.exp{background:var(--seg2)}
-  .bar:hover{filter:brightness(1.12)}
-  .month span{font-size:10.5px; color:var(--muted-2)}
-  .month.now span{color:var(--ink); font-weight:600}
-  .legend{display:flex; gap:16px; font-size:11px; color:var(--muted); margin-top:14px; flex-wrap:wrap}
-  .legend i{display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px}
-  .legend .g i{background:var(--accent)}
-  .legend .c i{background:var(--seg2)}
+  /* statistika */
   .cat-line{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:12px}
   .cat-line:last-child{border-bottom:0}
   .cat-line .name{min-width:92px}
-  .cat-line .progress{flex:1; margin:0}
-  .cat-line .pct{width:36px; text-align:right; font-size:11px; color:var(--muted)}
-  .cat-line .sum{width:84px; text-align:right; font-weight:500; font-size:11.5px}
 
   /* harakatlar */
-  .mini-row{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:16px}
-  .mini{display:flex; align-items:center; gap:12px; padding:18px}
-  .mini .v{font-size:18px; font-weight:400; letter-spacing:-.02em; white-space:nowrap}
-  .mini .k{font-size:10.5px; color:var(--muted)}
-  .mini .v.in{color:var(--pos)}
-  .mini .v.out{color:var(--neg)}
-  .filter{display:inline-flex; gap:6px; flex-wrap:wrap}
-  .filter button{
-    border:1px solid var(--line); background:var(--card); color:var(--muted);
-    border-radius:99px; padding:7px 13px; font:500 11.5px 'Batica Sans', sans-serif; cursor:pointer;
-    transition:background .2s ease, color .2s ease, border-color .2s ease;
-  }
-  .filter button.on{background:var(--on-bg); color:var(--on-fg); border-color:transparent}
-  .tx{display:grid; grid-template-columns:34px 1fr auto auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); transition:opacity .2s ease}
+  .tx{display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); transition:opacity .2s ease}
   .tx:last-child{border-bottom:0; padding-bottom:0}
-  .tx.is-hidden{display:none}
-  .tx .pay-ic{width:34px; height:34px; flex-basis:34px}
-  .tx-name{font-size:12.5px; font-weight:500}
   .tx-meta{font-size:10.5px; color:var(--muted); margin-top:1px}
-  .tx-date{font-size:10.5px; color:var(--muted-2); white-space:nowrap}
   .tx-amt{font-size:12.5px; font-weight:500; white-space:nowrap; min-width:96px; text-align:right}
   .tx-amt.in{color:var(--pos)}
   .tx-amt.out{color:var(--neg)}
@@ -556,175 +426,21 @@
   }
   .profile-card .nm{font-size:18px; font-weight:400; letter-spacing:-.02em}
   .profile-card .em{font-size:11.5px; color:var(--muted); margin-top:2px}
-  .set-row{display:flex; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid var(--line)}
-  .set-row:last-child{border-bottom:0; padding-bottom:0}
-  .set-row .t{font-size:12.5px; font-weight:500}
-  .set-row .d{font-size:10.5px; color:var(--muted); margin-top:1px}
-  .set-row .right{margin-left:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
-  .input-sm{
-    height:38px; width:120px; border-radius:12px; border:1px solid var(--track);
-    background:var(--card); color:var(--ink); padding:0 12px; font:400 13px 'Batica Sans', sans-serif;
-  }
-  .input-sm:focus{outline:none; border-color:var(--accent)}
-  .btn-danger{
-    min-height:42px; border-radius:99px; padding:0 18px;
-    border:1px solid var(--line); background:var(--card-2); color:var(--neg);
-    font:500 12.5px 'Batica Sans', sans-serif; cursor:pointer;
-    display:inline-flex; align-items:center; gap:8px;
-    transition:background .18s ease;
-  }
-  .btn-danger:hover{background:var(--card)}
-  .btn-danger svg{width:15px; height:15px}
   .muted-note{font-size:10.5px; color:var(--muted-2); margin:10px 0 0; line-height:1.6}
-
-  /* kalendar */
-  .cal{display:grid; grid-template-columns:repeat(7,1fr); text-align:center; row-gap:2px}
-  .cal-dow{font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-2); padding:0 0 8px}
-  .cal-day{position:relative; height:31px; display:grid; place-items:center; font-size:11.5px; color:var(--muted); border-radius:50%}
-  .cal-day.due::after{content:""; position:absolute; bottom:3px; width:3px; height:3px; border-radius:50%; background:var(--accent)}
-  .cal-day.today{width:27px; height:27px; margin:2px auto; background:var(--on-bg); color:var(--on-fg); font-weight:600}
-  .cal-day.today.due::after{background:var(--on-fg)}
-  .cal-legend{display:flex; gap:16px; margin-top:12px; font-size:10px; color:var(--muted-2)}
-  .cal-legend span{display:inline-flex; align-items:center; gap:5px}
-  .cal-legend i{width:3px; height:3px; border-radius:50%; background:var(--accent)}
-  .cal-legend i.t-dot{width:8px; height:8px; background:var(--on-bg)}
-
-  /* kategoriya röyxati */
-  .cat-list{display:flex; flex-direction:column}
-  .cat-item{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line)}
-  .cat-item:first-child{padding-top:0}
-  .cat-item:last-child{border-bottom:0; padding-bottom:0}
-  .cat-ic{width:36px; height:36px; border-radius:12px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center}
-  .cat-ic svg{width:17px; height:17px}
-  .cat-top{display:flex; justify-content:space-between; gap:10px; font-size:12.5px; font-weight:500}
-  .cat-top b{font-weight:500; white-space:nowrap}
-  .cat-item .progress{margin-top:7px}
-  .cat-pct{font-size:11px; color:var(--muted); width:34px; text-align:right}
-
-  /* kommunalka töri */
-  .util-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px 22px}
-  .util-item{display:flex; align-items:center; gap:8px; font-size:12px; min-width:0}
-  .util-item .u-ic{color:var(--accent); display:flex; flex:0 0 16px}
-  .util-item .u-ic svg{width:16px; height:16px}
-  .util-item .name{color:var(--muted)}
-  .util-item .val{margin-left:auto; font-weight:500; font-size:11.5px; white-space:nowrap}
-
-  /* reja jamlanmasi */
-  .plan-sum{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; padding:2px 0 16px; border-bottom:1px solid var(--line); margin-bottom:6px}
-  .plan-sum .k{font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
-  .plan-sum .v{font-size:30px; font-weight:300; letter-spacing:-.03em; line-height:1.1; margin-top:4px}
-  .plan-sum .m{font-size:10.5px; color:var(--muted-2); text-align:right; line-height:1.5}
-
-  /* takliflar */
-  .tip{display:flex; gap:14px; align-items:flex-start}
-  .tip .pay-ic{flex:0 0 38px; width:38px; height:38px}
-  .tip-t{font-size:13.5px; font-weight:500; letter-spacing:-.01em}
-  .tip-d{margin:5px 0 10px; font-size:11.5px; color:var(--muted); line-height:1.55}
-
 
   /* ---------- böş holat ---------- */
   .empty-state{min-height:calc(100vh - 210px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; text-align:center; padding:16px 0}
   .empty-state .sec-art{width:min(300px, 68vw); aspect-ratio:1; display:block; transition:opacity .5s ease}
   body.is-empty #dashArt{width:min(360px, 82vw)}
   .empty-state .add-btn{height:46px; padding:0 22px}
-  .install-hint{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
-  .empty-state .install-wrap{display:flex; flex-direction:column; align-items:center; gap:10px}
   body.hloading .app{opacity:.12; transition:opacity .3s ease}
   body.is-empty .main{display:flex; flex-direction:column; justify-content:center; min-height:100vh}
   body.is-empty .top{margin-bottom:10px}
   body.is-empty .top .date{position:absolute; left:30px; top:26px; text-align:left; margin:0}
   body.is-empty .top .hello{position:absolute; left:30px; top:46px; text-align:left}
-  body.is-empty .top-actions{display:none}
   body.is-empty .empty-state{min-height:0; padding:0}
   body.is-empty .empty-state .sec-art{cursor:pointer}
   body:has(dialog[open]) .empty-state .sec-art{opacity:0}
-  @keyframes themeIn{from{opacity:0; transform:scale(.8)}to{opacity:1; transform:none}}
-  body:not(.is-empty) .top-actions [data-theme]{animation:themeIn .45s ease both}
-
-  /* ---------- moliyaviy röyxatlar ---------- */
-  .fin-list{display:flex; flex-direction:column; gap:10px}
-  .fin-item{display:flex; align-items:center; gap:14px; border:1px solid var(--line); border-radius:18px; background:var(--card-2); padding:14px 16px}
-  .fin-item .pay-ic{width:38px; height:38px; flex:0 0 38px}
-  .fin-item .break{min-width:0}
-  .fin-item .nm{font-size:13px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .fin-item .no{font-size:10.5px; color:var(--muted); margin-top:2px; letter-spacing:.05em}
-  .fin-item .sum{margin-left:auto; text-align:right; font-size:12.5px; font-weight:500; white-space:nowrap}
-  .fin-item .sum small{display:block; font-size:9.5px; color:var(--muted); font-weight:400; margin-top:2px}
-  .fin-item .act-del{border:0; background:none; color:var(--muted-2); cursor:pointer; padding:4px; display:grid; place-items:center}
-  .fin-item .act-del:hover{color:var(--ink)}
-  .fin-item .act-del svg{width:14px; height:14px}
-
-  /* ---------- reja maydonlari ---------- */
-  .plan-items-head{display:flex; align-items:center; justify-content:space-between; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:4px}
-  .kind-wrap{position:relative}
-  .kind-menu{position:absolute; top:calc(100% + 6px); left:0; z-index:8; min-width:150px; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:5px; box-shadow:0 16px 40px rgba(0,0,0,.35)}
-  .kind-menu button{display:block; width:100%; text-align:left; border:0; background:none; color:var(--muted); font:500 12px 'Batica Sans', sans-serif; letter-spacing:0; text-transform:none; padding:8px 10px; border-radius:9px; cursor:pointer}
-  .kind-menu button:hover{background:var(--card); color:var(--ink)}
-  .kind-menu button.on{color:var(--ink)}
-  .plan-empty{min-height:140px}
-  #planModal{width:min(720px, calc(100vw - 32px))}
-  .plan-row{display:grid; grid-template-columns:16px minmax(0,1fr) minmax(0,.6fr) 92px 34px 34px; gap:8px; align-items:end; margin-top:10px; position:relative}
-  .plan-row .idx{font-size:11.5px; color:var(--muted); padding-bottom:14px; min-width:16px}
-  .plan-row .field{gap:4px}
-  .plan-row .field input{height:42px; border-radius:12px; font-size:12.5px; padding:0 10px}
-  .row-plus,.row-minus{width:34px; height:42px; border:0; background:none; color:var(--ink); display:grid; place-items:center; cursor:pointer; border-radius:12px}
-  .row-minus{color:var(--muted)}
-  .row-plus:hover,.row-minus:hover{background:var(--card)}
-  .row-minus:hover{color:var(--ink)}
-  .row-plus svg,.row-minus svg{width:16px; height:16px}
-  .row-tags{grid-column:2 / 5; display:flex; flex-wrap:wrap; gap:6px}
-  @media (max-width:640px){
-    .plan-row{grid-template-columns:14px minmax(0,1fr) minmax(0,1fr) 32px 32px; row-gap:6px}
-    .plan-row .row-date-wrap{grid-column:2 / 4; grid-row:2}
-    .plan-row .row-minus{grid-column:4; grid-row:1}
-    .plan-row .row-plus{grid-column:5; grid-row:1}
-    .plan-row .row-tags{grid-column:2 / 6}
-  }
-  .row-tag{display:inline-flex; align-items:center; gap:5px; font-size:9.5px; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:3px 8px}
-  .row-tag button{border:0; background:none; color:inherit; cursor:pointer; padding:0; display:grid; place-items:center}
-  .row-tag svg{width:10px; height:10px}
-
-  /* maydon oynaçasi */
-  .field-pop{position:absolute; z-index:6; top:calc(100% + 4px); left:24px; width:min(280px, calc(100% - 24px)); background:var(--bg); border:1px solid var(--line); border-radius:16px; box-shadow:0 18px 50px rgba(0,0,0,.35); padding:6px; font-size:12px}
-  .pop-sec{display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:10px; cursor:pointer}
-  .pop-sec:hover{background:var(--card)}
-  .pop-sec .pay-ic{width:28px; height:28px; flex:0 0 28px}
-  .pop-sec .pay-ic svg{width:14px; height:14px}
-  .pop-sec .arrow{margin-left:auto; color:var(--muted-2); font-size:11px}
-  .pop-list{padding:2px 6px 8px}
-  .pop-item{display:flex; align-items:center; gap:8px; padding:7px 8px; border-radius:8px; cursor:pointer; font-size:11.5px; color:var(--muted)}
-  .pop-item:hover{background:var(--card); color:var(--ink)}
-  .pop-item b{margin-left:auto; font-weight:500; color:var(--ink); letter-spacing:.04em}
-  .pop-empty{font-size:10.5px; color:var(--muted-2); padding:4px 10px 10px}
-
-  /* reja röyxati */
-  .plan-item{display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line)}
-  .plan-item:first-child{padding-top:0}
-  .plan-item:last-child{border-bottom:0; padding-bottom:0}
-  .plan-item .dt{font-size:10px; color:var(--muted-2); width:52px; flex:0 0 52px}
-  .plan-item .nm{font-size:12.5px; font-weight:500}
-  .plan-item .meta{font-size:10px; color:var(--muted); margin-top:2px}
-  .plan-item .amt{margin-left:auto; font-size:12.5px; font-weight:500; white-space:nowrap}
-  .plan-item .ok{border:1px solid var(--line); background:var(--card-2); color:var(--muted); border-radius:99px; padding:6px 10px; font:500 10px 'Batica Sans', sans-serif; cursor:pointer; white-space:nowrap}
-  .plan-item .ok:hover{color:var(--ink)}
-  .plan-item .ok-amt{width:84px; height:28px; border-radius:8px; border:1px solid var(--track); background:var(--card); color:var(--ink); padding:0 8px; font:500 10.5px 'Batica Sans', sans-serif}
-  .plan-item .ok-yes{width:28px; height:28px; border-radius:8px; border:1px solid var(--line); background:var(--on-bg); color:var(--on-fg); cursor:pointer; display:grid; place-items:center; font-size:12px}
-  .plan-item.done{opacity:.55}
-  .plan-item.done .ok{color:var(--ink)}
-
-  /* rejalar röyxati */
-  .plan-block{border-bottom:1px solid var(--line); padding:12px 0}
-  .plan-block:first-child{padding-top:0}
-  .plan-block:last-child{border-bottom:0; padding-bottom:0}
-  .plan-block-head{display:flex; align-items:center; gap:4px; margin-bottom:6px}
-  .plan-title{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-right:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .plan-act{width:26px; height:26px; border-radius:8px; border:0; background:none; color:var(--muted); cursor:pointer; display:grid; place-items:center}
-  .plan-act:hover{background:var(--card); color:var(--ink)}
-  .plan-act svg{width:13px; height:13px}
-  .plan-total-row{display:flex; align-items:center; justify-content:space-between; padding-top:12px; font-size:11px; color:var(--muted)}
-  .plan-total-row b{color:var(--ink); font-weight:500; font-size:12.5px}
-  .plan-none{font-size:11px; color:var(--muted-2); padding:6px 0}
-  #planContent .card-head h2{font-size:19px; font-weight:500; letter-spacing:-.02em}
 
   .ob-art-sm{height:130px}
 
@@ -736,19 +452,12 @@
   .modal::backdrop{background:rgba(0,0,0,.55); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px)}
   @keyframes modalIn{from{transform:translateY(12px) scale(.98)}to{transform:none}}
   .modal[open] .modal-box{animation:modalIn .4s cubic-bezier(.22,.8,.28,1) both}
-  .modal-head{justify-content:center; text-align:center; margin-bottom:2px}
   .modal-box{
     background:var(--card); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:26px;
     padding:20px; display:flex; flex-direction:column; gap:14px;
     box-shadow:0 30px 80px rgba(0,0,0,.4);
     font-family:'Batica Sans', ui-sans-serif, system-ui, sans-serif;
   }
-  .modal-box > *:not(.plan-scroll){flex-shrink:0}
-  .modal-box .card-head{margin-bottom:2px}
-  #planForm{max-height:min(86vh, 760px); overflow:hidden}
-  .plan-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:14px; padding-right:2px}
-  .plan-scroll::-webkit-scrollbar{width:0}
-  .plan-scroll > *{flex-shrink:0}
   .modal-box .icon-btn{width:36px; height:36px; flex-basis:36px}
   .field{display:flex; flex-direction:column; gap:6px; font-size:11.5px; color:var(--muted)}
   .field input{
@@ -758,21 +467,7 @@
   }
   .field input:focus{outline:none; border-color:var(--accent)}
   .ob-art{width:100%; height:200px; display:block}
-  .ob-head{text-align:center; display:flex; flex-direction:column; gap:6px; margin:-4px 0 2px}
-  .ob-head h2{margin:0; font-size:21px; font-weight:500; letter-spacing:-.02em}
-  .ob-head .muted-note{margin:0; font-size:12.5px}
-  @keyframes obFieldIn{from{opacity:0; transform:translateY(16px) scale(.97)}to{opacity:1; transform:none}}
-  @keyframes obFadeIn{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
-  #onboard[open] .ob-head{animation:obFadeIn .7s cubic-bezier(.16,1,.3,1) .05s both}
-  #onboard[open] .field,
-  #onboard[open] .add-btn,
-  #onboard[open] .btn-soft{animation:obFieldIn .75s cubic-bezier(.16,1,.3,1) both}
-  #onboard[open] .field:nth-of-type(1){animation-delay:.1s}
-  #onboard[open] .field:nth-of-type(2){animation-delay:.22s}
-  #onboard[open] .add-btn{animation-delay:.34s}
-  #onboard[open] .btn-soft{animation-delay:.42s}
   .modal-msg{min-height:16px; margin:0; font-size:11.5px; color:var(--neg)}
-  .link-btn{border:0; background:none; padding:0; cursor:pointer; font:inherit; color:inherit}
 
   /* mobil tab bar */
   .tabbar{display:none}
@@ -818,28 +513,13 @@
     .big{font-size:44px}
     .glass{padding:18px; border-radius:24px}
     .balance-card{padding:20px 18px 16px}
-    .savings-top{flex-direction:column; text-align:center; gap:12px}
-    .savings-info .g{margin-top:2px}
-    .donut{flex-direction:column; align-items:stretch; gap:16px}
-    .donut-wrap{margin:0 auto}
-    .tx{grid-template-columns:34px 1fr auto}
-    .tx-date{display:none}
     .tx-amt{min-width:0}
     .top-actions{width:100%; justify-content:space-between; gap:6px}
-    .top-actions .seg-pill{order:2}
-    .top-actions .seg-pill button{padding:6px 9px}
-    .top-actions .add-btn{padding:0 12px}
-    .top-actions .add-btn .add-label{display:none}
-    .top-actions .add-btn{width:44px; padding:0; justify-content:center}
-    .mini-row{grid-template-columns:1fr}
-    .mini{padding:14px 16px}
     .cat-line .name{min-width:72px}
-    .cat-line .sum{width:70px}
     .profile-card{flex-wrap:wrap}
   }
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important}
-    #onboard *{animation:none !important}
     .main, .view.active, .view.active .glass{animation:none !important}
     .login.enter .caption, .login.enter .pill, .login.enter .pill-label span, .login.enter .switch-line{animation:none !important}
     .bg-art{animation:none !important; opacity:.55}
@@ -863,6 +543,7 @@
     .art{cursor:default}
   }
 </style>
+  <link rel="stylesheet" href="app.css" />
 </head>
 <body class="d locked">
 <script>
@@ -963,10 +644,10 @@
   <section class="login enter" id="login" aria-label="Kiriş">
     <div class="welcome">
       <div class="stage">
-        <canvas class="art" id="art" role="button" tabindex="0" aria-label="Mavzuni almaştiriş"></canvas>
+        <canvas class="art" id="art" role="button" tabindex="0" aria-label="Mavzuni almaştiriş: Kun, Tun yoki Qurilma mavzusi"></canvas>
 
         <div class="caption">
-          <h1 id="capTitle"><span class="line cap-main">Moliyaviy barqarorlik Hisobçidan böşlanadi</span><span class="line cap-profile" aria-hidden="true">Ism familiya va tuğilgan sanangizni kiriting</span></h1>
+          <h1 id="capTitle"><span class="line cap-main">Moliyaviy barqarorlik Hisobçidan boşlanadi</span><span class="line cap-profile" aria-hidden="true">Ism familiya va tuğilgan sanangizni kiriting</span></h1>
         </div>
       </div>
 
@@ -1038,10 +719,7 @@
           <h1 class="hello" id="pageTitle">Asosiy</h1>
         </div>
         <div class="top-actions">
-          <button class="icon-btn" type="button" data-theme aria-label="Kun yoki tun rejimi">
-            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sun"/></svg>
-            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-moon"/></svg>
-          </button>
+          <span class="clock" id="clock" aria-label="Hozirgi vaqt"></span>
         </div>
       </header>
 
@@ -1050,39 +728,67 @@
         <div class="empty-state" id="dashEmpty">
           <canvas class="sec-art" id="dashArt" aria-hidden="true"></canvas>
         </div>
+        <div class="view-content" id="dashContent" hidden></div>
       </section>
 
       <!-- ============ KIRIM-ÇIQIM ============ -->
             <section class="view" id="view-kirimchiqim">
         <div class="empty-state" id="planEmpty">
           <canvas class="sec-art" id="planArt" aria-hidden="true"></canvas>
-          <button class="add-btn" type="button">
+          <button class="add-btn" type="button" id="addTxBtn" data-action="add-transaction">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
             Amal qöşiş
           </button>
         </div>
+        <div class="view-content" id="planContent" hidden></div>
       </section>
 
       <!-- ============ HAMYON ============ -->
             <section class="view" id="view-hamyon">
         <div class="empty-state" id="cardEmpty">
           <canvas class="sec-art" id="cardArt" aria-hidden="true"></canvas>
-          <button class="add-btn" type="button">
+          <button class="add-btn" type="button" id="addWalletBtn" data-action="add-wallet">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plus"/></svg>
             Ma'lumot qöşiş
           </button>
         </div>
+        <div class="view-content" id="walletContent" hidden></div>
       </section>
 
             <!-- ============ STATISTIKA ============ -->
-      <section class="view" id="view-hisobotlar">
+      <section class="view" id="view-statistika">
         <div class="empty-state" id="repEmpty">
           <canvas class="sec-art" id="repArt" aria-hidden="true"></canvas>
         </div>
+        <div class="view-content" id="repContent" hidden></div>
       </section>
 
             <!-- ============ SOZLAMALAR ============ -->
       <section class="view" id="view-sozlamalar">
+        <div class="profile-card" id="profileCard" hidden>
+          <div class="profile-avatar" id="profileAvatar" aria-hidden="true"></div>
+          <div>
+            <div class="nm"></div>
+            <div class="em"></div>
+          </div>
+        </div>
+        <div class="settings-box">
+          <div class="glass set-group">
+            <h3>Mavzu</h3>
+            <div class="set-pills" id="themeChoices">
+              <button type="button" data-theme-choice="l">Kun</button>
+              <button type="button" data-theme-choice="d">Tun</button>
+              <button type="button" data-theme-choice="system">Qurilma mavzusi</button>
+            </div>
+          </div>
+          <div class="glass set-group">
+            <h3>Vaqt formati</h3>
+            <div class="set-pills" id="timeChoices">
+              <button type="button" data-time-format="24">24 soat</button>
+              <button type="button" data-time-format="12">12 soat</button>
+            </div>
+          </div>
+        </div>
         <div class="empty-state" id="setEmpty">
           <canvas class="sec-art" id="setArt" aria-hidden="true"></canvas>
           <button class="add-btn" type="button" id="logout">
@@ -1097,6 +803,7 @@
         <div class="empty-state" id="monEmpty">
           <canvas class="sec-art" id="monArt" aria-hidden="true"></canvas>
         </div>
+        <div class="view-content" id="monContent" hidden></div>
       </section>
 
     </main>
@@ -1112,6 +819,41 @@
     <a href="#" data-view="monitoring" aria-label="Monitoring"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-activity"/></svg></a>
     <a href="#" data-view="sozlamalar" aria-label="Sozlamalar"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sliders"/></svg></a>
   </nav>
+
+  <!-- ===== Yagona "Qöşiş" oynasi (Hamyon) ===== -->
+  <dialog class="modal" id="cardModal" aria-labelledby="cardModalTitle">
+    <form class="modal-box" id="cardForm" novalidate autocomplete="off">
+      <canvas class="ob-art ob-art-sm" id="cardModalArt" aria-hidden="true"></canvas>
+      <h2 class="hq-title" id="cardModalTitle"></h2>
+      <div class="hq-tabs" role="tablist" id="hqTabs">
+        <i class="hq-ind" id="hqInd"></i>
+        <button type="button" role="tab" data-tab="plastic">Plastik kartalar</button>
+        <button type="button" role="tab" data-tab="credit">Kredit kartalar</button>
+        <button type="button" role="tab" data-tab="cash" aria-disabled="true">Naqd pul</button>
+        <button type="button" role="tab" data-tab="savings">Naqd Jamğarma</button>
+        <button type="button" role="tab" data-tab="deposit">Bank omonatlari</button>
+      </div>
+      <div class="hq-scroll" id="hqScroll">
+        <div class="hq-panel" id="hqPanel"></div>
+        <p class="modal-msg" id="cardMsg" role="status" aria-live="polite"></p>
+        <button class="add-btn" type="submit" style="justify-content:center">Saqlaş</button>
+        <button class="btn-soft" type="button" data-card-close>Yopiş</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== "Kirim / Çiqim / Reja" oynasi ===== -->
+  <dialog class="modal" id="planModal" aria-labelledby="hqTitle">
+    <form class="modal-box" id="planForm" novalidate autocomplete="off">
+      <canvas class="ob-art ob-art-sm" id="planModalArt" aria-hidden="true"></canvas>
+      <h2 class="hq-title" id="hqTitle"></h2>
+      <div class="hq-tabs" id="pqTabs"><i class="hq-ind" id="pqInd"></i><button type="button" data-tab="kirim">Kirim</button><button type="button" data-tab="chiqim">Çiqim</button><button type="button" data-tab="reja">Reja</button></div>
+      <div id="nameWrap"><label class="field"><span id="nameLbl"></span><input id="planName" maxlength="40"></label></div>
+      <div class="kq-head"><span id="headLbl"></span><b id="planTotal"></b></div><div id="opTotal"></div>
+      <div class="hq-scroll" id="pqScroll"><div class="kq-rows" id="pqRows"></div>
+      <button class="add-btn" type="submit" style="justify-content:center">Saqlaş</button><button class="btn-soft" type="button" id="pqClose">Yopiş</button></div>
+    </form>
+  </dialog>
 
   <script src="supabase.js"></script>
   <script>
@@ -1192,11 +934,11 @@
       }
 
       function openApp() {
+        if (window.HApp) HApp.ensure();
         body.classList.remove('locked');
         login.classList.add('closed');
         document.dispatchEvent(new CustomEvent('art:pause'));
         setTimeout(function () { login.style.display = 'none'; }, 520);
-        setTimeout(function () { document.getElementById('pageTitle').focus(); }, 500);
       }
 
       function setMode(m) {
@@ -1213,12 +955,15 @@
 
       function syncProfile(user) {
         if (!user) return;
-        var em = document.querySelector('.profile-card .em');
-        var nm = document.querySelector('.profile-card .nm');
+        window.__hisobchiUser = user;
+        var card = document.getElementById('profileCard');
+        var em = card && card.querySelector('.em');
+        var nm = card && card.querySelector('.nm');
         var md = user.user_metadata || {};
         var name = md.full_name || (user.email ? user.email.split('@')[0] : 'Foydalanuvçi');
         if (em) em.textContent = '@' + (user.email ? user.email.split('@')[0] : name);
         if (nm) nm.textContent = name;
+        document.dispatchEvent(new CustomEvent('hisobchi:auth', { detail: { user: user } }));
       }
 
       form.addEventListener('submit', function (e) {
@@ -1304,12 +1049,8 @@
       });
 
       /* ---------- kun / tun ---------- */
-      function syncThemeButtons() {
-        document.querySelectorAll('[data-set-theme]').forEach(function (b) {
-          b.classList.toggle('on', b.getAttribute('data-set-theme') === (body.classList.contains('d') ? 'd' : 'l'));
-        });
-      }
       function setTheme(mode) {
+        if (window.HApp && HApp.setThemeMode) return HApp.setThemeMode(mode);
         var dark = mode === 'd';
         try { localStorage.setItem('hisobchi.theme', dark ? 'd' : 'l'); } catch (e) {}
         body.classList.toggle('d', dark);
@@ -1320,22 +1061,14 @@
         if (tc) tc.setAttribute('content', dark ? '#000000' : '#ffffff');
         var sbStyle = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
         if (sbStyle) sbStyle.setAttribute('content', dark ? 'black-translucent' : 'default');
-        syncThemeButtons();
       }
-      document.querySelectorAll('[data-theme]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setTheme(body.classList.contains('d') ? 'l' : 'd');
-        });
-      });
-      document.querySelectorAll('[data-set-theme]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setTheme(btn.getAttribute('data-set-theme'));
-        });
-      });
       setTheme(document.body.classList.contains('l') ? 'l' : 'd');
-      /* faqat animatsiyadagi harflar ustiga bosilganda mavzu almaşadi */
+      /* faqat kirish sahifasidagi markaziy animatsiyada mavzu almaşadi: Kun → Tun → Qurilma */
       var artCanvas = document.getElementById('art');
-      function flipTheme() { setTheme(body.classList.contains('d') ? 'l' : 'd'); }
+      function flipTheme() {
+        if (window.HApp && HApp.cycleTheme) return HApp.cycleTheme();
+        setTheme(body.classList.contains('d') ? 'l' : 'd');
+      }
       login.addEventListener('click', function (e) {
         if (window.__artHit && window.__artHit(e.clientX, e.clientY)) flipTheme();
       });
@@ -1365,14 +1098,6 @@
         monitoring: 'Monitoring',
         sozlamalar: 'Sozlamalar'
       };
-      var viewMap = {
-        asosiy: 'asosiy',
-        kirimchiqim: 'kirimchiqim',
-        hamyon: 'hamyon',
-        statistika: 'hisobotlar',
-        monitoring: 'monitoring',
-        sozlamalar: 'sozlamalar'
-      };
       var pageTitle = document.getElementById('pageTitle');
       var railNav = document.getElementById('railNav');
       var railInd = document.getElementById('railInd');
@@ -1390,9 +1115,8 @@
       }
 
       function setView(name) {
-        var target = viewMap[name] || name;
         document.querySelectorAll('.view').forEach(function (v) {
-          v.classList.toggle('active', v.id === 'view-' + target);
+          v.classList.toggle('active', v.id === 'view-' + name);
         });
 
         document.querySelectorAll('[data-view]').forEach(function (a) {
@@ -1439,7 +1163,6 @@
       })();
 
       /* ---------- bir martalik profil ---------- */
-      var ob = document.getElementById('onboard');
       var capTitle = document.getElementById('capTitle');
       var obForm = document.getElementById('onboardForm');
       var obName = document.getElementById('obName');
@@ -1478,9 +1201,13 @@
         var first = data.full_name.split(/\s+/)[0];
         window.__hisobchiFirstName = first;
         document.dispatchEvent(new CustomEvent('hisobchi:profile', { detail: { name: first } }));
-        var nm = document.querySelector('.profile-card .nm');
-        var em = document.querySelector('.profile-card .em');
+        var card = document.getElementById('profileCard');
+        var nm = card && card.querySelector('.nm');
+        var em = card && card.querySelector('.em');
+        var av = document.getElementById('profileAvatar');
         if (nm) nm.textContent = data.full_name;
+        if (av) av.textContent = first.slice(0, 1).toUpperCase();
+        if (card) card.hidden = false;
         if (em && obUser && obUser.email) {
           em.textContent = '@' + obUser.email.split('@')[0] + (data.birth_date ? ' · ' + formatBirth(data.birth_date) : '');
         }
@@ -1659,9 +1386,12 @@
             inkCol[cx] = 1;
             var pt = { x: cx / 200, y: cy / 200, a: Math.random() * Math.PI };
             pts.push(pt);
+            var L = cx > 0 ? d[i - 4 + 3] : 0;
+            var R = cx < 199 ? d[i + 4 + 3] : 0;
+            var U = cy > 0 ? d[i - 800 + 3] : 0;
+            var Dn = cy < 199 ? d[i + 800 + 3] : 0;
             if (cx === 0 || cy === 0 || cx === 199 || cy === 199 ||
-                d[i - 4 + 3] <= 110 || d[i + 4 + 3] <= 110 ||
-                d[i - 800 + 3] <= 110 || d[i + 800 + 3] <= 110) {
+                L <= 110 || R <= 110 || U <= 110 || Dn <= 110) {
               for (var er = 0; er < edgeRep; er++) edges.push(pt);
             }
           }
@@ -2143,20 +1873,22 @@
         asosiy: initArt('dashArt', false, false, false, SEC),
         kirimchiqim: initArt('planArt', false, false, false, { sec: true }),
         hamyon: initArt('cardArt', false, false, false, { sec: true }),
-        hisobotlar: initArt('repArt', false, false, false, { sec: true }),
+        statistika: initArt('repArt', false, false, false, { sec: true }),
         monitoring: initArt('monArt', false, false, false, { sec: true }),
         sozlamalar: initArt('setArt', false, false, false, { sec: true })
       };
       var secCanvas = {
         asosiy: 'dashArt', kirimchiqim: 'planArt', hamyon: 'cardArt',
-        hisobotlar: 'repArt', monitoring: 'monArt', sozlamalar: 'setArt'
+        statistika: 'repArt', monitoring: 'monArt', sozlamalar: 'setArt'
       };
       document.addEventListener('hisobchi:profile', function (e) {
         var nm = e.detail && e.detail.name ? e.detail.name : 'Hisobçi';
         SEC.words = ['Salom', nm];
         if (secArts.asosiy) secArts.asosiy.setWords(SEC.words);
       });
+      window.__hisobchiSec = { arts: secArts, canvas: secCanvas };
       function syncSecArt() {
+        if (window.HApp && HApp.syncEmpty) return HApp.syncEmpty();
         var active = document.querySelector('.view.active');
         var name = active ? active.id.replace('view-', '') : '';
         Object.keys(secArts).forEach(function (k) {
@@ -2166,12 +1898,6 @@
         });
         document.body.classList.add('is-empty');
       }
-      document.querySelectorAll('.sec-art').forEach(function (cv) {
-        cv.addEventListener('click', function () {
-          var b = document.querySelector('[data-theme]');
-          if (b) b.click();
-        });
-      });
       document.addEventListener('click', function (e) {
         if (e.target.closest && e.target.closest('[data-view]')) setTimeout(syncSecArt, 80);
       });
@@ -2180,5 +1906,6 @@
   </script>
 <script src="loader.js"></script>
 <script src="welcome.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

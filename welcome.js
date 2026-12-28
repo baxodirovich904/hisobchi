@@ -5,7 +5,6 @@ function hisobchiWelcome(name, opts) {
   return new Promise(function (done) {
     var bg = document.getElementById('bgArt');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
-    var dlg = document.getElementById('onboard');
     var W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
     var cv = document.createElement('canvas');
     cv.style.cssText = 'position:fixed;left:0;top:0;width:' + W + 'px;height:' + H + 'px;z-index:9999;pointer-events:none';
@@ -43,10 +42,9 @@ function hisobchiWelcome(name, opts) {
     var B = points(['Hisobçiga', 'xush', 'kelibsiz']);
 
     var fade = [].filter.call(document.body.children, function (e) { return e !== bg && !/SCRIPT|STYLE/.test(e.tagName); });
-    var style = document.createElement('style'); document.head.appendChild(style);
     document.body.appendChild(cv);
-    if (dlg && dlg.open) dlg.appendChild(cv); /* modal ustida chizish uchun */
     if (bg) bg.style.visibility = 'hidden';
+    document.dispatchEvent(new CustomEvent('art:pause'));
 
     var SHOW_A = 1.3, SHOW_B = 5.2, HOME = 8.8, END = 11.5, t0 = null, last = null;
     function frame(now) {
@@ -56,12 +54,7 @@ function hisobchiWelcome(name, opts) {
       var light = document.body.classList.contains('l'), col = light ? '0,0,0' : '255,255,255';
 
       var o = Math.max(0, 1 - s / 1.2);
-      if (dlg && dlg.open) {
-        [].forEach.call(dlg.children, function (e) { if (e !== cv) e.style.opacity = o; });
-        style.textContent = '#onboard::backdrop{opacity:' + o + '}';
-        if (o === 0) { document.body.appendChild(cv); dlg.close(); }
-      }
-      fade.forEach(function (e) { if (e !== dlg) e.style.opacity = o; });
+      fade.forEach(function (e) { e.style.opacity = o; });
 
       ctx.clearRect(0, 0, W, H);
       var T = now * .0025, g2 = gap * .2;
@@ -92,15 +85,15 @@ function hisobchiWelcome(name, opts) {
       }
       if (s >= HOME && !opts.revealed) { opts.revealed = true; if (opts.onReveal) opts.onReveal(); }
       if (s >= END) return finish();
-      if (!opts.manual) requestAnimationFrame(frame);
+      requestAnimationFrame(frame);
     }
     function finish() {
       if (bg) bg.style.visibility = '';
-      cv.remove(); style.remove();
+      cv.remove();
       fade.forEach(function (e) { e.style.opacity = ''; });
-      if (dlg) [].forEach.call(dlg.children, function (e) { e.style.opacity = ''; });
+      document.dispatchEvent(new CustomEvent('art:play'));
       done();
     }
-    if (opts.manual) window.__frame = frame; else requestAnimationFrame(frame);
+    requestAnimationFrame(frame);
   });
 }
