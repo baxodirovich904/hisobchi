@@ -51,8 +51,8 @@
 
 
 /* ===== Yagona "Qöşiş" oynasi ===== */
-#cardModal .modal-box,#planModal .modal-box{max-height:94dvh; overflow-y:auto; scrollbar-width:none; gap:12px}
-#cardModal .modal-box,#planModal .modal-box > *{flex-shrink:0}
+#cardModal .modal-box,#planModal .modal-box{max-height:94dvh; overflow:hidden; scrollbar-width:none; gap:12px}
+#cardModal .modal-box > *,#planModal .modal-box > *{flex-shrink:0}
 .hq-title{margin:-6px 0 0; text-align:center; font-size:22px; font-weight:500; letter-spacing:-.02em; min-height:28px}
 .hq-title.in{animation:hqUp .45s cubic-bezier(.16,1,.3,1)}
 @keyframes hqUp{from{opacity:0; transform:translateY(9px); filter:blur(5px)}}
@@ -101,14 +101,23 @@
 .hq-panel > *:has(.hq-menu){position:relative; z-index:8}
 /* yuqori qism qotib turadi, pasti suriladi */
 #cardModal .modal-box,#planModal .modal-box{overflow:hidden}
-#cardModal .modal-box,#planModal .modal-box > .hq-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; display:flex; flex-direction:column; gap:12px}
+#cardModal .modal-box > .hq-scroll,#planModal .modal-box > .hq-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; display:flex; flex-direction:column; gap:12px}
 .hq-scroll > *{flex-shrink:0}
-@media (max-height:640px){ #cardModal .ob-art,#planModal .ob-art{height:80px} }
 
-#planModal .modal-box{display:flex; flex-direction:column; height:94dvh; max-height:860px; gap:9px; overflow:hidden}
-#planModal .ob-art{height:96px; margin:0 auto; flex-shrink:0}
-#planModal .hq-title{margin:0}
-#planModal .hq-tabs{overflow:visible; flex-shrink:0} #planModal .hq-tabs button{flex:1}
+#planModal .modal-box{display:flex; flex-direction:column; gap:12px; overflow:hidden}
+#cardModal .ob-art,#planModal .ob-art{height:200px; margin:0 auto; flex-shrink:0}
+@media (max-height:640px){#cardModal .ob-art,#planModal .ob-art{height:110px}}
+#planModal .hq-title{margin:-6px 0 0}
+#planModal .hq-tabs{overflow-x:auto; flex-shrink:0} #planModal .hq-tabs button{flex:0 0 auto}
+/* ikkala oynada Saqlaş va Yopiş bir xil o'lchamda, ustma-ust */
+#cardModal .hq-scroll > .add-btn,#cardModal .hq-scroll > .btn-soft,
+#planModal .hq-scroll > .add-btn,#planModal .hq-scroll > .btn-soft{
+  width:100%; height:46px; min-height:46px; flex:0 0 46px; margin:0; padding:0 18px;
+  border-radius:99px; display:flex; align-items:center; justify-content:center; gap:8px;
+  font:500 13px 'Batica Sans',sans-serif; cursor:pointer;
+}
+#cardModal .hq-scroll > .add-btn,#planModal .hq-scroll > .add-btn{background:var(--on-bg); color:var(--on-fg); border:0}
+#cardModal .hq-scroll > .btn-soft,#planModal .hq-scroll > .btn-soft{background:var(--card-2); color:var(--ink); border:1px solid var(--line)}
 .kq-head{display:flex; justify-content:space-between; font-size:13px; color:var(--muted)} .kq-head b{color:var(--ink)}
 #opTotal{font-size:11px; color:var(--muted-2); text-align:right; margin-top:-6px}
 #nameWrap{position:relative; z-index:9}
