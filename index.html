@@ -442,7 +442,6 @@
   .empty-state .sec-art{width:min(300px, 68vw); aspect-ratio:1; display:block; transition:opacity .5s ease}
   body.is-empty #dashArt{width:min(360px, 82vw)}
   .empty-state .add-btn{height:46px; padding:0 22px}
-  body.hloading .app{opacity:.12; transition:opacity .3s ease}
   body.is-empty .main{display:flex; flex-direction:column; justify-content:center; min-height:100vh}
   body.is-empty .top{margin-bottom:10px}
   body.is-empty .top .date{position:absolute; left:var(--head-x); top:var(--head-y); text-align:left; margin:0}
@@ -869,8 +868,7 @@
       var body = document.body;
       var sb = window.supabase.createClient(
         'https://xrtrnswvsgqogchiomcq.supabase.co',
-        'sb_publishable_StKShZF_0ZTrER1AvX8UhQ_S9TLOka3',
-        { global: { fetch: function (u, o) { return window.HLoader ? HLoader.fetch(u, o) : fetch(u, o); } } }
+        'sb_publishable_StKShZF_0ZTrER1AvX8UhQ_S9TLOka3'
       );
       window.__hisobchiSb = sb;
 
@@ -1015,7 +1013,7 @@
             return;
           }
           if (res.data.user) syncProfile(res.data.user);
-          if (!askProfile(res.data.user)) { if (window.HLoader) HLoader.enter(openApp); else openApp(); }
+          if (!askProfile(res.data.user)) openApp();
         }).catch(function () {
           if (arrow) arrow.disabled = false;
           fail('Ulanişda xatolik. Internetni tekşiring.');
@@ -1919,7 +1917,6 @@
       syncSecArt();
     })();
   </script>
-<script src="loader.js"></script>
 <script src="welcome.js"></script>
   <script src="app.js"></script>
 </body>

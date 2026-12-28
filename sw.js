@@ -6,7 +6,7 @@ const ROOT_URL = new URL('./', self.location.href).href;
 const PRECACHE = [
   ROOT_URL, INDEX_URL,
   './manifest.webmanifest', './manifest-dark.webmanifest', './manifest-light.webmanifest',
-  './app.css', './app.js', './loader.js', './welcome.js', './supabase.js',
+  './app.css', './app.js', './welcome.js', './supabase.js',
   './BaticaSans-Regular.woff2',
   './hisobchi.svg', './hisobchi-kunduz.svg', './Tungi.png',
   './apple-touch-icon.png', './apple-touch-icon-light.png',
