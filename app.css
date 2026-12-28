@@ -108,7 +108,7 @@
 #cardModal .ob-art,#planModal .ob-art{height:200px; margin:0 auto; flex-shrink:0}
 @media (max-height:640px){#cardModal .ob-art,#planModal .ob-art{height:110px}}
 #planModal .hq-title{margin:-6px 0 0}
-#planModal .hq-tabs{overflow-x:auto; flex-shrink:0} #planModal .hq-tabs button{flex:0 0 auto}
+#planModal .hq-tabs{overflow:visible; flex-shrink:0} #planModal .hq-tabs button{flex:1}
 /* ikkala oynada Saqlaş va Yopiş bir xil o'lchamda, ustma-ust */
 #cardModal .hq-scroll > .add-btn,#cardModal .hq-scroll > .btn-soft,
 #planModal .hq-scroll > .add-btn,#planModal .hq-scroll > .btn-soft{
