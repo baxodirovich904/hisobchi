@@ -5,7 +5,7 @@ function hisobchiWelcome(name, opts) {
   return new Promise(function (done) {
     var bg = document.getElementById('bgArt');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
-    var W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    var W = innerWidth, H = window.__vh ? window.__vh() : innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
     var cv = document.createElement('canvas');
     cv.style.cssText = 'position:fixed;left:0;top:0;width:' + W + 'px;height:' + H + 'px;z-index:9999;pointer-events:none';
     cv.width = W * dpr; cv.height = H * dpr;

@@ -30,6 +30,10 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0}
+  /* ikki marta bosganda kattalashmasin */
+  html,body,body *{touch-action:manipulation}
+  /* iOS "Bosh ekranga qo'shish": ekran pasti bo'sh qolmasin */
+  @media (display-mode:standalone){ html{min-height:calc(100% + env(safe-area-inset-top))} }
   .svg-defs{position:absolute; width:0; height:0; overflow:hidden}
   .gi-logo{
     width:22px; height:22px; display:block;
@@ -490,7 +494,7 @@
     .tabbar{
       display:flex; align-items:center; justify-content:space-between; gap:2px;
       position:fixed; left:12px; right:12px; bottom:calc(6px + env(safe-area-inset-bottom)); z-index:40;
-      padding:6px 12px;
+      padding:6px;
       background:var(--card); border:1px solid var(--line); border-radius:99px;
       backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
       box-shadow:0 10px 30px -12px rgba(0,0,0,.35);
@@ -554,6 +558,10 @@
 </head>
 <body class="d locked">
 <script>
+  /* iOS dastur ko'rinishida innerHeight ekrandan kalta bo'ladi */
+  window.__vh = function () {
+    return navigator.standalone && innerHeight > innerWidth ? Math.max(innerHeight, screen.height) : innerHeight;
+  };
   try { if (localStorage.getItem('hisobchi.theme') === 'l') document.body.classList.replace('d', 'l'); } catch (e) {}
 </script>
 
@@ -1531,7 +1539,7 @@
 
       function bgHomes(left, top) {
         /* bgArt bilan bir xil to‘r: asl nuqtalar joyida qoladi, faqat nusxalar uchadi */
-        var vw = window.innerWidth, vh = window.innerHeight;
+        var vw = window.innerWidth, vh = window.__vh();
         var gap = vw < 700 ? 15 : 19;
         if (Math.ceil(vw / gap) * Math.ceil(vh / gap) > 6000) gap = Math.ceil(Math.sqrt(vw * vh / 6000));
         var all = [];
@@ -1781,7 +1789,7 @@
       function resize() {
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = window.innerWidth;
-        H = window.innerHeight;
+        H = window.__vh();
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
         canvas.style.width = W + 'px';

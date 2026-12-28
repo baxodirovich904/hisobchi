@@ -1,11 +1,11 @@
 /* Hisobçi: asosiy fayllar oldindan keshlanadi, network-first, Supabase keshlanmaydi */
-const CACHE = 'hisobchi-v12';
+const CACHE = 'hisobchi-v13';
 const SUPABASE = 'xrtrnswvsgqogchiomcq.supabase.co';
 const INDEX_URL = new URL('./index.html', self.location.href).href;
 const ROOT_URL = new URL('./', self.location.href).href;
 const PRECACHE = [
   ROOT_URL, INDEX_URL,
-  './manifest.webmanifest', './manifest-dark.webmanifest', './manifest-light.webmanifest',
+  './manifest-dark.webmanifest', './manifest-light.webmanifest',
   './app.css', './app.js', './welcome.js', './supabase.js',
   './BaticaSans-Regular.woff2',
   './hisobchi.svg', './hisobchi-kunduz.svg', './Tungi.png',
