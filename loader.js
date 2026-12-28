@@ -70,6 +70,7 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
     document.body.classList.remove('hloading');
     A.c.remove();
   }
+  var SCATTER=1.4; /* parchalanish davomiyligi (soniya) */
   function draw(now,A){
     var c=A.c,g=A.g,Q=A.Q,S=A.S;
     if(A.t0===null) A.t0=now;
@@ -77,11 +78,11 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
     A.last=now;
     var t=now*.0025, cx=c.W/2, cy=c.H/2, col=light()?'0,0,0':'255,255,255';
     var g2=g.gap*.2, sc=A.scale, leave=A.out!==null;
+    var fade=leave?Math.max(0,1-(s-A.out)/SCATTER):1; /* tarqalish davomida sekin ko'rinmas bo'ladi */
     c.g.clearRect(0,0,c.W,c.H);
     for(var i=0;i<Q.length;i++){
       var p=Q[i];
-      var v=bgLevel(g,i,t), bgR=g.base+v*v*g2, kv=(v*12)|0; if(kv>11)kv=11;
-      var bgA=.1+(kv+.5)/12*.72; /* bgArt bilan aynan bir xil o'chib-yonish */
+      var v=bgLevel(g,i,t), bgR=g.base+v*v*g2;
       var tx=leave?p.hx:cx+P[p.pi][0]*S, ty=leave?p.hy:cy+P[p.pi][1]*S;
       var kk=leave?p.rk:p.k, rr=leave?p.rr:p.r;
       for(var n=0;n<steps;n++){
@@ -90,13 +91,16 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
         p.x+=p.vx; p.y+=p.vy;
       }
       p.m+=((leave?0:1)-p.m)*(leave?.06:.08);
-      /* tarqalishdan keyin H ning tez yaltirog'i o'chiriladi, faqat fon to'lqini qoladi */
+      /* tarqalish paytida tez yaltiroq yo'q, har bir zarrachaning yorug'ligi qotiriladi */
       if(leave && p.lum0===undefined) p.lum0=level(Math.max(0,s-.6),p.pi);
       var lum=leave?p.lum0:level(Math.max(0,s-.6),p.pi);
-      var hm=leave?p.m*Math.max(0,1-(s-A.out-.15)/.55):p.m;
       var hs=.8+lum*1.5, ha=.14+lum*.86;
-      /* kvadrat zarrachalar: H shaklida hs, tarqalish oxirida fon kvadrati bgR bilan aynan bir xil */
-      var sz=bgR+(hs-bgR)*hm, al=(bgA+(ha-bgA)*hm)*(sc+(1-sc)*(1-hm));
+      var bgA=.1+v*.72;
+      var sz=bgR+(hs-bgR)*p.m;
+      var curAl=(bgA+(ha-bgA)*p.m)*(sc+(1-sc)*(1-p.m));
+      /* tarqalish boshidagi yorug'likdan boshlab faqat sekin so'nadi, hech qachon yorishmaydi */
+      if(leave && p.al0===undefined) p.al0=curAl;
+      var al=leave?p.al0*fade:curAl;
       c.g.fillStyle='rgba('+col+','+al+')';
       c.g.fillRect(p.x-sz/2,p.y-sz/2,sz,sz);
     }
@@ -153,21 +157,20 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
       var s=draw(now,A);
       /* 5 s H yorug'ligi, so'ng parchalar fon nuqtalariga qaytadi */
       if(A.out===null && s>5) A.out=s;
-      /* parchalar fon bilan birlashgan ayni paytda fon shakllanadi va sahifa elementlari paydo bo'ladi */
-      if(A.out!==null && s-A.out>1.15){
-        if(A.bg){ A.bg.style.transition=''; A.bg.style.visibility=''; A.bg.style.opacity='.55'; }
+      /* parchalar to'liq ko'rinmas bo'lgan paytda fon va barcha elementlar birga sekin paydo bo'ladi */
+      if(A.out!==null && s-A.out>SCATTER){
+        if(A.bg){ A.bg.style.transition='opacity 1.6s ease'; A.bg.style.visibility=''; A.bg.style.opacity='.55'; }
         document.body.classList.remove('hloading');
         document.body.classList.add('reveal');
         login.style.transition='none';
         openApp();
-        A.c.style.transition='opacity .3s ease';
-        A.c.style.opacity='0';
+        A.c.style.display='none';
         setTimeout(function(){
           endOverlay();
           document.body.classList.remove('reveal');
           login.style.opacity=''; login.style.transition='';
           entering=false;
-        },1400);
+        },2600);
         return;
       }
       A.raf=requestAnimationFrame(frame);
