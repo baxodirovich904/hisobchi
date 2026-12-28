@@ -89,10 +89,11 @@ var P=[[-0.4,-0.4999],[-0.36,-0.5],[-0.32,-0.5],[-0.28,-0.5],[-0.24,-0.5],[0.24,
         p.x+=p.vx; p.y+=p.vy;
       }
       p.m+=((leave?0:1)-p.m)*(leave?.06:.08);
-      var lum=level(Math.max(0,s-.6),p.pi), hr=.8+lum*1.5, ha=.14+lum*.86;
-      var rad=bgR+(hr/2-bgR)*p.m, al=(bgA+(ha-bgA)*p.m)*(sc+(1-sc)*(1-p.m));
+      var lum=level(Math.max(0,s-.6),p.pi), hs=.8+lum*1.5, ha=.14+lum*.86;
+      /* kvadrat zarrachalar: H shaklida hs, tarqalish oxirida fon kvadrati bgR bilan aynan bir xil */
+      var sz=bgR+(hs-bgR)*p.m, al=(bgA+(ha-bgA)*p.m)*(sc+(1-sc)*(1-p.m));
       c.g.fillStyle='rgba('+col+','+al+')';
-      c.g.beginPath(); c.g.arc(p.x,p.y,rad,0,6.2832); c.g.fill();
+      c.g.fillRect(p.x-sz/2,p.y-sz/2,sz,sz);
     }
     return s;
   }
